@@ -67,3 +67,14 @@ def test_download_needs_checksum(tmp_path):
 def test_install_script_quotes():
     s = U.install_script("/tmp/a b/x;rm.deb")
     assert "'/tmp/a b/x;rm.deb'" in s and "apt-get install -y" in s and "linux-system-suite" in s
+
+
+def test_plain_notes_shows_only_news_without_markdown():
+    body = ("Программа для ...\n\n![img](https://x/y.png)\n\n### Что нового\n- **Флешки**: объединение с [данными](http://a)\n"
+            "- `fatresize` больше не нужен\n\n### Какой файл скачать\n| a | b |\n```\nsudo apt install\n```\n")
+    t = U.plain_notes(body)
+    assert t == "• Флешки: объединение с данными\n• fatresize больше не нужен"
+    assert U.plain_notes("только установка\n### Установка\n```\nx\n```") == ""
+    long = "### What's new\n" + "\n".join(f"- line {i}" for i in range(500))
+    out = U.plain_notes(long, 100)
+    assert out.endswith("…") and len(out) < 120 and "line 4" in out

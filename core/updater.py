@@ -66,6 +66,38 @@ def safe_url(url: str) -> bool:
     return u.scheme == "https" and (u.hostname or "") in ALLOWED_HOSTS
 
 
+_NEWS_HEAD = re.compile(r"(что нового|what'?s new|изменения|changes)", re.I)
+
+
+def plain_notes(body: str, limit: int = 1200) -> str:
+    """Раздел «Что нового» из описания выпуска GitHub - обычным текстом (без Markdown: картинок, таблиц, кода).
+
+    Остальное описание (таблица файлов, команды установки) пользователю в программе не нужно. Нет раздела - пустая строка.
+    """
+    lines, on = [], False
+    for ln in (body or "").replace("\r", "").split("\n"):
+        if ln.lstrip().startswith("#"):
+            if on:
+                break
+            on = bool(_NEWS_HEAD.search(ln))
+            continue
+        if on:
+            lines.append(ln)
+    out = []
+    for ln in lines:
+        ln = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", ln)
+        ln = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", ln)
+        ln = ln.replace("**", "").replace("`", "").rstrip()
+        if ln.lstrip().startswith(("- ", "* ")):
+            ln = "• " + ln.lstrip()[2:]
+        if ln.strip() or (out and out[-1].strip()):
+            out.append(ln)
+    text = "\n".join(out).strip()
+    if len(text) > limit:
+        text = text[:limit].rsplit("\n", 1)[0].rstrip() + "\n…"
+    return text
+
+
 def parse_release(data: dict) -> Release:
     rel = Release(tag=str(data.get("tag_name") or ""), notes=str(data.get("body") or "").strip(),
                   page=str(data.get("html_url") or ""))

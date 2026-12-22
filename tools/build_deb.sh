@@ -3,7 +3,7 @@
 # Установка: sudo apt install ./linux-system-suite_<версия>_all.deb
 set -e
 cd "$(dirname "$0")/.."
-VER="${1:-1.31}"
+VER="${1:-1.32}"
 PKG=linux-system-suite
 APPID=io.github.vanserhii.SystemSuite
 OUT="${OUT_DIR:-$(pwd)/..}"

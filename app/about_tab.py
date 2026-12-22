@@ -188,10 +188,10 @@ class AboutTab(Tab):
                    "error": tr("ab_up_err", e=res.error)}[res.state]
         if msg:
             self._up.append(Gtk.Label(label=msg, xalign=0, wrap=True, css_classes=["heading"]))
-        if res is not None and res.state == "new" and res.release and res.release.notes and not busy:
+        news = U.plain_notes(res.release.notes) if res is not None and res.state == "new" and res.release else ""
+        if news and not busy:
             self._up.append(Gtk.Label(label=tr("ab_up_notes"), xalign=0, css_classes=["heading"]))
-            self._up.append(Gtk.Label(label=res.release.notes[:1200], xalign=0, wrap=True, selectable=True,
-                                      css_classes=["dim-label"]))
+            self._up.append(Gtk.Label(label=news, xalign=0, wrap=True, selectable=True, css_classes=["dim-label"]))
         row = Gtk.Box(spacing=8, halign=Gtk.Align.END)
         b = Gtk.Button(label=tr("ab_up_btn"), css_classes=["btn-std"], sensitive=not busy and not self._busy)
         b.connect("clicked", lambda *_: self._check())
