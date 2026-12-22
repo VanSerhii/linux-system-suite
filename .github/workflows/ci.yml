@@ -84,20 +84,23 @@ jobs:
     runs-on: ubuntu-24.04
     # снимки — справочные: их сбой не должен краснить проверку кода
     continue-on-error: true
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - name: Установка
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-graphene-1.0 \
+          sudo apt-get install -y -qq xvfb dbus-daemon dbus-x11 python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-graphene-1.0 \
             fonts-noto-core fonts-noto-color-emoji yaru-theme-icon adwaita-icon-theme librsvg2-common
       - name: Снимки (русский и английский)
         run: |
           mkdir -p shots
-          xvfb-run -a -s "-screen 0 1600x1000x24" python3 tools/screenshots.py shots ru
-          xvfb-run -a -s "-screen 0 1600x1000x24" python3 tools/screenshots.py shots en
+          for L in ru en; do
+            timeout 240 dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" python3 tools/screenshots.py shots $L || echo "снимки $L: код $?"
+          done
           ls -la shots
       - uses: actions/upload-artifact@v6
+        if: always()
         with:
           name: screenshots
           path: shots/*.png
