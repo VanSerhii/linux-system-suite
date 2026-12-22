@@ -1,0 +1,529 @@
+@@ Erste Schritte
+== start | Erste Schritte | Wie das Programmfenster aufgebaut ist und wo Sie was finden
+Dieses Programm hilft Ihnen bei der Pflege eines Computers mit Linux: Sie sehen, wohin der Speicherplatz verschwunden ist, räumen auf, erstellen Sicherungen, retten gelöschte Dateien und arbeiten vorsichtig mit Datenträgern. Alles ist in einfachen Worten erklärt, und gefährliche Aktionen brauchen immer Ihre Bestätigung.
+IMG: overview | Das Hauptfenster
+LEG: 1 | Die Seitenleiste. Hier sind alle Bereiche des Programms nach Themen gruppiert: „ÜBERSICHT“, „DATENTRÄGER & DATEN“, „SYSTEM“. Klicken Sie auf eine Zeile, um den Bereich zu öffnen.
+LEG: 2 | Schaltflächen in der Kopfzeile des Fensters: die Operationswarteschlange, „Komponenten“ (das Zahnrad) und „Fensteransicht“. Mehr dazu im Artikel „Komponenten und Fenstereinstellungen“.
+LEG: 3 | Die Auswahl der Oberflächensprache. Beim ersten Start folgt die Sprache dem System; ist sie nicht in der Liste, wird Englisch verwendet.
+LEG: 4 | Der Arbeitsbereich des gewählten Bereichs.
+LEG: 5 | Die Statusleiste unten: sagt kurz, was gerade passiert oder wie die letzte Aktion endete.
+## Wenn Sie nicht wissen, wo Sie anfangen sollen
+- Öffnen Sie „Systemzustand“: Das Programm prüft Ihren Computer und zeigt, was sich zu beheben lohnt.
+- Wenn etwas schiefgegangen ist (Dateien verschwunden, ein Datenträger lässt sich nicht öffnen, der Platz ist knapp), öffnen Sie „Was ist passiert?“ und wählen Sie Ihre Situation. Das Programm schlägt vor, was zu tun ist und in welcher Reihenfolge.
+- Wenn Sie nur aufräumen möchten, sehen Sie sich „Systembereinigung“ und „Speicherplatz“ an.
+## Wie mit gefährlichen Aktionen umgegangen wird
+Alles, was Daten ändern oder löschen kann, läuft in drei Schritten ab: Sie wählen die Aktion, das Programm zeigt genau, was passieren wird, und erst nach Ihrer Bestätigung (manchmal müssen Sie den Namen des Datenträgers eintippen) beginnt es. Mehr im Artikel „Wie das Programm Ihre Daten schützt“.
+TIP: Unter jedem Artikel dieser Hilfe gibt es „Öffnen“-Schaltflächen: Sie wechseln zum passenden Bereich.
+GO: tab_health | „Systemzustand“ öffnen
+GO: tab_wizard | „Was ist passiert?“ öffnen
+
+== basics | Datenträger, Partitionen und Dateien einfach erklärt | Was ein Datenträger, eine Partition, ein Dateisystem und ein Abbild ist
+Um das Programm sicher zu nutzen, genügt es, vier Begriffe zu verstehen.
+IMG: concept_disk | Vom physischen Datenträger zu Ihren Dateien
+LEG: 1 | Ein Datenträger ist ein physisches Gerät: eine Festplatte (HDD), ein Solid-State-Laufwerk (SSD, NVMe), ein USB-Stick oder eine externe Festplatte.
+LEG: 2 | Eine Partition ist ein „Fach“ des Datenträgers. Ein Datenträger kann in mehrere Teile geteilt werden: zum Beispiel einen für Windows, einen für Linux, einen für Daten. Die Liste der Teile steht in der Partitionstabelle (GPT oder MBR).
+LEG: 3 | Ein Dateisystem ist die Art, wie eine Partition Dateien speichert: NTFS (Windows), ext4 (Linux), FAT32 und exFAT (USB-Sticks), APFS und HFS+ (macOS). Eine Partition ohne Dateisystem gilt als leer.
+LEG: 4 | Ordner und Dateien sind das, was Sie im Dateimanager sehen.
+## Nützliche Begriffe
+- Eine Partition einbinden (mounten) bedeutet, ihren Inhalt als Ordner verfügbar zu machen. Aushängen heißt, den Datenträger sicher „freizugeben“, damit er entfernt oder geändert werden kann.
+- Ein Datenträgerabbild ist eine exakte Kopie eines Datenträgers oder einer Partition in einer einzigen Datei (.img). Später lässt sich alles aus dem Abbild zurückholen.
+- Eine Sicherung ist eine Kopie Ihrer Ordner auf einem anderen Datenträger, mit Versionsverlauf.
+- SMART ist die eingebaute Selbstüberwachung eines Datenträgers: Sie meldet Verschleiß und Fehler.
+- Der Systemdatenträger ist der, auf dem Linux installiert ist. Das Programm schützt ihn vor gefährlichen Operationen.
+## Regeln, die man sich merken sollte
+- Eine Kopie auf demselben Datenträger hilft nicht, wenn der Datenträger ausfällt. Bewahren Sie Kopien auf einem anderen Datenträger oder einem USB-Stick auf.
+- Wurde eine Datei gelöscht, schreiben Sie keine neuen Daten auf diesen Datenträger: Die Reste gelöschter Daten können überschrieben werden.
+- Linux öffnet macOS-Datenträger (APFS, HFS+) nur zum Lesen: Es ist nur in macOS selbst sicher, sie zu ändern.
+
+== safety | Wie das Programm Ihre Daten schützt | Bestätigungen, Papierkorb, Kopien von Dienstdaten und Systemschutz
+Das Programm ist so gebaut, dass Fehler schwer passieren.
+IMG: safety | Vier Schutzmaßnahmen
+LEG: 1 | Bestätigung vor jeder gefährlichen Aktion. Das Fenster sagt, was passieren wird und was verloren geht. Bei den gefährlichsten Aktionen (Formatieren, Partition löschen) müssen Sie den Namen der Partition eintippen oder „Ich verstehe…“ ankreuzen.
+LEG: 2 | Papierkorb statt Löschen. Dateien, die Sie bei „Große Dateien“, „Duplikate finden“ und im Analysator entfernen, landen im Papierkorb und können zurückgeholt werden. Endgültig gelöscht werden Dateien erst, wenn Sie den Papierkorb selbst leeren.
+LEG: 3 | Kopien vor Änderungen. Vor dem Bearbeiten der Partitionstabelle speichert das Programm eine Kopie davon in ~/partition_backups, und vor der Reparatur eines Datenträgers eine Kopie der Dienstdaten in /var/backups/linux-system-suite/. Jede Partitionsänderung lässt sich zurückrollen.
+LEG: 4 | Schutz des Wichtigen. Systemordner, der Systemdatenträger und eingebundene Partitionen sind geschützt: Das Programm weigert sich, sie zu löschen oder zu ändern, und erklärt warum.
+## Außerdem
+- Datenträgeroperationen kommen zuerst in eine Warteschlange, und Sie sehen, wie sich die Datenträgerkarte ändern wird. Bis Sie „Anwenden“ drücken, ändert sich auf dem Datenträger nichts.
+- Wenn das Programm einen Datenträger nur liest (Suche nach gelöschten Dateien, Oberflächenprüfung, Datenträgerkopie), schreibt es nichts darauf.
+- Alles, was das Programm als Administrator tut, fragt Ihr Passwort über das normale Systemfenster ab.
+- Jede Aktion wird im Protokoll festgehalten: siehe „Aktivitätsprotokoll“.
+WARN: Kein Programm kann garantieren, dass Daten zurückkommen. Bewahren Sie wichtige Daten immer in einer Sicherung auf einem anderen Datenträger auf.
+GO: tab_backup | „Sicherungen“ öffnen
+GO: tab_history | „Aktivitätsprotokoll“ öffnen
+
+@@ Übersicht
+== health | Systemzustand | Eine schnelle Prüfung des Computers: Platz, Speicher, Müll, Kernel, Autostart
+Dieser Bereich öffnet sich zuerst. Er braucht kein Administratorpasswort und ändert nichts — er schaut nur und gibt Hinweise.
+IMG: health | Der Bereich „Systemzustand“
+LEG: 1 | Die Gesamtnote: „Ausgezeichnet“, „Gut“, „Könnte besser sein“ oder „Braucht Aufmerksamkeit“, und eine kurze Zusammenfassung der Prüfung.
+LEG: 2 | Kacheln: Prozessorauslastung, belegter Speicher und freier Platz auf dem Systemdatenträger sowie die Laufzeit des Computers.
+LEG: 3 | Der Live-Monitor: ein Diagramm der Prozessor- und Speicherauslastung der letzten anderthalb Minuten. Er aktualisiert sich selbst.
+LEG: 4 | Prüfungen: freier Platz, Speicher, Müll, alte Kernel, Autostart, ob ein Neustart nötig ist. Jede Prüfung hat ihre Markierung: „OK“, „Zur Information“, „Achtung“ oder „Problem“, und eine Schaltfläche „Öffnen“, die zum passenden Bereich führt.
+## Was geprüft wird
+- Freier Platz auf dem Systemdatenträger: Ist der Datenträger fast voll, kann das System instabil werden.
+- Speicher: ob genug frei ist.
+- Müll: wie viel Platz durch Aufräumen frei wird.
+- Alte Linux-Kernel: überflüssige Versionen, die Gigabytes belegen.
+- Autostart: Zu viele Programme beim Anmelden verlangsamen den Start.
+- Neustart: manchmal nach Updates nötig.
+- Zustand des Datenträgers: SMART und die Oberflächenprüfung brauchen ein Passwort und werden daher getrennt gestartet (Bereich „Wiederherstellung“).
+TIP: Drücken Sie „Erneut prüfen“, nachdem Sie aufgeräumt oder etwas geschlossen haben, und die Note wird aktualisiert.
+GO: tab_health | „Systemzustand“ öffnen
+
+== wizard | Was ist passiert? | Ein Helfer: Wählen Sie Ihre Situation in einfachen Worten
+Wenn Sie nicht wissen, welches Werkzeug Sie brauchen, beschreiben Sie das Problem mit eigenen Worten. Der Assistent schlägt einen Schritt-für-Schritt-Plan und Schaltflächen zum Springen an die richtige Stelle vor.
+IMG: wizard | Der Assistent „Was ist passiert?“
+LEG: 1 | Das Suchfeld: Tippen Sie zum Beispiel „Foto gelöscht“ oder „langsam“. Passende Situationen rücken nach oben.
+LEG: 2 | Situationskarten: „Der Speicherplatz wird knapp“, „Ich habe versehentlich Dateien gelöscht“, „Der Computer ist langsam“, „Ich mache mir Sorgen um meinen Datenträger“, „Ich möchte meine Dateien schützen“, „Ich ersetze meinen Datenträger oder ziehe auf einen neuen um“, „Ein Datenträger oder eine Partition ist verschwunden oder lässt sich nicht öffnen“, „Nach einem Update ist etwas kaputtgegangen“, „Ich habe ein Datenträgerabbild und möchte hineinschauen“, „Nur prüfen, ob alles in Ordnung ist“.
+## So benutzen Sie ihn
+1. Wählen Sie eine Karte oder finden Sie sie über die Suche.
+2. Lesen Sie die Warnung (falls vorhanden) und die Reihenfolge der Schritte.
+3. Drücken Sie neben jedem Schritt auf „Öffnen“: Das Programm wechselt selbst zum richtigen Bereich.
+TIP: Gehen Sie die Schritte der Reihe nach durch und hören Sie auf, sobald das Problem gelöst ist.
+GO: tab_wizard | „Was ist passiert?“ öffnen
+
+@@ Datenträger & Daten
+== space | Wohin ist der Platz verschwunden | Der Analysator: Ordner und Datenträger, die größten oben
+Der Bereich „Speicherplatz“ hat drei Reiter: „Ordner & Datenträger“, „Größte Dateien“ und „Duplikate“. Der erste zeigt, was Platz belegt; die beiden anderen helfen, ihn freizugeben.
+IMG: space_folders | Der Datenträger-Analysator
+LEG: 1 | Auswahl eines Datenträgers oder Ordners. Ihr Home-Ordner, der Systemdatenträger und andere angeschlossene Datenträger werden angezeigt (macOS-Datenträger mit dem Hinweis „nur Lesen“). Drücken Sie „Untersuchen“.
+LEG: 2 | Die Ordnerliste mit farbigen Balken: Die größten stehen oben. Klicken Sie auf einen Ordner, um hineinzugehen, auf „Nach oben“, um zurückzugehen.
+## Was Sie tun können
+- In Ordner gehen und sehen, was darin Platz belegt. Die Analyse ändert nichts.
+- Einen Ordner öffnen oder im Dateimanager anzeigen.
+- Einen unnötigen Ordner oder eine Datei in den Papierkorb legen: Das Programm zeigt zuerst die Größe und fragt nach Bestätigung.
+- Große Dateien direkt im gewählten Ordner finden (die Schaltfläche „Große Dateien hier suchen“).
+- Die Ergebnisse in einem separaten Fenster öffnen, um sie mit einem anderen Datenträger zu vergleichen.
+- Eine nicht eingebundene Partition anklicken, um sie nur lesend einzubinden und zu sehen, was darin ist.
+## Was geschützt ist
+Das Programm erlaubt nicht, Systemordner, Ihren gesamten Home-Ordner, Einhängepunkte von Datenträgern und schreibgeschützte Datenträger zu löschen. Hinweise helfen zu verstehen, was wo liegt: „System — nicht löschen“, „Programmeinstellungen“, „Cache — kann gefahrlos bereinigt werden“.
+GO: tab_disk | „Ordner & Datenträger“ öffnen
+
+== large | Große Dateien und Duplikate | Wir finden schwere und identische Dateien und legen Überflüssiges in den Papierkorb
+Beide Reiter funktionieren gleich: Ort wählen, Suche starten, Überflüssiges ankreuzen und in den Papierkorb legen.
+IMG: file_lists | Eine Liste gefundener Dateien
+LEG: 1 | Kontrollkästchen links: Kreuzen Sie die Dateien an, die Sie entfernen möchten.
+LEG: 2 | Die Summe: wie viele Dateien angekreuzt sind und wie viel Platz frei wird.
+LEG: 3 | Aktionsschaltflächen: „Verschieben…“ (nur für große Dateien) und „In den Papierkorb“.
+## Große Dateien
+1. Wählen Sie, wo gesucht wird: im Home-Ordner oder auf einem beliebigen Datenträger oder in einem Ordner.
+2. Legen Sie die Größe „ab“ fest und drücken Sie „Scannen“. Eine laufende Suche kann angehalten werden.
+3. Das Ergebnis lässt sich nach Kategorie filtern: Abbilder virtueller Maschinen, ISO, Archive, Pakete, Dateien älter als 6 Monate.
+4. Kreuzen Sie an, was Sie brauchen, und drücken Sie „In den Papierkorb“ oder „Verschieben…“: Die Dateien wandern auf einen anderen Datenträger und verschwinden vom alten Ort.
+## Duplikate
+Das Programm vergleicht Dateien nach Inhalt, nicht nach Name. Identische Dateien werden in Gruppen zusammengefasst.
+1. Wählen Sie einen Ort und einen Dateityp: alle, Fotos, Videos, Musik, Dokumente oder Archive.
+2. Drücken Sie „Suchen“. Die Suche läuft in drei Phasen: Dateien durchsehen, vergleichen und auf exakte Übereinstimmung prüfen.
+3. Drücken Sie „Überflüssiges ankreuzen“ und wählen Sie, welche Kopien bleiben: die älteste oder die neueste. Oder kreuzen Sie von Hand an.
+4. Drücken Sie „In den Papierkorb“.
+WARN: In jeder Gruppe bleibt immer mindestens eine Kopie: Das Programm lässt nicht zu, alle anzukreuzen. Versteckte Ordner und Dateien (mit einem Punkt am Namensanfang) werden nicht geprüft.
+TIP: Dateien lassen sich aus dem Papierkorb jederzeit zurückholen, bis Sie ihn leeren (Bereich „Wiederherstellung“).
+GO: tab_large | „Große Dateien“ öffnen
+GO: tab_dups | „Duplikate“ öffnen
+
+== diskmgr | Datenträgerverwaltung | Die Datenträgerkarte und Partitionsoperationen
+Die Datenträgerverwaltung zeigt alle Datenträger und Partitionen und erlaubt, sie in der Größe zu ändern, zu erstellen, zu formatieren und zu löschen. Sie ist so gebaut, dass man versehentlich schwer Schaden anrichtet.
+IMG: disk_map | Datenträgerverwaltung
+LEG: 1 | Die Datenträgerkarte: Jeder farbige Block ist eine Partition, ein gestrichelter Rahmen ist freier Platz. Die gewählte Partition hat einen weißen Rand. Die Farbe zeigt den Typ (System/EFI, Daten, macOS), und der Filter über der Karte kann nur Linux, nur Windows oder nur macOS anzeigen.
+LEG: 2 | Details zur gewählten Partition: Name, Dateisystem, Größe, wie viel belegt ist, wo sie eingebunden ist.
+LEG: 3 | Schaltflächen für Operationen. Die für diese Partition nicht verfügbaren sind grau.
+LEG: 4 | Die Warteschlangenleiste: wie viele Operationen warten, die Schaltflächen „Anwenden“, „Warteschlange abbrechen“ und „Sicherung / Zurückrollen“.
+## Was Sie tun können
+- Größe ändern: eine Partition samt Daten verkleinern oder vergrößern (ext4, NTFS).
+- Zwei benachbarte Partitionen zu einer zusammenführen (die zweite Partition wird gelöscht).
+- Eine Partition in zwei teilen. Die erste behält die Daten.
+- Eine Partition an einen anderen freien Platz verschieben.
+- Eine Partition auf eine andere Partition klonen.
+- Eine neue Partition im freien Platz anlegen und ein Dateisystem und eine Bezeichnung wählen.
+- Eine Partition formatieren. Alle Daten darauf werden vernichtet.
+- Eine Partition löschen oder überschreiben („Überschreiben“: Dateisystemsignaturen und die ersten 64 MiB werden mit Nullen gefüllt).
+- Die Bezeichnung (den Namen) einer Partition ändern.
+- Eine Partition in einen gewählten Ordner einbinden (bis zum Neustart) und Dateien ansehen. macOS-Datenträger öffnen sich nur zum Ansehen.
+- Das Dateisystem auf Fehler prüfen und eine SSD optimieren (TRIM).
+- Eine Partition verstecken oder zeigen, eine Partition aktiv setzen (nur MBR-Tabellen), die Tabelle GPT ↔ MBR umwandeln.
+## Was geschützt ist
+- Systempartitionen und der Datenträger mit dem laufenden System sind als „System (Operationen gesperrt)“ markiert.
+- Eine eingebundene Partition lässt sich nicht ändern: Drücken Sie zuerst „Aushängen“.
+- Formatieren, Löschen und Überschreiben verlangen, dass Sie den Namen der Partition eintippen.
+- Ändert sich die Datenträgerliste (zum Beispiel wird ein USB-Stick eingesteckt), bietet das Programm an, die Karte zu aktualisieren, und verwirft nicht angewendete Operationen, damit es nie mit veralteten Daten arbeitet.
+WARN: Nach dem Ändern der Größe von NTFS kann Windows beim ersten Start den Datenträger prüfen. Das ist normal. Erstellen Sie vor ernsten Operationen eine Sicherung wichtiger Daten.
+GO: tab_diskmgr | „Datenträgerverwaltung“ öffnen
+
+== queue | Operationswarteschlange und Zurückrollen | Wie Änderungen angewendet werden und wie man die Partitionstabelle zurückholt
+Partitionsoperationen werden nicht sofort ausgeführt: Sie reihen sich in eine Warteschlange ein, und Sie sehen das Ergebnis im Voraus.
+IMG: op_queue | Die Operationswarteschlange
+LEG: 1 | Ein Vergleich von „wie es jetzt ist“ und „wie es nach dem Anwenden sein wird“. So sehen Sie, wie sich die Datenträgerkarte ändern wird.
+LEG: 2 | Die Schritte der Warteschlange der Reihe nach. Sie laufen von oben nach unten; beim ersten Fehler hält die Warteschlange an, und die folgenden Schritte werden nicht ausgeführt.
+LEG: 3 | „Warteschlange abbrechen“ leert alles, „Anwenden“ startet sie. Bis dahin bleibt der Datenträger unberührt.
+## So funktioniert es
+1. Wählen Sie eine Partition und eine Operation und füllen Sie die Parameter aus. Die Operation kommt in die Warteschlange („In der Warteschlange: N“).
+2. Fügen Sie bei Bedarf weitere Operationen hinzu. Die Schaltfläche „Letzte Operation rückgängig“ entfernt die letzte.
+3. Drücken Sie „Anwenden“. Das Programm zeigt die Liste der Schritte und speichert eine Kopie der Partitionstabelle.
+4. Warten Sie auf den Abschluss. Der Fortschritt ist in der Statusleiste und im Warteschlangenfeld in der Kopfzeile des Fensters sichtbar; ein Auftrag kann angehalten werden.
+## Zurückrollen
+Die Schaltfläche „Sicherung / Zurückrollen“ zeigt Schnappschüsse der Partitionstabellen: Sie entstehen automatisch bei jedem „Anwenden“ und vor dem Erstellen und Löschen von Partitionen, von Hand mit der Schaltfläche „Schnappschuss erstellen“.
+- Das Zurückrollen stellt nur die Partitionstabelle wieder her, nicht den Inhalt der Dateisysteme. Wurde eine Partition nach dem Schnappschuss in der Größe geändert, können Partitionsgrenze und Dateisystemgröße nicht zusammenpassen.
+- Vor dem Zurückrollen speichert das Programm die aktuelle Tabelle.
+- Zum Bestätigen des Zurückrollens müssen Sie das Wort ZURUECK eintippen.
+- Ein Zurückrollen läuft nicht, solange der Datenträger eingebundene Partitionen hat: Hängen Sie sie zuerst aus. Stellt sich heraus, dass es ein anderer Datenträger ist, wird das Zurückrollen abgebrochen.
+GO: tab_diskmgr | „Datenträgerverwaltung“ öffnen
+
+== backup | Sicherungen | Kopien von Ordnern auf einen anderen Datenträger mit Versionsverlauf und Zeitplan
+Eine Sicherung ist der beste Schutz vor Dateiverlust. Das Programm bewahrt mehrere Versionen auf, und jede neue kopiert nur, was sich geändert hat, daher wird wenig Platz gebraucht.
+IMG: backup | Sicherungsaufträge
+LEG: 1 | Ein Auftrag: Name, was kopiert wird und wohin. Die Schaltfläche „Auftrag erstellen…“ fügt einen neuen hinzu.
+LEG: 2 | Auftragsschaltflächen: „Jetzt sichern“, „Versionen und Wiederherstellung“, „Bearbeiten“, „Auftrag löschen“. Es wird nur der Auftrag gelöscht; bereits erstellte Kopien bleiben auf dem Datenträger.
+LEG: 3 | Versionen: Jede Zeile ist der Zustand Ihrer Ordner zu einem bestimmten Zeitpunkt.
+LEG: 4 | Wiederherstellung: Sie können eine Version öffnen und eine Datei oder einen Ordner zurückholen oder die ganze Version wiederherstellen.
+## So erstellen Sie einen Auftrag
+1. Drücken Sie „Auftrag erstellen…“ und geben Sie ihm einen Namen.
+2. Fügen Sie die Ordner hinzu, die gesichert werden sollen.
+3. Wählen Sie einen Ordner auf einem anderen Datenträger oder USB-Stick für die Kopien.
+4. Legen Sie fest, wie viele Versionen behalten werden. Gibt es mehr, werden die ältesten gelöscht; die neueste Version wird nie gelöscht.
+5. Tragen Sie bei Bedarf ein, was nicht kopiert werden soll: zum Beispiel *.tmp, Cache, Papierkorb.
+6. Wählen Sie einen Zeitplan: aus, täglich, wöchentlich oder eigener (einmalig, alle N Tage, monatlich).
+## Wie der Zeitplan funktioniert
+Die Sicherung läuft von selbst, auch wenn das Programm geschlossen ist (über einen systemd-Benutzer-Timer). War der Computer zu dieser Zeit aus, wird die Sicherung beim nächsten Einschalten erstellt. Wenn sie fertig ist, erhalten Sie eine Benachrichtigung, und der Eintrag landet im „Aktivitätsprotokoll“.
+WARN: Ändert sich der Pfad des Programms (zum Beispiel verschieben Sie seinen Ordner), erstellen Sie den Zeitplan neu: Timer merken sich, wo das Programm liegt.
+## Versionen und Wiederherstellung
+- Öffnen Sie „Versionen und Wiederherstellung“, wählen Sie eine Version und suchen Sie die gewünschte Datei.
+- Drücken Sie „Wiederherstellen…“ neben einer Datei oder einem Ordner oder holen Sie die ganze Version an einen Ort Ihrer Wahl zurück. Bereits vorhandene Dateien werden nicht überschrieben.
+- „Prüfen“ vergleicht die Kopie mit ihrer Beschreibung und sagt, ob sie beschädigt ist.
+- Eine alte Version kann gelöscht werden: Dateien, die andere Versionen brauchen, bleiben erhalten.
+WARN: Kopien auf demselben Datenträger wie die Quellordner helfen nicht, wenn der Datenträger kaputtgeht. Das Programm warnt davor und schlägt vor, einen anderen Datenträger zu wählen.
+## Komprimierung und Passwort
+Ein Auftrag kann Komprimierung (Dokumente brauchen weniger Platz) und Passwortschutz nutzen: Dann sind weder der Inhalt der Dateien noch die Dateiliste ohne Passwort lesbar (AES-256). Ordner- und Dateinamen bleiben sichtbar. Komprimierte und verschlüsselte Sicherungen öffnen sich nur über dieses Programm, nicht im Dateimanager. Für zeitgesteuerte Sicherungen schalten Sie „Passwort merken“ ein: Es liegt in einer Datei, die nur Ihr Konto lesen kann.
+WARN: Ein vergessenes Passwort lässt sich nicht wiederherstellen, und ohne es sind die Sicherungen nicht lesbar. Bewahren Sie das Passwort sicher auf. Wenn Sie Komprimierung oder Passwortmodus ändern, wird die nächste Sicherung vollständig gespeichert.
+## Kopie in die Cloud
+- Schalten Sie in der Aufgabe „Sicherung zusätzlich in die Cloud senden“ ein und verbinden Sie ein Konto: Google Drive, Yandex Disk, MEGA oder einen eigenen FTP/SFTP-Server. Nötig ist das Programm rclone: Das Fenster „Komponenten“ installiert es, oder nutzen Sie sudo apt install rclone.
+- Die Verschlüsselung ist standardmäßig an: Die Cloud sieht nur verschlüsselte Dateien und Namen. Das Passwort liegt auf Ihrem Computer in einer Datei, die nur Ihr Konto lesen kann, damit geplante Sicherungen selbstständig laufen.
+- Der Schalter „Nur in die Cloud“ kopiert nicht auf einen lokalen Datenträger: Die Sicherung geht direkt in die Cloud.
+- Gesendet werden nur neue und geänderte Dateien; frühere Versionen geänderter Dateien landen im Ordner versions. Der erste Lauf dauert immer lange, weil alles gesendet wird. Google Drive hat eine Grenze: Es nimmt nur 2–3 neue Dateien pro Sekunde an, daher gehen viele kleine Dateien, etwa Screenshots, auch bei schnellem Internet langsam. Ein großes Video geht schnell. Das ist eine Grenze von Google selbst.
+- Mit „Aus der Cloud …“ holen Sie Dateien zurück: Sie landen in einem neuen Ordner, aktuelle Dateien werden nicht ersetzt. Der Fortschrittsbalken zeigt verbleibende Dateien, Restzeit und Geschwindigkeit.
+WARN: Ein vergessenes Passwort der Cloud-Sicherung lässt sich nicht wiederherstellen: ohne es sind die Dateien in der Cloud nicht lesbar.
+GO: tab_backup | „Sicherungen“ öffnen
+
+== images | Datenträgerabbilder und Klonen | Eine exakte Kopie eines Datenträgers in einer Datei, Wiederherstellung aus einem Abbild und Kopieren von Datenträger zu Datenträger
+Diese Werkzeuge finden Sie im Bereich „Sicherungen“ (Block „Datenträgerabbilder“: die Schaltflächen „Datenträgerabbild erstellen…“, „Abbild wiederherstellen…“, „Datenträger klonen…“ und „Datenträgerkopie öffnen…“) und im Assistenten „Was ist passiert?“.
+## Drei Aktionen
+- Abbild erstellen: Ein Datenträger oder eine Partition wird in eine Datei gespeichert. Sie können die Komprimierung einschalten (weniger Platz, etwas langsamer). Der Quelldatenträger wird nur gelesen.
+- Abbild wiederherstellen: Das Abbild wird auf den gewählten Datenträger oder die Partition geschrieben. Alles, was dort war, wird ersetzt. Das Abbild wird zuvor geprüft, und nach dem Schreiben werden die Daten zurückgelesen und verglichen.
+- Datenträger klonen: kopiert einen Datenträger (zum Beispiel einen USB-Stick) Byte für Byte auf einen anderen. Daten auf dem Zieldatenträger werden ersetzt.
+## Sicherheitsmaßnahmen
+- Geschrieben werden kann nur auf ein ausgehängtes Gerät. Der Datenträger mit dem laufenden System, eingebundene Partitionen und „Quelle = Ziel“ sind verboten.
+- Das Zielgerät darf nicht kleiner als die Quelle sein.
+- Vorhandene Abbilder werden nie überschrieben: Wählen Sie einen anderen Dateinamen.
+- Zum Schreiben müssen Sie bestätigen, dass Sie verstehen, dass die Daten auf dem Zielgerät vernichtet werden. Das Fenster zeigt, was sich gerade auf dem Gerät befindet.
+## Abbilder in der Cloud
+- Drücken Sie nach dem Erstellen eines Abbilds „Abbild in die Cloud …“; im Modus „Abbild zurückspielen“ lädt „Aus der Cloud …“ ein Abbild herunter.
+- Abbilder sind groß: Hoch- und Herunterladen kann Stunden dauern. Der Fortschrittsbalken zeigt Restzeit und Geschwindigkeit.
+- Das Abbild-Passwort wird nicht gespeichert – notieren Sie es. Vorhandene Dateien werden beim Herunterladen nicht überschrieben.
+TIP: Für einen Datenträger, der bereits ausfällt, nutzen Sie nicht dieses Werkzeug, sondern die „Rettungskopie“ im Bereich „Wiederherstellung“: Sie überspringt nicht lesbare Stellen.
+GO: win:img_create | Abbild erstellen
+GO: win:img_restore | Abbild wiederherstellen
+GO: win:img_clone | Datenträger klonen
+
+@@ Wiederherstellung
+== recovery | Wiederherstellung: was wählen | Papierkorb, gelöschte Dateien, fehlende Partition, Reparatur und Rettung eines Datenträgers
+Der Bereich „Wiederherstellung“ vereint alle Rettungswerkzeuge. Wählen Sie nach der Situation.
+IMG: recovery_flow | Welches Werkzeug wählen
+LEG: 1 | Eine Datei wurde gelöscht: siehe „Papierkorb“, dann „Gelöschte Dateien“.
+LEG: 2 | Ein Datenträger oder eine Partition ist verschwunden oder lässt sich nicht öffnen: „Eine fehlende Partition oder ein fehlender Datenträger“, „Datenträger lässt sich nicht öffnen — reparieren“.
+LEG: 3 | Der Datenträger ist laut, langsam oder fällt aus: „Datenträger auf Fehler prüfen“, dann „Rettungskopie“.
+LEG: 4 | Sie haben ein Abbild (.img) und brauchen Dateien daraus: „Datenträgerkopie öffnen“.
+## Die wichtigste Regel
+Wenn Ihre Daten wichtig sind, schreiben Sie nichts auf den Problemdatenträger. Alle Suchwerkzeuge des Programms lesen den Datenträger nur und speichern Gefundenes auf einem anderen Datenträger.
+WARN: Fällt der Datenträger aus (klackt, verschwindet, sehr langsam), beginnen Sie mit der „Rettungskopie“: Jedes erneute Lesen kann den Datenträger endgültig erledigen.
+GO: tab_rec | „Wiederherstellung“ öffnen
+
+== trash | Papierkorb: gelöschte Dateien zurückholen | Eine Datei an ihren alten Ort zurücklegen oder endgültig löschen
+Die erste Stelle, an der man nachsehen sollte, wenn eine Datei verschwunden ist. Hier ist alles, was Sie in Ihrem Home-Ordner in den Papierkorb gelegt haben (auch aus anderen Bereichen des Programms).
+## Was Sie tun können
+1. Finden Sie die Datei: Die Suche arbeitet mit dem Namen und mit dem Ordner, aus dem die Datei gelöscht wurde.
+2. Drücken Sie „Wiederherstellen“: Die Datei kehrt an ihren alten Ort zurück.
+3. Oder drücken Sie „Endgültig löschen“ oder „Papierkorb leeren“. Solche Dateien lassen sich nicht zurückholen.
+## Was Sie wissen sollten
+- Wiederhergestellt werden kann nur, was noch im Papierkorb liegt.
+- Lag die Datei früher in einem Systemordner, legt das Programm sie dort nicht selbst zurück: Öffnen Sie den Papierkorb und verschieben Sie sie von Hand.
+- Ist die Datei nicht mehr im Papierkorb, aktualisieren Sie die Liste.
+GO: tab_rec#trash | Papierkorb öffnen
+
+== deleted | Gelöschte Dateien | Suche nach Dateien, die am Papierkorb vorbei gelöscht wurden oder nach dem Formatieren verloren gingen
+Wurde eine Datei am Papierkorb vorbei gelöscht (oder der Datenträger formatiert), können ihre Reste noch auf dem Datenträger sein, bis etwas Neues darübergeschrieben wird.
+## So suchen Sie
+1. Drücken Sie „Gelöschte Dateien“. Wählen Sie, was geprüft wird: eine Partition, ein ganzer Datenträger oder eine Abbilddatei.
+2. Kreuzen Sie die Dateitypen an: Fotos, Videos, Musik, Dokumente, Archive, Sonstiges.
+3. Wählen Sie die Methode: „Nur gelöschte (schnell)“ durchsucht den Bereich, den das System als frei ansieht, „Ganze Partition (langsam)“ prüft alles, auch Bereiche unter vorhandenen Dateien, und kann viele Stunden dauern. Für NTFS-Datenträger gibt es den Modus „Gelöschte NTFS-Dateien — mit Namen“: Die Dateien kommen mit ihren alten Namen und Daten zurück.
+4. Wählen Sie einen Ordner für die Ergebnisse. Er muss auf einem anderen Datenträger liegen: Liegt der Ordner auf der geprüften Partition, würde das Gefundene überschreiben, was sich noch retten lässt. Das Programm lässt die Wahl eines solchen Ordners nicht zu.
+5. Drücken Sie „Suche starten“. Der Fortschritt ist im Fenster sichtbar: Gefundene Dateien erscheinen im Ordner, sobald sie gefunden werden, und die Suche kann angehalten werden.
+## Ergebnisse ansehen
+Kreuzen Sie im Fenster „Gefundene Dateien“ an, was Sie brauchen, und drücken Sie „Ausgewählte wiederherstellen“. Fotos lassen sich rechts in der Vorschau ansehen. Die Ergebnisse können nach Typ und Name gefiltert werden; beschädigte Dateien sind standardmäßig ausgeblendet und lassen sich anzeigen. Die ausgewählten Dateien wandern in den Ordner „Wiederhergestellt“. Den Rest können Sie mit der Schaltfläche „Reste löschen“ entfernen.
+TIP: Stellen Sie Dateien nicht auf derselben Partition wieder her, die Sie durchsuchen, und installieren Sie keine neuen Programme auf diesem Datenträger, bis die Wiederherstellung abgeschlossen ist.
+GO: tab_rec#disk | „Dateien und Datenträger retten“ öffnen
+
+== parts | Eine fehlende Partition oder ein fehlender Datenträger | Verlorene Partitionen suchen und wieder in die Tabelle eintragen
+Manchmal „verschwindet“ eine Partition, wird „nicht zugeordnet“, oder ein Datenträger lässt sich nach einem Fehler der Partitionstabelle nicht mehr öffnen. Die Daten darin sind oft unversehrt.
+## So suchen Sie
+1. Wählen Sie einen Datenträger.
+2. Wählen Sie die Methode: Die normale Suche ist schnell, „Gründliche Suche auf dem ganzen Datenträger“ prüft jedes Megabyte und kann auf einem großen Datenträger bis zu einer Stunde dauern.
+3. Drücken Sie „Nach Partitionen suchen“. Das Programm sucht die Anfänge von Dateisystemen (NTFS, FAT, exFAT, ext, XFS, btrfs, APFS, HFS+) und bestimmt daraus die genaue Größe der Partition.
+## Ergebnisse
+- „Verloren“: Die Partition steht nicht in der Tabelle und kann zurückgeholt werden.
+- „Bereits in der Tabelle“: Alles ist an seinem Platz, nichts wiederherzustellen.
+- „Konflikt“: überschneidet sich mit einer vorhandenen Partition; höchstwahrscheinlich ein Rest einer alten.
+- Klicken Sie auf eine gefundene Partition, um zu sehen, was darin ist. Dazu wird die Partition nur lesend eingebunden und sofort wieder ausgehängt.
+- Kreuzen Sie die gewünschten an und drücken Sie „Partitionen wiederherstellen“. Das Programm zeigt einen Vergleich „vorher / nachher“ und speichert eine Kopie der Tabelle. Der Inhalt der Partitionen ändert sich nicht, und nichts wird formatiert.
+GO: tab_rec#disk | „Dateien und Datenträger retten“ öffnen
+
+== fix | Datenträgerreparatur | Prüfen und Reparieren der GPT-Partitionstabelle, des NTFS-Bootsektors und des ext-Superblocks
+Wenn sich ein Datenträger nicht öffnen lässt oder ein Dateisystem beschädigt ist, beginnen Sie hier. Die Prüfung schreibt nichts auf den Datenträger.
+## Was geprüft wird
+- Die GPT-Partitionstabelle: die primäre und die Sicherungskopie der Tabelle. Ist eine beschädigt, lässt sie sich aus der anderen wiederherstellen.
+- NTFS: ob das System als „schmutzig“ markiert ist (Windows wurde nicht ordnungsgemäß heruntergefahren), ob Schnellstart oder Ruhezustand aktiv ist, ob der Bootsektor intakt ist.
+- ext2/3/4: ob der primäre Superblock intakt ist und ob das Dateisystem Fehler hat.
+## So benutzen Sie es
+1. Wählen Sie einen Datenträger und drücken Sie „Datenträger prüfen“.
+2. Für jedes Problem gibt es eine Markierung „OK“, „Problem“ oder „Hinweis“ und eine Erklärung.
+3. Drücken Sie neben einem Problem „Reparieren“ und bestätigen Sie. Vor der Reparatur speichert das Programm eine Kopie der Dienstdaten in /var/backups/linux-system-suite/. Nach der Reparatur läuft die Prüfung erneut.
+## Einschränkungen
+- Eine eingebundene Partition lässt sich nicht prüfen: Hängen Sie sie zuerst in der Datenträgerverwaltung aus.
+- Fällt der Datenträger aus, erstellen Sie zuerst eine Rettungskopie.
+- Befindet sich Windows im Ruhezustand oder im Schnellstart, ist Schreiben auf einen solchen Datenträger gefährlich. Schalten Sie den Schnellstart aus und fahren Sie Windows vollständig herunter.
+GO: tab_rec#disk | „Dateien und Datenträger retten“ öffnen
+
+== rescue | Rettungskopie eines ausfallenden Datenträgers | Eine Kopie des Datenträgers in einer Datei, nicht lesbare Stellen übersprungen, und eine Zustandsprüfung
+Hat der Datenträger begonnen auszufallen? Erstellen Sie zuerst eine Kopie davon in einer Datei: So vermeiden Sie zusätzliche Lesevorgänge und können danach in der Kopie nach Dateien suchen.
+## So gehen Sie vor
+1. Wählen Sie den Datenträger. Das Programm zeigt seinen SMART-Zustand: „gesund“, „Warnzeichen“ oder „schlechter Zustand“, außerdem die Zahl der neu zugewiesenen und ausstehenden Sektoren, die Temperatur und die Betriebsstunden.
+2. Wählen Sie, wohin die Kopie gespeichert wird. Sie brauchen einen anderen Datenträger mit mindestens so viel freiem Platz wie der kopierte groß ist. Das Programm prüft das im Voraus und schlägt passende Orte vor.
+3. Schalten Sie auf Wunsch „Schlechte Stellen wiederholen (langsamer)“ ein: Zuerst wird alles Leichtlesbare kopiert, dann werden die Problembereiche noch mehrmals gelesen.
+4. Drücken Sie „Kopie erstellen“. Nicht lesbare Stellen werden übersprungen und gemerkt. Wurde das Kopieren unterbrochen, starten Sie erneut: Es setzt an derselben Stelle fort.
+5. Die fertige Kopie lässt sich mit der Schaltfläche „Dateien in der Kopie suchen“ öffnen.
+TIP: Der SMART-Status ist nicht für jeden Datenträger verfügbar: USB-Sticks und einige USB-Datenträger haben keinen. Das ist normal.
+GO: win:img_create | Kopierfenster öffnen
+
+== surface | Datenträger auf Fehler prüfen | Eine Karte der Lesegeschwindigkeit und SMART: Erfahren Sie von einem Problem, bevor es eintritt
+Die Prüfung liest den ganzen Datenträger und misst die Geschwindigkeit jedes Bereichs. Langsame und nicht lesbare Stellen sind das erste Zeichen eines nahenden Ausfalls. Standardmäßig wird nichts geschrieben.
+IMG: surface_map | Die Oberflächenkarte des Datenträgers
+LEG: 1 | Die Datenträgerkarte: Jedes Quadrat ist ein Bereich. Die Farbe zeigt die Geschwindigkeit: Grün ist schnell, Gelb und Orange sind langsam, Rot sind Lesefehler.
+LEG: 2 | Ein Diagramm der Lesegeschwindigkeit entlang des Datenträgers: der Anfang links, das Ende rechts. Einbrüche zeigen schlechte Stellen.
+## Das Fenster „Datenträgerprüfung“
+Wählen Sie oben das Gerät. Das Fenster hat drei Reiter:
+- „Standard“: Informationen zum Datenträger (Modell, Seriennummer, Kapazität, Typ HDD/SSD/NVMe/USB, Partitionstabelle).
+- SMART: Die Schaltfläche „SMART lesen“ fragt beim Datenträger die Selbstdiagnose ab (ein Administratorpasswort wird benötigt). Attribute erhalten den Status „GOOD“, „WARNING“ oder „BAD“.
+- „Tests“: die Karte, das Geschwindigkeitsdiagramm, der zu prüfende Bereich (Start- und End-LBA), die Blockgröße und die Schaltflächen „Start“ und „Stopp“.
+## Farben auf der Karte
+Schnell, normal, langsam, sehr langsam, fast hängend, kritisch, Lesefehler. Die Zähler zeigen, wie viele Blöcke in welcher Zeit gelesen wurden (ms pro 1 MB); die Kontrollkästchen schalten die Protokollierung solcher Blöcke ein.
+## So benutzen Sie es
+1. Wählen Sie einen Datenträger.
+2. Lassen Sie den Modus „Nur lesen“ und drücken Sie „Start“. Sie können die Prüfung jederzeit mit „Stopp“ anhalten.
+3. Am Ende sagt das Programm: „Oberfläche in Ordnung“, „Es gibt langsame Bereiche — der Datenträger altert“ oder „Nicht lesbare Bereiche gefunden“. Im zweiten und dritten Fall sichern Sie Ihre wichtigen Daten.
+## Modi für den Umgang mit Problemstellen
+- Nur lesen: Es wird nichts geschrieben. Geeignet für jeden Datenträger.
+- Reparieren (Remap): Nicht lesbare Sektoren werden mit Nullen gefüllt, damit das Laufwerk sie durch Reservesektoren ersetzt. Die Daten darin sind bereits verloren; der Rest wird nicht berührt.
+- Auffrischen: Langsame und schlechte Bereiche werden erneut gelesen und geschrieben: Was lesbar ist, bleibt erhalten, was nicht lesbar ist, wird zu Nullen.
+- Löschen: Solche Bereiche werden mit Nullen gefüllt, und ihre Daten werden vernichtet. Nur für Datenträger, deren Daten nicht gebraucht werden.
+WARN: Modi mit Schreiben verändern den Datenträger. Das Programm verlangt, dass alle Partitionen des Datenträgers ausgehängt sind, zeigt eine Warnung und bittet Sie, „Ich brauche die Daten auf diesem Datenträger nicht oder habe eine Kopie“ anzukreuzen. Ein Stromausfall während des Schreibens kann die Daten des gerade bearbeiteten Bereichs kosten.
+GO: win:surface | Datenträger auf Fehler prüfen
+
+== mount | Datenträgerkopie öffnen | Eine Abbilddatei als gewöhnlichen Datenträger einbinden und die benötigten Dateien herausholen
+Eine Kopiedatei (.img, .raw, .dd, .iso) kann als gewöhnlicher Datenträger eingebunden werden, sodass Sie sie einfach ansehen oder die benötigten Dateien kopieren können. Nur lesend: Weder die Kopie noch ihre Dateien ändern sich.
+## So gehen Sie vor
+1. Drücken Sie „Datenträgerkopie öffnen“ und wählen Sie eine Datei. Das Programm schlägt auch Kopien vor, die es auf dem Computer gefunden hat.
+2. Drücken Sie „Kopie öffnen“. Die Partitionen werden nur lesend eingebunden.
+3. Drücken Sie „Ordner öffnen“ und kopieren Sie, was Sie brauchen.
+4. Wenn Sie fertig sind, drücken Sie „Kopie trennen“.
+TIP: Solange die Kopie eingebunden ist, bleibt sie es auch, wenn Sie das Fenster schließen. Trennen Sie sie mit der Schaltfläche „Kopie trennen“ im selben Fenster.
+GO: win:mount | Datenträgerkopie öffnen
+
+@@ System
+== cleaner | Systembereinigung | Sicher Platz freigeben: temporäre und unnötige Dateien
+Die Bereinigung löscht nur Temporäres und Unnötiges. Persönliche Dateien, Dokumente und Programmeinstellungen werden nicht angetastet.
+IMG: cleaner | Systembereinigung
+LEG: 1 | Wie viel Platz frei werden kann, und die Schaltfläche „Alles bereinigen“.
+LEG: 2 | Eine Markierung an jeder Kategorie: „Sicher“ oder „Nicht rückgängig zu machen“, und ein Hinweis, ob das Administratorpasswort nötig ist.
+LEG: 3 | Die Schaltfläche, die eine bestimmte Kategorie bereinigt.
+## Kategorien
+- Nicht verwendete Pakete: Bibliotheken und Komponenten, die nach dem Entfernen von Programmen übrig sind.
+- Heruntergeladene Installationsdateien: Kopien bereits verwendeter Installer (.deb). Bei Bedarf werden sie erneut heruntergeladen.
+- Vorschaubild-Cache: kleine Vorschaubilder aus Dateimanagern; sie werden neu erstellt.
+- Papierkorb: nur der Papierkorb Ihres Home-Ordners. Nach dem Bereinigen lassen sich die Dateien nicht zurückholen.
+- Alte Versionen von Snap-Apps: frühere Versionen nach einem Update. Aktuelle werden nicht angetastet.
+- Systemprotokolle: alte Aufzeichnungen über den Systembetrieb; die letzten 2 Wochen bleiben erhalten.
+## So bereinigen Sie
+1. Drücken Sie „Erneut prüfen“ und sehen Sie sich die Größen an.
+2. Drücken Sie neben einer Kategorie „Bereinigen“ oder „Alles bereinigen“.
+3. Das Bestätigungsfenster listet auf, was gelöscht wird, mit den Hinweisen „nicht rückgängig zu machen“ und „das Administratorpasswort wird benötigt“.
+4. Bestätigen Sie. Ist es fertig, zeigt das Programm, wie viel Platz frei wurde.
+TIP: Müssen Sie etwas Gelöschtes zurückholen? Sehen Sie sich „Wiederherstellung“ an.
+GO: tab_clean | „Systembereinigung“ öffnen
+
+== apps | Programme: Deinstallation | Eine Liste aller Programme und sauberes Entfernen samt Resten
+Der Bereich „Deinstallation“ hat zwei Reiter: „Programme“ (die Deinstallation) und „Kernel & Quellen“.
+IMG: uninstaller | Die Deinstallation
+LEG: 1 | Suche nach Name oder Paket, Sortierung nach Name oder Größe, ein Filter nach Quelle (auch „Portable“ Programme) und der Schalter „Systempakete anzeigen“.
+LEG: 2 | Kontrollkästchen: Kreuzen Sie die Programme an, die Sie entfernen möchten. Sie sehen, wie viel Platz sie belegen.
+LEG: 3 | Die Schaltflächen „Entfernen“ und „Mit Einstellungen entfernen“.
+## Zwei Arten des Entfernens
+- „Entfernen“: Das Programm wird entfernt, seine Einstellungen bleiben. Installieren Sie es erneut, ist alles wie zuvor.
+- „Mit Einstellungen entfernen“: Das Programm wird samt seinen Einstellungen aus den Systemordnern entfernt. Persönliche Dateien bleiben unberührt.
+## Schutz vor Fehlern
+- Vor dem Entfernen prüft das Programm, was das System zusammen mit den gewählten Programmen entfernen würde, und zeigt zusätzliche Pakete.
+- Würde das Entfernen Systempakete betreffen, ohne die Linux nicht arbeiten kann, wird es abgebrochen.
+- Konnte die Prüfung nicht durchgeführt werden, wird das Entfernen aus Sicherheitsgründen ebenfalls abgebrochen.
+- Systempakete sind standardmäßig ausgeblendet; zeigt man sie an, sind sie mit „System“ markiert und lassen sich nicht entfernen.
+## Reste nach dem Entfernen
+Nach dem Entfernen findet das Programm Daten in Ihrem Ordner (Einstellungen, Cache) und schlägt vor, Unnötiges anzukreuzen und zu löschen. Was hier gelöscht wird, lässt sich nicht wiederherstellen; „Behalten“ rührt nichts an.
+## Portable Programme
+Portable Programme, die einfach in einem Ordner liegen (zum Beispiel ein AppImage), werden samt ihren Dateien und der Verknüpfung gelöscht. Sie lassen sich nicht wiederherstellen: Die vollständige Liste wird vor der Bestätigung angezeigt.
+GO: tab_uninst | „Deinstallation“ öffnen
+
+== kernels | Alte Kernel und Update-Quellen | Gigabytes freigeben und unnötige Drittquellen entfernen
+Der Kernel ist das Herz des Systems. Nach Updates bleiben alte Kernel zurück und belegen Gigabytes.
+## Kernel
+- Es ist sicher, alle außer dem aktuellen (von dem das System gestartet wurde) und dem neuesten zu entfernen: Diese bleiben immer erhalten.
+- Drücken Sie „Alle alten entfernen“ (oder „Entfernen“ bei einem einzelnen Kernel) und bestätigen Sie. Ein Administratorpasswort wird benötigt. Kernel sind markiert: „Läuft gerade“, „Neuester“, „Alt“.
+- Will apt zum Entfernen auch andere Pakete entfernen, entfernt das Programm aus Sicherheitsgründen nichts.
+## Softwarequellen
+Quellen sind die Orte, von denen das System Updates bezieht. Offizielle Systemquellen sind geschützt. Drittquellen (PPAs) können entfernt werden, wenn sie nicht mehr gebraucht werden: Programme daraus erhalten dann keine Updates mehr. Eine Kopie der Quelldatei bleibt erhalten, sodass sich die Quelle zurückholen lässt.
+GO: tab_kern | „Alte Kernel & Quellen“ öffnen
+
+== autostart | Autostart | Welche Programme beim Anmelden starten
+Zusätzliche Programme beim Anmelden verlangsamen den Start des Computers. Hier verwalten Sie sie: Nichts wird gelöscht, und was Sie ausgeschaltet haben, lässt sich wieder einschalten.
+IMG: autostart | Die Autostart-Liste
+LEG: 1 | Der Schalter: schaltet den Start eines Programms beim Anmelden ein oder aus.
+LEG: 2 | Die Schaltfläche „Aus dem Autostart entfernen“. Das Programm selbst bleibt installiert.
+## Was Sie tun können
+- Ein Programm ausschalten, damit es beim Anmelden nicht startet.
+- Mit der Schaltfläche „Programm hinzufügen“ ein Programm hinzufügen.
+- Einen Eintrag entfernen. Bei Systemeinträgen bleibt das bisherige Startverhalten bestehen.
+- Diensteinträge sind markiert: Am besten lassen Sie sie unangetastet.
+Änderungen gelten ab der nächsten Anmeldung.
+GO: tab_auto | „Autostart“ öffnen
+
+== ram | RAM und Prozesse | Was Speicher und Prozessor belegt und wie man Überflüssiges schließt
+Ist der Computer langsam, öffnen Sie diesen Bereich: Er zeigt, welche Programme Speicher und Prozessor beanspruchen.
+IMG: ram | Speicher und Prozesse
+LEG: 1 | Der Speicherbalken: wie viel RAM (und Swap) belegt ist. Farbe und Hinweis warnen, wenn der Speicher knapp ist.
+LEG: 2 | Die Programmliste: die schwersten zuerst. Sie können nach Speicher oder Prozessor sortieren und nach Namen suchen.
+LEG: 3 | Der Lastanzeiger jedes Prozesses.
+## So geben Sie Speicher frei
+1. Drücken Sie „Speicher freigeben…“: Das Programm zeigt die schwersten Ihrer Programme.
+2. Kreuzen Sie die unnötigen an und drücken Sie „Markierte schließen“. Speichern Sie zuerst Ihre Arbeit: Nicht gespeicherte Daten können verloren gehen.
+3. Bestätigen Sie. Reagiert ein Programm nicht, wird das erzwungene Schließen („Erzwingen“) angeboten.
+
+Ein einzelnes Programm können Sie auch mit der Schaltfläche „Schließen“ in der Liste beenden. Das Suchfeld und die Filter „Meine Programme“ und „Alle Prozesse (inkl. System)“ helfen beim Finden; die Schaltfläche „Prozesse anzeigen“ klappt alle Teile eines Programms auf.
+## Schutz
+- Systemprozesse und Prozesse anderer Benutzer lassen sich nicht schließen.
+- Das Programm selbst und das, was es gestartet hat, lassen sich nicht schließen.
+- Die Speichermenge ist ungefähr: Von mehreren Prozessen gemeinsam genutzter Speicher wird nicht doppelt gezählt.
+GO: tab_ram | „RAM & Prozesse“ öffnen
+
+@@ Weiteres
+== history | Aktivitätsprotokoll | Was das Programm getan hat und wie es endete
+Das Protokoll hilft zu verstehen, was passiert ist: Löschungen, Bereinigungen, Sicherungen, Datenträgeroperationen. Geplante Sicherungen, die liefen, während das Programm geschlossen war, erscheinen ebenfalls hier.
+IMG: history | Das Aktivitätsprotokoll
+LEG: 1 | Eine erfolgreiche Aktion.
+LEG: 2 | Ein Fehler: Klicken Sie auf die Zeile, um Details zu sehen.
+## Was Sie tun können
+- Die Einträge ansehen und zwischen „Alle Ereignisse“ und „Nur Fehler“ wechseln.
+- Das Protokoll leeren: Es wird nur der Ereignisverlauf gelöscht, Ihre Dateien und Kopien bleiben unberührt.
+Das ausführliche technische Auftragsprotokoll liegt in ~/.local/state/linux-system-suite/jobs.log: Möglicherweise werden Sie gebeten, es anzuhängen, wenn ein Problem untersucht werden muss.
+GO: tab_history | „Aktivitätsprotokoll“ öffnen
+
+== settings | Komponenten und Fenstereinstellungen | Schaltflächen der Kopfzeile, fehlende Hilfsprogramme installieren, Sprache und Fensteransicht
+Rechts in der Kopfzeile des Fensters gibt es mehrere Schaltflächen.
+## Operationswarteschlange
+Die Schaltfläche mit einer Liste zeigt, welche Aufträge gerade laufen, und lässt Sie sie anhalten. Gibt es keine Aufträge, steht das dort.
+## Komponenten (das Zahnrad)
+Für den vollen Betrieb werden kleine Systemprogramme gebraucht: parted und e2fsprogs (Partitionen und ext4), ntfs-3g (Windows), dosfstools und exfatprogs (USB-Sticks), smartmontools (Datenträgerzustand), ddrescue und testdisk (Datenrettung) und weitere. Das Fenster zeigt, was bereits installiert ist, wie wichtig eine Komponente ist („Erforderlich“, „Empfohlen“, „Optional“) und wofür sie dient. Fehlende werden mit einer Schaltfläche „Fehlende installieren“ installiert: Sie brauchen das Administratorpasswort und Internet.
+## Fensteransicht
+- „Abstand unten“: Verschieben Sie den Regler, wenn ein Dock oder Panel den unteren Fensterrand verdeckt. Wählen Sie einen Wert, bei dem die Statusleiste sichtbar ist.
+- „Fenstergröße zurücksetzen“ stellt die Standardgröße wieder her.
+## Sprache
+Die Sprachliste in der Kopfzeile. Das Programm wählt die Systemsprache selbst; ist sie nicht in der Liste, wird Englisch verwendet.
+GO: tab_health | „Systemzustand“ öffnen
+
+== widget | Widget in der oberen Leiste | Datenträger, Last und Vorgänge ohne die Anwendung zu öffnen
+Das Widget ist ein Symbol in der oberen GNOME-Leiste oder in der Cinnamon-Leiste (Linux Mint). Es arbeitet auch bei geschlossenem Programmfenster und ändert nichts am System: Es zeigt nur an. Eingeschaltet wird es mit dem Schalter im Fenster „Komponenten“ (Zahnrad in der Kopfzeile); daneben ist die Einstellungs-Schaltfläche.
+## Was es zeigt
+- Oben eine Gesamtbewertung: „Alles in Ordnung“ oder was Aufmerksamkeit braucht.
+- Runde Anzeigen: Prozessor, Speicher, Temperatur und Akku.
+- Ein Diagramm der Prozessor- und Speicherlast der letzten Minuten.
+- Datenträger: Name, belegter Platz, Temperatur, Betriebsstunden und SMART-Zustand („Gesund“, „Auffälligkeiten“, „Gefahr“). Ohne Daten steht dort „Zustand noch unbekannt“.
+- Datensicherungen: wann die letzte Sicherung war (auch in der Cloud). „Noch keine Sicherungen“ heißt, dass noch keine Aufgabe gelaufen ist.
+## Vorgänge
+- Solange Kopieren, Abbilder oder ein Cloud-Upload laufen, erscheint oben der Block „Vorgänge“: wie viele Vorgänge, welcher läuft und wie viel Prozent fertig sind.
+- Bei Cloud-Sicherungen sehen Sie auch, wie viele Dateien noch fehlen und wie lange es etwa dauert.
+- Ist alles fertig, verschwindet der Block von selbst.
+## Benachrichtigungen zu Datenträgern
+- Das Programm meldet, wenn ein Datenträger überhitzt oder sich sein Zustand verschlechtert. Nur einmal, ohne Wiederholung hintereinander: die nächste Erinnerung zum selben Datenträger kommt frühestens nach sechs Stunden.
+- Droht ein Ausfall, rät die Meldung zu einer Sicherung.
+- Ausgeschaltet wird das in den Widget-Einstellungen unter „Benachrichtigen, wenn ein Datenträger überhitzt oder sich verschlechtert“.
+TIP: Wird ein Datenträger oft zu heiß, prüfen Sie Belüftung und Staub und kopieren Sie wichtige Daten auf einen anderen Datenträger.
+
+== bugreport | Fehler melden | Wie Sie dem Entwickler einen Bericht senden, ohne Persönliches preiszugeben
+Die Schaltfläche mit dem Warndreieck in der Kopfleiste bereitet einen Fehlerbericht vor. Das Programm sendet nichts von selbst: Eine GitHub-Seite öffnet sich mit dem vorbereiteten Text, und Sie senden ihn per Klick auf der Website ab.
+IMG: bugreport | Das Berichtsfenster
+LEG: 1 | Der ganze Bericht: Sie können ihn lesen und jede Zeile löschen.
+LEG: 2 | Das Feld „Was ist passiert?“: mit eigenen Worten, ohne persönliche Daten.
+LEG: 3 | Kopieren und in eine Datei speichern.
+LEG: 4 | Das GitHub-Issue: Es öffnet sich im Browser, und Sie senden es selbst ab.
+## So funktioniert es
+1. Klicken Sie in der Kopfleiste auf „Fehler melden“.
+2. Warten Sie einen Moment: Das Programm sammelt den Bericht und zeigt ihn vollständig an.
+3. Lesen Sie den Text. Jede Zeile lässt sich löschen, und im Feld „Was ist passiert?“ können Sie das Problem mit eigenen Worten beschreiben.
+4. Klicken Sie auf „Auf GitHub öffnen“: Im Browser öffnet sich die Seite für ein neues Issue mit dem vorbereiteten Text. Ein GitHub-Konto ist nötig.
+5. Prüfen Sie den Text und klicken Sie auf „Submit new issue“. Wenn Sie nicht senden möchten, schließen Sie die Seite einfach: Es wird nichts gesendet.
+## Was im Bericht steht
+- Programmversion, Name und Version des Systems, Desktop, Oberflächensprache.
+- Bibliotheksversionen und die Liste fehlender Komponenten.
+- Technische Fehlermeldungen: was kaputtging und wo im Programm.
+- Bei fehlgeschlagenen Vorgängen nur Zeit und Fehlercode, ohne Namen von Datenträgern, Ordnern oder Aufgaben.
+## Was nicht im Bericht steht
+- Ihre Dateien, deren Namen, Ordner und Namen von Sicherungsaufgaben.
+- Ihr Benutzer- und Computername.
+- Passwörter, Schlüssel, E-Mail-Adressen, IP- und MAC-Adressen, Seriennummern von Datenträgern.
+- Webadressen und Cloud-Konten.
+WARN: Issues auf GitHub sind für alle sichtbar. Lesen Sie den Text vor dem Senden und löschen Sie alles, was Sie nicht teilen möchten.
+TIP: Vor der Anzeige ersetzt das Programm persönliche Daten durch eine Markierung wie „<…>“. Haben Sie kein GitHub-Konto, klicken Sie auf „Kopieren“ oder „In Datei speichern“ und geben den Bericht auf beliebigem Weg weiter.
+
+== about | Über das Programm und Updates | Version, GitHub-Link und sicheres Aktualisieren
+Der Bereich „Über das Programm“ (unten in der Liste links) zeigt die Version und ein Diagramm, was das Programm in den letzten 14 Tagen auf Ihrem Computer getan hat, und verlinkt die GitHub-Seite des Autors. Dort werden auch Updates geprüft.
+IMG: about | Der Bereich „Über das Programm“
+LEG: 1 | Programmversion und eine Schaltfläche mit Link zu GitHub.
+LEG: 2 | Diagramm: was das Programm in 14 Tagen getan hat. Grün: erfolgreich, rot: Fehler.
+LEG: 3 | Updates prüfen und installieren.
+LEG: 4 | Programm in den Zustand nach der Installation zurücksetzen.
+## So aktualisieren Sie
+1. Öffnen Sie „Über das Programm“ und klicken Sie auf „Nach Updates suchen“.
+2. Gibt es eine neue Version, lesen Sie die Neuerungen und klicken Sie auf „Herunterladen und installieren“.
+3. Das Programm lädt die Datei und prüft die Prüfsumme: eine beschädigte oder manipulierte Datei wird verworfen.
+4. Bestätigen Sie die Installation, geben Sie das Administratorpasswort ein und starten Sie das Programm neu.
+## Was dabei gesendet wird
+- Die Prüfung erfolgt nur auf Knopfdruck; das Programm geht nicht von selbst online.
+- Die Anfrage geht nur an GitHub und enthält nichts über Sie oder Ihren Computer.
+- Einstellungen, Sicherungsaufgaben und Cloud-Anmeldung bleiben beim Update erhalten.
+## Programm zurücksetzen
+- Die Schaltfläche „Programm zurücksetzen …“ entfernt Einstellungen, Sicherungsaufgaben, Zeitpläne, gespeicherte Passwörter, Cloud-Anmeldung und Protokolle.
+- Das Programm fragt nach und listet auf, was entfernt wird.
+- Die Sicherungen selbst, Abbilder und Ihre Dateien bleiben unberührt; danach schließt sich das Programm.
+WARN: Sind Sicherungen verschlüsselt und das Passwort nirgends notiert, lassen sie sich nach dem Zurücksetzen nicht mehr entschlüsseln. Notieren Sie die Passwörter vorher.
+TIP: Hat ein Release keine Prüfsumme, ist die automatische Installation deaktiviert: Öffnen Sie die Release-Seite und laden Sie die Datei selbst herunter.
+
+== faq | Häufig gestellte Fragen | Kurze Antworten auf die beliebtesten Fragen
+## Das Programm hat nach einem Passwort gefragt. Ist das normal?
+Ja. Datenträgeroperationen, das Bereinigen von Systemdateien und das Installieren von Paketen laufen als Administrator, und das System fragt Ihr Passwort im normalen Fenster ab. Das Programm sieht oder speichert das Passwort nie.
+## Eine Datei wurde gelöscht und ist nicht im Papierkorb. Was nun?
+Öffnen Sie „Wiederherstellung“ → „Gelöschte Dateien“. Schreiben Sie keine neuen Daten auf diesen Datenträger und speichern Sie das Gefundene auf einem anderen Datenträger.
+## Eine Partition oder ein Datenträger lässt sich nicht öffnen
+Öffnen Sie „Was ist passiert?“ → „Ein Datenträger oder eine Partition ist verschwunden oder lässt sich nicht öffnen“. Zuerst „Datenträgerreparatur“ (sie schreibt ohne Ihre Bestätigung nichts), dann „Eine fehlende Partition“.
+## Eine Kopie eines Datenträgers oder einer Partition
+Für einen gesunden Datenträger nutzen Sie „Datenträgerabbilder“; für bereits ausfallende Datenträger die „Rettungskopie“.
+## Kann ich den Computer benutzen, während das Programm arbeitet?
+Ja. Aufwendige Operationen laufen im Hintergrund; der Fortschritt ist in der Statusleiste und im Warteschlangenfeld sichtbar. Trennen Sie keine Datenträger, mit denen das Programm gerade arbeitet.
+## Das Programm ist eingefroren oder etwas hat nicht funktioniert
+Details werden ins Auftragsprotokoll geschrieben: ~/.local/state/linux-system-suite/jobs.log, und bei einem eingefrorenen Fenster in hang.log daneben.
+## macOS-Datenträger
+APFS- und HFS+-Datenträger öffnen sich nur lesend: Das ist zuverlässiger. Ändern Sie ihre Dateien in macOS selbst.
+GO: tab_wizard | „Was ist passiert?“ öffnen

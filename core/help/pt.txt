@@ -1,0 +1,529 @@
+@@ Primeiros passos
+== start | Primeiros passos | Como a janela do programa está organizada e onde encontrar cada coisa
+Este programa ajuda a cuidar de um computador com Linux: ver para onde foi o espaço, limpar, fazer backups, resgatar arquivos apagados e trabalhar com cuidado com os discos. Tudo é explicado com palavras simples, e ações perigosas sempre pedem a sua confirmação.
+IMG: overview | A janela principal
+LEG: 1 | A barra lateral. Aqui estão todas as seções do programa, agrupadas por assunto: “VISÃO GERAL”, “DISCOS E DADOS”, “SISTEMA”. Clique em uma linha para abrir a seção.
+LEG: 2 | Botões no cabeçalho da janela: a fila de operações, “Componentes” (a engrenagem) e “Aparência da janela”. Mais no artigo “Componentes e configurações da janela”.
+LEG: 3 | A escolha do idioma da interface. Na primeira execução o idioma segue o do sistema; se não estiver na lista, usa-se inglês.
+LEG: 4 | A área de trabalho da seção escolhida.
+LEG: 5 | A barra de status embaixo: diz brevemente o que está acontecendo agora ou como terminou a última ação.
+## Se você não sabe por onde começar
+- Abra “Saúde do sistema”: o programa verifica o seu computador e mostra o que vale a pena corrigir.
+- Se algo deu errado (arquivos sumiram, um disco não abre, o espaço acabou), abra “O que aconteceu?” e escolha a sua situação. O programa sugere o que fazer e em que ordem.
+- Se você só quer arrumar a casa, veja “Limpeza do sistema” e “Espaço em disco”.
+## Como as ações perigosas são tratadas
+Tudo o que pode alterar ou apagar dados é feito em três passos: você escolhe a ação, o programa mostra exatamente o que vai acontecer e só depois da sua confirmação (às vezes é preciso digitar o nome do disco) começa. Mais no artigo “Como o programa protege os seus dados”.
+TIP: Abaixo de cada artigo desta ajuda há botões “Abrir”: eles levam à seção correspondente.
+GO: tab_health | Abrir “Saúde do sistema”
+GO: tab_wizard | Abrir “O que aconteceu?”
+
+== basics | Discos, partições e arquivos em palavras simples | O que são disco, partição, sistema de arquivos e imagem
+Para usar o programa com segurança basta entender quatro palavras.
+IMG: concept_disk | Do disco físico aos seus arquivos
+LEG: 1 | Um disco é um dispositivo físico: um disco rígido (HDD), uma unidade de estado sólido (SSD, NVMe), um pen drive ou um disco externo.
+LEG: 2 | Uma partição é um “compartimento” do disco. Um disco pode ser dividido em várias partes: por exemplo, uma para o Windows, outra para o Linux e uma terceira para dados. A lista de partes fica na tabela de partições (GPT ou MBR).
+LEG: 3 | Um sistema de arquivos é o modo como uma partição guarda os arquivos: NTFS (Windows), ext4 (Linux), FAT32 e exFAT (pen drives), APFS e HFS+ (macOS). Uma partição sem sistema de arquivos é considerada vazia.
+LEG: 4 | Pastas e arquivos são o que você vê no gerenciador de arquivos.
+## Palavras úteis
+- Montar uma partição significa tornar o seu conteúdo acessível como uma pasta. Desmontar é “soltar” o disco com segurança para que possa ser removido ou alterado.
+- Uma imagem de disco é uma cópia exata de um disco ou partição em um único arquivo (.img). Depois dá para trazer tudo de volta a partir da imagem.
+- Um backup é uma cópia das suas pastas em outro disco, com histórico de versões.
+- SMART é o automonitoramento embutido no disco: informa desgaste e falhas.
+- O disco do sistema é aquele em que o Linux está instalado. O programa o protege de operações perigosas.
+## Regras que vale lembrar
+- Uma cópia no mesmo disco não ajuda se o disco falhar. Guarde cópias em outro disco ou em um pen drive.
+- Se um arquivo foi apagado, não grave dados novos nesse disco: os restos do que foi apagado podem ser sobrescritos.
+- O Linux abre discos de macOS (APFS, HFS+) somente para leitura: só é seguro alterá-los no próprio macOS.
+
+== safety | Como o programa protege os seus dados | Confirmações, a Lixeira, cópias de dados de serviço e proteção do sistema
+O programa foi feito para que seja difícil errar.
+IMG: safety | Quatro proteções
+LEG: 1 | Confirmação antes de cada ação perigosa. A janela diz o que vai acontecer e o que será perdido. Nas ações mais perigosas (formatar, apagar uma partição) é preciso digitar o nome da partição ou marcar “Eu entendo…”.
+LEG: 2 | A Lixeira em vez de apagar. Os arquivos que você remove em “Arquivos grandes”, “Localizador de duplicados” e no analisador vão para a Lixeira e podem ser recuperados. Os arquivos só são apagados de vez quando você mesmo esvazia a Lixeira.
+LEG: 3 | Cópias antes das mudanças. Antes de editar a tabela de partições o programa guarda uma cópia dela em ~/partition_backups, e antes de reparar um disco guarda uma cópia dos dados de serviço em /var/backups/linux-system-suite/. Qualquer mudança de partições pode ser revertida.
+LEG: 4 | Proteção do que é importante. Pastas do sistema, o disco do sistema e partições montadas são protegidos: o programa se recusa a apagá-los ou alterá-los e explica por quê.
+## Além disso
+- As operações de disco primeiro entram em uma fila e você vê como o mapa do disco vai mudar. Até que você pressione “Aplicar”, nada muda no disco.
+- Quando o programa apenas lê um disco (busca de arquivos apagados, verificação da superfície, cópia do disco), não grava nada nele.
+- Tudo o que o programa faz como administrador pede a sua senha pela janela padrão do sistema.
+- Cada ação é registrada no histórico: veja “Registro de atividades”.
+WARN: Nenhum programa pode garantir que os dados voltem. Guarde sempre os dados importantes em um backup em outro disco.
+GO: tab_backup | Abrir “Backups”
+GO: tab_history | Abrir “Registro de atividades”
+
+@@ Visão geral
+== health | Saúde do sistema | Uma verificação rápida do computador: espaço, memória, lixo, kernels, inicialização
+Esta seção abre primeiro. Ela não precisa de senha de administrador e não altera nada: apenas olha e aconselha.
+IMG: health | A seção “Saúde do sistema”
+LEG: 1 | A nota geral: “Excelente”, “Boa”, “Poderia ser melhor” ou “Precisa de atenção”, e um breve resumo da verificação.
+LEG: 2 | Blocos: carga do processador, memória em uso e espaço livre no disco do sistema, e há quanto tempo o computador está ligado.
+LEG: 3 | O monitor ao vivo: um gráfico da carga do processador e da memória no último minuto e meio. Atualiza-se sozinho.
+LEG: 4 | Verificações: espaço livre, memória, lixo, kernels antigos, inicialização, se é preciso reiniciar. Cada uma tem a sua marca: “OK”, “Para sua informação”, “Atenção” ou “Problema”, e um botão “Abrir” que leva à seção certa.
+## O que é verificado
+- O espaço livre no disco do sistema: se o disco está quase cheio, o sistema pode ficar instável.
+- A memória: se há bastante livre.
+- O lixo: quanto espaço a limpeza pode liberar.
+- Kernels antigos do Linux: versões extras que ocupam gigabytes.
+- Programas de inicialização: programas demais ao entrar na sessão deixam a partida lenta.
+- Reinicialização: às vezes necessária após atualizações.
+- Estado do disco: SMART e a verificação da superfície precisam de senha, por isso são iniciados separadamente (seção “Recuperação”).
+TIP: Pressione “Verificar de novo” depois de limpar ou fechar algo, e a nota é atualizada.
+GO: tab_health | Abrir “Saúde do sistema”
+
+== wizard | O que aconteceu? | Um assistente: escolha a sua situação com palavras simples
+Se você não sabe qual ferramenta precisa, descreva o problema com as suas palavras. O assistente propõe um plano passo a passo e botões para ir ao lugar certo.
+IMG: wizard | O assistente “O que aconteceu?”
+LEG: 1 | A caixa de busca: digite, por exemplo, “apaguei uma foto” ou “lento”. As situações correspondentes sobem para o topo.
+LEG: 2 | Cartões de situações: “Estou ficando sem espaço em disco”, “Apaguei arquivos sem querer”, “O computador está lento”, “Estou preocupado com o meu disco”, “Quero proteger os meus arquivos”, “Vou trocar de disco ou mudar para um novo”, “Um disco ou partição sumiu ou não abre”, “Algo quebrou depois de uma atualização”, “Tenho uma imagem de disco e quero ver o que há dentro”, “Só verificar se está tudo bem”.
+## Como usar
+1. Escolha um cartão ou encontre-o pela busca.
+2. Leia o aviso (se houver) e a ordem dos passos.
+3. Pressione “Abrir” ao lado de cada passo: o programa vai sozinho à seção certa.
+TIP: Siga os passos em ordem e pare assim que o problema for resolvido.
+GO: tab_wizard | Abrir “O que aconteceu?”
+
+@@ Discos e dados
+== space | Para onde foi o espaço | O analisador: pastas e discos, os mais pesados no topo
+A seção “Espaço em disco” tem três abas: “Pastas e discos”, “Arquivos grandes” e “Duplicados”. A primeira mostra o que ocupa espaço; as outras duas ajudam a liberá-lo.
+IMG: space_folders | O analisador de discos
+LEG: 1 | A escolha de um disco ou pasta. São mostradas a sua pasta pessoal, o disco do sistema e outros discos conectados (com o rótulo “somente leitura” para discos de macOS). Pressione “Explorar”.
+LEG: 2 | A lista de pastas com barras coloridas: as mais pesadas no topo. Clique em uma pasta para entrar nela e em “Subir” para voltar.
+## O que você pode fazer
+- Entrar nas pastas e ver o que ocupa espaço nelas. A análise não altera nada.
+- Abrir uma pasta ou mostrá-la no gerenciador de arquivos.
+- Enviar para a Lixeira uma pasta ou arquivo desnecessário: o programa mostra primeiro o tamanho e pede confirmação.
+- Encontrar arquivos grandes na própria pasta escolhida (o botão “Encontrar arquivos grandes aqui”).
+- Abrir os resultados em uma janela separada para comparar com outro disco.
+- Clicar em uma partição desmontada para montá-la somente para leitura e ver o que há dentro.
+## O que é protegido
+O programa não permite apagar pastas do sistema, toda a sua pasta pessoal, pontos de montagem de discos e discos somente leitura. Rótulos ajudam a entender o que é cada coisa: “Sistema — não apagar”, “Configurações de aplicativos”, “Cache — pode limpar com segurança”.
+GO: tab_disk | Abrir “Pastas e discos”
+
+== large | Arquivos grandes e duplicados | Encontramos arquivos pesados e idênticos e enviamos o que sobra para a Lixeira
+As duas abas funcionam da mesma forma: escolha um lugar, inicie a busca, marque o que sobra e envie para a Lixeira.
+IMG: file_lists | Uma lista de arquivos encontrados
+LEG: 1 | Caixas à esquerda: marque os arquivos que você quer remover.
+LEG: 2 | O total: quantos arquivos estão marcados e quanto espaço será liberado.
+LEG: 3 | Botões de ação: “Mover…” (só para arquivos grandes) e “Para a Lixeira”.
+## Arquivos grandes
+1. Escolha onde procurar: a pasta pessoal ou qualquer disco ou pasta.
+2. Defina o tamanho “a partir de” e pressione “Verificar”. Uma busca em andamento pode ser parada.
+3. O resultado pode ser filtrado por categoria: imagens de máquinas virtuais, ISO, arquivos compactados, pacotes, arquivos com mais de 6 meses.
+4. Marque o que precisar e pressione “Para a Lixeira” ou “Mover…”: os arquivos vão para outro disco e somem do lugar antigo.
+## Duplicados
+O programa compara os arquivos pelo conteúdo, não pelo nome. Arquivos idênticos são reunidos em grupos.
+1. Escolha um lugar e um tipo de arquivo: todos, fotos, vídeo, música, documentos ou arquivos compactados.
+2. Pressione “Buscar”. A busca ocorre em três etapas: exame dos arquivos, comparação e verificação de correspondência exata.
+3. Pressione “Marcar o que sobra”, escolhendo quais cópias manter: as mais antigas ou as mais novas. Ou marque à mão.
+4. Pressione “Para a Lixeira”.
+WARN: Em cada grupo sempre fica pelo menos uma cópia: o programa não deixa marcar todas. Pastas e arquivos ocultos (com um ponto no início do nome) não são verificados.
+TIP: Os arquivos sempre podem ser recuperados da Lixeira até você esvaziá-la (seção “Recuperação”).
+GO: tab_large | Abrir “Arquivos grandes”
+GO: tab_dups | Abrir “Duplicados”
+
+== diskmgr | Gerenciador de discos | O mapa de discos e as operações com partições
+O Gerenciador de discos mostra todos os discos e partições e permite redimensioná-los, criá-los, formatá-los e apagá-los. Foi feito para que seja difícil causar dano por acidente.
+IMG: disk_map | Gerenciador de discos
+LEG: 1 | O mapa do disco: cada bloco colorido é uma partição, uma moldura tracejada é espaço livre. A partição selecionada tem contorno branco. A cor indica o tipo (sistema/EFI, dados, macOS), e o filtro acima do mapa pode mostrar só Linux, só Windows ou só macOS.
+LEG: 2 | Detalhes da partição selecionada: nome, sistema de arquivos, tamanho, quanto está usado, onde está montada.
+LEG: 3 | Botões de operações. Os indisponíveis para esta partição ficam cinza.
+LEG: 4 | A barra da fila: quantas operações aguardam, os botões “Aplicar”, “Cancelar a fila” e “Backup / Reversão”.
+## O que você pode fazer
+- Redimensionar: reduzir ou aumentar uma partição junto com os dados (ext4, NTFS).
+- Mesclar duas partições vizinhas em uma (a segunda partição é apagada).
+- Dividir uma partição em duas. A primeira mantém os dados.
+- Mover uma partição para outro espaço livre.
+- Clonar uma partição para outra partição.
+- Criar uma nova partição no espaço livre e escolher um sistema de arquivos e um rótulo.
+- Formatar uma partição. Todos os dados nela serão destruídos.
+- Apagar uma partição ou limpá-la (“Limpar”: as assinaturas do sistema de arquivos e os primeiros 64 MiB são preenchidos com zeros).
+- Alterar o rótulo (o nome) de uma partição.
+- Montar uma partição em uma pasta escolhida (até reiniciar) e navegar pelos arquivos. Discos de macOS abrem só para visualização.
+- Verificar erros do sistema de arquivos e otimizar um SSD (TRIM).
+- Ocultar ou mostrar uma partição, tornar uma partição ativa (só tabelas MBR), converter a tabela GPT ↔ MBR.
+## O que é protegido
+- Partições do sistema e o disco com o sistema em execução são marcados como “sistema (operações bloqueadas)”.
+- Uma partição montada não pode ser alterada: primeiro pressione “Desmontar”.
+- Formatar, apagar e limpar exigem digitar o nome da partição.
+- Se a lista de discos mudar (por exemplo, um pen drive for inserido), o programa propõe atualizar o mapa e descarta operações não aplicadas, para nunca trabalhar com dados desatualizados.
+WARN: Depois de redimensionar NTFS, o Windows pode verificar o disco na primeira inicialização. Isso é normal. Antes de operações sérias, faça um backup dos dados importantes.
+GO: tab_diskmgr | Abrir “Gerenciador de discos”
+
+== queue | Fila de operações e reversão | Como as mudanças são aplicadas e como recuperar a tabela de partições
+As operações com partições não são executadas na hora: entram em uma fila, e você vê o resultado com antecedência.
+IMG: op_queue | A fila de operações
+LEG: 1 | Uma comparação entre “como está agora” e “como ficará depois de aplicar”. Assim se vê como o mapa do disco vai mudar.
+LEG: 2 | Os passos da fila em ordem. Eles são executados de cima para baixo; no primeiro erro a fila para e os passos seguintes não são executados.
+LEG: 3 | “Cancelar a fila” limpa tudo, “Aplicar” a inicia. Até lá o disco não é tocado.
+## Como funciona
+1. Escolha uma partição e uma operação e preencha os parâmetros. A operação entra na fila (“Na fila: N”).
+2. Adicione mais operações se precisar. O botão “Desfazer a última operação” remove a última.
+3. Pressione “Aplicar”. O programa mostra a lista de passos e salva uma cópia da tabela de partições.
+4. Aguarde a conclusão. O progresso é visível na barra de status e no painel da fila no cabeçalho da janela; uma tarefa pode ser parada.
+## Reversão
+O botão “Backup / Reversão” mostra instantâneos das tabelas de partições: eles são feitos automaticamente a cada “Aplicar” e antes de criar e apagar partições, e manualmente com o botão “Criar instantâneo”.
+- A reversão restaura apenas a tabela de partições, não o conteúdo dos sistemas de arquivos. Se uma partição foi redimensionada depois do instantâneo, o limite da partição e o tamanho do sistema de arquivos podem não coincidir.
+- Antes de reverter, o programa salva a tabela atual.
+- Para confirmar uma reversão é preciso digitar a palavra REVERTER.
+- A reversão não é executada enquanto o disco tiver partições montadas: desmonte-as primeiro. Se o disco for outro, a reversão é cancelada.
+GO: tab_diskmgr | Abrir “Gerenciador de discos”
+
+== backup | Backups | Cópias de pastas para outro disco com histórico de versões e agendamento
+Um backup é a melhor proteção contra a perda de arquivos. O programa guarda várias versões, e cada nova copia só o que mudou, por isso é preciso pouco espaço.
+IMG: backup | Tarefas de backup
+LEG: 1 | Uma tarefa: nome, o que é copiado e para onde. O botão “Criar tarefa…” adiciona uma nova.
+LEG: 2 | Botões da tarefa: “Copiar agora”, “Versões e restauração”, “Editar”, “Excluir tarefa”. Apenas a tarefa é excluída; as cópias já feitas permanecem no disco.
+LEG: 3 | Versões: cada linha é o estado das suas pastas em um determinado momento.
+LEG: 4 | Restauração: você pode abrir uma versão e trazer de volta um arquivo ou pasta, ou restaurar a versão inteira.
+## Como criar uma tarefa
+1. Pressione “Criar tarefa…” e dê um nome a ela.
+2. Adicione as pastas a serem salvas.
+3. Escolha uma pasta em outro disco ou pen drive para guardar as cópias.
+4. Defina quantas versões manter. Quando houver mais, as mais antigas são apagadas; a versão mais recente nunca é apagada.
+5. Se precisar, informe o que não copiar: por exemplo *.tmp, cache, Lixeira.
+6. Escolha um agendamento: desligado, todo dia, toda semana ou personalizado (uma vez, a cada N dias, mensal).
+## Como o agendamento funciona
+O backup roda sozinho mesmo com o programa fechado (por meio de um temporizador de usuário do systemd). Se o computador estava desligado nessa hora, o backup é feito na próxima vez que for ligado. Ao terminar, você recebe uma notificação e o registro vai para o “Registro de atividades”.
+WARN: Se o caminho do programa mudar (por exemplo, você mover a pasta dele), crie o agendamento de novo: os temporizadores lembram onde o programa está.
+## Versões e restauração
+- Abra “Versões e restauração”, escolha uma versão e encontre o arquivo de que precisa.
+- Pressione “Restaurar…” ao lado de um arquivo ou pasta, ou traga de volta a versão inteira para um lugar à sua escolha. Arquivos que já existem não são sobrescritos.
+- “Verificar” compara a cópia com a sua descrição e informa se ela está danificada.
+- Uma versão antiga pode ser excluída: os arquivos necessários a outras versões são mantidos.
+WARN: Cópias no mesmo disco das pastas de origem não ajudam se o disco quebrar. O programa avisa sobre isso e sugere escolher outro disco.
+## Compressão e senha
+Uma tarefa pode usar compressão (documentos ocupam menos espaço) e proteção por senha: então nem o conteúdo dos arquivos nem a lista deles pode ser lido sem a senha (AES-256). Os nomes de pastas e arquivos continuam visíveis. Cópias comprimidas e criptografadas abrem apenas por este programa, não no gerenciador de arquivos. Para cópias agendadas ative «Lembrar a senha»: ela fica em um arquivo que só a sua conta lê.
+WARN: Uma senha esquecida não pode ser recuperada e sem ela as cópias não podem ser lidas. Guarde a senha em local seguro. Se mudar a compressão ou o modo de senha, a próxima cópia é salva por inteiro.
+## Cópia na nuvem
+- Na tarefa ative «Enviar também a cópia para a nuvem» e ligue uma conta: Google Drive, Yandex Disk, MEGA ou o seu servidor FTP/SFTP. É preciso o programa rclone: a janela «Componentes» instala-o, ou use sudo apt install rclone.
+- A cifra está ativa por defeito: a nuvem só vê ficheiros e nomes cifrados. A palavra-passe fica no seu computador num ficheiro que só a sua conta lê, para que as cópias agendadas corram sozinhas.
+- O interruptor «Só na nuvem» não copia para um disco local: a cópia vai direta para a nuvem.
+- Só são enviados ficheiros novos e alterados; as versões anteriores dos alterados vão para a pasta versions. A primeira execução é sempre longa porque tudo é enviado. O Google Drive tem um limite: aceita só 2–3 ficheiros novos por segundo, por isso muitos ficheiros pequenos, como capturas de ecrã, vão devagar mesmo com internet rápida. Um vídeo grande vai depressa. É um limite do próprio Google.
+- Com «Da nuvem…» recupera os ficheiros: são descarregados para uma pasta nova e os atuais não são substituídos. A barra de progresso mostra os ficheiros em falta, o tempo e a velocidade.
+WARN: Uma palavra-passe esquecida da cópia na nuvem não pode ser recuperada: sem ela os ficheiros na nuvem não se leem.
+GO: tab_backup | Abrir “Backups”
+
+== images | Imagens de disco e clonagem | Uma cópia exata de um disco em um arquivo, restauração a partir de uma imagem e cópia de disco para disco
+Essas ferramentas estão na seção “Backups” (o bloco “Imagens de disco”: os botões “Criar imagem de disco…”, “Restaurar imagem…”, “Clonar disco…” e “Abrir uma cópia de disco…”) e no assistente “O que aconteceu?”.
+## Três ações
+- Criar uma imagem: um disco ou partição é salvo em um arquivo. Você pode ativar a compressão (menos espaço, um pouco mais lento). O disco de origem é apenas lido.
+- Restaurar uma imagem: a imagem é gravada no disco ou partição escolhido. Tudo o que havia lá é substituído. A imagem é verificada antes e, após a gravação, os dados são relidos e comparados.
+- Clonar um disco: copia um disco (por exemplo, um pen drive) para outro byte a byte. Os dados do disco de destino são substituídos.
+## Medidas de segurança
+- Só é possível gravar em um dispositivo desmontado. O disco com o sistema em execução, partições montadas e “origem = destino” são proibidos.
+- O dispositivo de destino não pode ser menor que a origem.
+- Imagens existentes nunca são sobrescritas: escolha outro nome de arquivo.
+- Para gravar, você deve confirmar que entende que os dados do dispositivo de destino serão destruídos. A janela mostra o que há agora no dispositivo.
+## Imagens na nuvem
+- Depois de criar uma imagem prima «Enviar imagem para a nuvem…»; no modo «Restaurar imagem» o botão «Da nuvem…» descarrega a imagem de volta.
+- As imagens são grandes: enviar e descarregar pode demorar horas. A barra de progresso mostra o tempo restante e a velocidade.
+- A palavra-passe da imagem não é guardada: anote-a. Os ficheiros existentes não são substituídos ao descarregar.
+TIP: Para um disco que já está falhando, não use esta ferramenta, mas a “Cópia de resgate” na seção “Recuperação”: ela pula os pontos ilegíveis.
+GO: win:img_create | Criar imagem
+GO: win:img_restore | Restaurar imagem
+GO: win:img_clone | Clonar disco
+
+@@ Recuperação
+== recovery | Recuperação: o que escolher | A Lixeira, arquivos apagados, partição perdida, reparo e resgate de um disco
+A seção “Recuperação” reúne todas as ferramentas de resgate. Escolha conforme a situação.
+IMG: recovery_flow | Qual ferramenta escolher
+LEG: 1 | Um arquivo foi apagado: veja “Lixeira” e depois “Arquivos apagados”.
+LEG: 2 | Um disco ou partição sumiu ou não abre: “Uma partição ou disco perdido”, “O disco não abre — repará-lo”.
+LEG: 3 | O disco faz barulho, está lento ou falhando: “Verificar falhas do disco” e depois “Cópia de resgate”.
+LEG: 4 | Você tem uma imagem (.img) e precisa de arquivos dela: “Abrir uma cópia de disco”.
+## A regra principal
+Se os seus dados são importantes, não grave nada no disco com problema. Todas as ferramentas de busca do programa apenas leem o disco e salvam o que encontram em outro disco.
+WARN: Se o disco está falhando (faz cliques, some, está muito lento), comece pela “Cópia de resgate”: cada nova leitura pode acabar com o disco.
+GO: tab_rec | Abrir “Recuperação”
+
+== trash | Lixeira: recuperar arquivos apagados | Devolver um arquivo ao lugar antigo ou apagá-lo de vez
+O primeiro lugar para olhar quando um arquivo some. Aqui está tudo o que você enviou à Lixeira na sua pasta pessoal (inclusive de outras seções do programa).
+## O que você pode fazer
+1. Encontre o arquivo: a busca funciona pelo nome e pela pasta de onde o arquivo foi apagado.
+2. Pressione “Restaurar”: o arquivo volta ao lugar antigo.
+3. Ou pressione “Excluir permanentemente” ou “Esvaziar a Lixeira”. Esses arquivos não podem ser recuperados.
+## O que é preciso saber
+- Só é possível restaurar o que ainda está na Lixeira.
+- Se o arquivo estava antes em uma pasta do sistema, o programa não o devolverá para lá sozinho: abra a Lixeira e mova-o à mão.
+- Se o arquivo não está mais na Lixeira, atualize a lista.
+GO: tab_rec#trash | Abrir a Lixeira
+
+== deleted | Arquivos apagados | Busca de arquivos apagados sem passar pela Lixeira ou perdidos após formatar
+Se um arquivo foi apagado sem passar pela Lixeira (ou o disco foi formatado), seus restos podem continuar no disco até que algo novo seja gravado por cima.
+## Como procurar
+1. Pressione “Arquivos apagados”. Escolha o que verificar: uma partição, um disco inteiro ou um arquivo de imagem.
+2. Marque os tipos de arquivo: fotos, vídeo, música, documentos, arquivos compactados, outros.
+3. Escolha o método: “Somente apagados (rápido)” procura na área que o sistema considera livre, “Partição inteira (lento)” verifica tudo, inclusive áreas sob arquivos existentes, e pode levar muitas horas. Para discos NTFS há o modo “Arquivos NTFS apagados — com nomes”: os arquivos voltam com os nomes e datas antigos.
+4. Escolha uma pasta para os resultados. Ela deve ficar em outro disco: se a pasta estiver na partição examinada, o que for encontrado sobrescreveria o que ainda pode ser salvo. O programa não permite escolher essa pasta.
+5. Pressione “Iniciar busca”. O progresso é visível na janela: os arquivos encontrados aparecem na pasta conforme são achados, e a busca pode ser parada.
+## Ver os resultados
+Na janela “Arquivos encontrados” marque o que precisar e pressione “Restaurar selecionados”. As fotos podem ser vistas em prévia à direita. Os resultados podem ser filtrados por tipo e nome; arquivos danificados ficam ocultos por padrão e podem ser exibidos. Os arquivos selecionados vão para a pasta “Restaurados”. O resto pode ser apagado com o botão “Apagar sobras”.
+TIP: Não restaure arquivos na mesma partição que você está examinando e não instale programas novos nesse disco até terminar a recuperação.
+GO: tab_rec#disk | Abrir “Resgatar arquivos e discos”
+
+== parts | Uma partição ou disco perdido | Buscar partições perdidas e colocá-las de volta na tabela
+Às vezes uma partição “some”, fica “não alocada” ou um disco deixa de abrir após uma falha na tabela de partições. Os dados dentro costumam estar intactos.
+## Como procurar
+1. Escolha um disco.
+2. Escolha o método: a busca normal é rápida, “Busca minuciosa em todo o disco” verifica cada megabyte e em um disco grande pode levar até uma hora.
+3. Pressione “Buscar partições”. O programa procura os inícios de sistemas de arquivos (NTFS, FAT, exFAT, ext, XFS, btrfs, APFS, HFS+) e, com eles, determina o tamanho exato da partição.
+## Resultados
+- “Perdida”: a partição não está na tabela e pode ser trazida de volta.
+- “Já na tabela”: está tudo no lugar, não há o que restaurar.
+- “Conflito”: sobrepõe-se a uma partição existente; muito provavelmente é resto de uma antiga.
+- Clique em uma partição encontrada para ver o que há nela. Para isso a partição é montada somente para leitura e desmontada logo em seguida.
+- Marque as que precisa e pressione “Restaurar partições”. O programa mostra uma comparação “antes / depois” e salva uma cópia da tabela. O conteúdo das partições não muda e nada é formatado.
+GO: tab_rec#disk | Abrir “Resgatar arquivos e discos”
+
+== fix | Reparo de disco | Verificação e correção da tabela de partições GPT, do setor de boot NTFS e do superbloco ext
+Se um disco não abre ou um sistema de arquivos está danificado, comece aqui. A verificação não grava nada no disco.
+## O que é verificado
+- A tabela de partições GPT: a cópia principal e a de reserva da tabela. Se uma estiver danificada, pode ser restaurada a partir da outra.
+- NTFS: se o sistema está marcado como “sujo” (o Windows não foi desligado corretamente), se a inicialização rápida ou a hibernação está ativada, se o setor de boot está íntegro.
+- ext2/3/4: se o superbloco principal está íntegro e se há erros no sistema de arquivos.
+## Como usar
+1. Escolha um disco e pressione “Verificar disco”.
+2. Para cada problema há uma marca “OK”, “Problema” ou “Nota” e uma explicação.
+3. Pressione “Corrigir” ao lado de um problema e confirme. Antes da correção, o programa salva uma cópia dos dados de serviço em /var/backups/linux-system-suite/. Depois da correção, a verificação roda de novo.
+## Limitações
+- Uma partição montada não pode ser verificada: desmonte-a primeiro no Gerenciador de discos.
+- Se o disco está falhando, faça antes uma cópia de resgate.
+- Se o Windows está hibernado ou em inicialização rápida, gravar nesse disco é perigoso. Desative a inicialização rápida e desligue o Windows por completo.
+GO: tab_rec#disk | Abrir “Resgatar arquivos e discos”
+
+== rescue | Cópia de resgate de um disco com falhas | Uma cópia do disco em um arquivo, pulando os pontos ilegíveis, e uma verificação do estado
+O disco começou a falhar? Primeiro faça uma cópia dele em um arquivo: isso evita leituras extras, e depois você pode procurar arquivos na cópia.
+## Como fazer
+1. Escolha o disco. O programa mostra o seu estado SMART: “saudável”, “sinais de alerta” ou “mau estado”, além do número de setores realocados e pendentes, da temperatura e das horas de uso.
+2. Escolha onde salvar a cópia. É preciso outro disco com espaço livre de pelo menos o tamanho do que está sendo copiado. O programa verifica isso antes e sugere lugares adequados.
+3. Se quiser, ative “Repetir pontos ruins (mais lento)”: primeiro é copiado tudo o que se lê com facilidade, depois as áreas problemáticas são lidas mais algumas vezes.
+4. Pressione “Criar cópia”. Os pontos ilegíveis são pulados e lembrados. Se a cópia foi interrompida, inicie de novo: ela continua do mesmo ponto.
+5. A cópia pronta pode ser aberta com o botão “Procurar arquivos na cópia”.
+TIP: O estado SMART não está disponível em todos os discos: pen drives e alguns discos USB não têm. Isso é normal.
+GO: win:img_create | Abrir a janela de cópia
+
+== surface | Verificação de falhas do disco | Um mapa da velocidade de leitura e SMART: saiba de um problema antes que ele aconteça
+A verificação lê todo o disco e mede a velocidade de cada área. Pontos lentos e ilegíveis são o primeiro sinal de uma falha próxima. Por padrão nada é gravado.
+IMG: surface_map | O mapa da superfície do disco
+LEG: 1 | O mapa do disco: cada quadrado é uma área. A cor indica a velocidade: verde é rápido, amarelo e laranja são lentos, vermelho são erros de leitura.
+LEG: 2 | Um gráfico da velocidade de leitura ao longo do disco: o início à esquerda, o fim à direita. As quedas mostram os pontos ruins.
+## A janela “Verificação do disco”
+Escolha o dispositivo no alto. A janela tem três abas:
+- “Padrão”: informações sobre o disco (modelo, número de série, capacidade, tipo HDD/SSD/NVMe/USB, tabela de partições).
+- SMART: o botão “Ler SMART” pede ao disco o seu autodiagnóstico (é preciso a senha de administrador). Os atributos recebem o estado “GOOD”, “WARNING” ou “BAD”.
+- “Testes”: o mapa, o gráfico de velocidade, o intervalo a verificar (LBA inicial e final), o tamanho do bloco e os botões “Iniciar” e “Parar”.
+## Cores no mapa
+Rápido, normal, lento, muito lento, quase travado, crítico, erros de leitura. Os contadores mostram quantos blocos foram lidos em cada tempo (ms por 1 MB); as caixas ativam o registro desses blocos.
+## Como usar
+1. Escolha um disco.
+2. Deixe o modo “Somente leitura” e pressione “Iniciar”. Você pode parar a verificação a qualquer momento com “Parar”.
+3. No fim o programa diz: “A superfície está boa”, “Há áreas lentas — o disco está envelhecendo” ou “Áreas ilegíveis encontradas”. No segundo e no terceiro caso, faça backup dos dados importantes.
+## Modos para lidar com pontos problemáticos
+- Somente leitura: nada é gravado. Serve para qualquer disco.
+- Reparar (Remap): setores ilegíveis são preenchidos com zeros para que a unidade os substitua por setores reserva. Os dados neles já estão perdidos; o resto não é tocado.
+- Atualizar: áreas lentas e ruins são lidas e gravadas de novo: o que é legível é mantido, o que é ilegível vira zeros.
+- Apagar: essas áreas são preenchidas com zeros e os seus dados são destruídos. Só para discos cujos dados não são necessários.
+WARN: Modos que gravam alteram o disco. O programa exige que todas as partições do disco estejam desmontadas, mostra um aviso e pede para marcar “Não preciso dos dados deste disco ou tenho uma cópia”. Uma queda de energia durante a gravação pode fazer perder os dados da área em processamento.
+GO: win:surface | Verificar falhas do disco
+
+== mount | Abrir uma cópia de disco | Conectar um arquivo de imagem como um disco comum e pegar os arquivos de que precisa
+Um arquivo de cópia (.img, .raw, .dd, .iso) pode ser conectado como um disco comum para você apenas olhar ou copiar os arquivos de que precisa. Somente leitura: nem a cópia nem os seus arquivos mudarão.
+## Como fazer
+1. Pressione “Abrir uma cópia de disco” e escolha um arquivo. O programa também oferece cópias que encontrou no computador.
+2. Pressione “Abrir cópia”. As partições são conectadas somente para leitura.
+3. Pressione “Abrir pasta” e copie o que precisar.
+4. Quando terminar, pressione “Desconectar cópia”.
+TIP: Enquanto a cópia estiver conectada, ela continua conectada mesmo que você feche a janela. Desconecte-a com o botão “Desconectar cópia” na mesma janela.
+GO: win:mount | Abrir uma cópia de disco
+
+@@ Sistema
+== cleaner | Limpeza do sistema | Liberar espaço com segurança: arquivos temporários e desnecessários
+A limpeza apaga apenas o temporário e o desnecessário. Arquivos pessoais, documentos e configurações de aplicativos não são tocados.
+IMG: cleaner | Limpeza do sistema
+LEG: 1 | Quanto espaço pode ser liberado e o botão “Limpar tudo”.
+LEG: 2 | Uma marca em cada categoria: “Seguro” ou “Não pode ser desfeito”, e uma nota dizendo se a senha de administrador é necessária.
+LEG: 3 | O botão que limpa uma categoria específica.
+## Categorias
+- Pacotes não usados: bibliotecas e componentes que sobraram após a remoção de programas.
+- Arquivos de instaladores baixados: cópias de instaladores (.deb) já usados. São baixados de novo se necessário.
+- Cache de miniaturas: pequenas imagens de prévia dos gerenciadores de arquivos; são recriadas.
+- Lixeira: apenas a Lixeira da sua pasta pessoal. Depois da limpeza os arquivos não podem ser recuperados.
+- Versões antigas de aplicativos Snap: versões anteriores após uma atualização. As atuais não são tocadas.
+- Registros do sistema: registros antigos do funcionamento do sistema; as últimas 2 semanas são mantidas.
+## Como limpar
+1. Pressione “Verificar de novo” e veja os tamanhos.
+2. Pressione “Limpar” ao lado de uma categoria ou “Limpar tudo”.
+3. A janela de confirmação lista o que será apagado, com as notas “não pode ser desfeito” e “será necessária a senha de administrador”.
+4. Confirme. Quando terminar, o programa mostra quanto espaço foi liberado.
+TIP: Precisa trazer de volta algo apagado? Veja “Recuperação”.
+GO: tab_clean | Abrir “Limpeza do sistema”
+
+== apps | Programas: desinstalação | Uma lista de todos os programas e remoção organizada, inclusive dos restos
+A seção “Desinstalador” tem duas abas: “Programas” (o desinstalador) e “Kernels e fontes”.
+IMG: uninstaller | O desinstalador
+LEG: 1 | Busca por nome ou pacote, ordenação por nome ou tamanho, um filtro por origem (inclusive programas “Portáteis”) e o botão “Mostrar pacotes do sistema”.
+LEG: 2 | Caixas: marque os programas que você quer remover. Dá para ver quanto espaço ocupam.
+LEG: 3 | Os botões “Remover” e “Remover com configurações”.
+## Duas formas de remover
+- “Remover”: o programa é removido e as suas configurações ficam. Se você o instalar de novo, tudo estará como antes.
+- “Remover com configurações”: o programa é removido junto com as suas configurações das pastas do sistema. Arquivos pessoais não são tocados.
+## Proteção contra erros
+- Antes de remover, o programa verifica o que o sistema removerá junto com os programas escolhidos e mostra os pacotes extras.
+- Se a remoção afetasse pacotes do sistema sem os quais o Linux não funciona, ela é cancelada.
+- Se a verificação não pôde ser feita, a remoção também é cancelada por segurança.
+- Os pacotes do sistema ficam ocultos por padrão; se você os mostrar, aparecem marcados como “Sistema” e não podem ser removidos.
+## Restos depois da remoção
+Depois de remover, o programa encontra dados na sua pasta (configurações, cache) e propõe marcar o que não é necessário e apagar. O que é apagado aqui não pode ser restaurado; “Manter” não toca em nada.
+## Programas portáteis
+Programas portáteis que apenas ficam em uma pasta (por exemplo, um AppImage) são apagados junto com os seus arquivos e o atalho. Não podem ser restaurados: a lista completa é mostrada antes da confirmação.
+GO: tab_uninst | Abrir “Desinstalador”
+
+== kernels | Kernels antigos e fontes de atualização | Liberar gigabytes e remover fontes de terceiros desnecessárias
+O kernel é o coração do sistema. Após atualizações, kernels antigos ficam e ocupam gigabytes.
+## Kernels
+- É seguro remover todos, exceto o atual (aquele com que o sistema iniciou) e o mais novo: esses são sempre mantidos.
+- Pressione “Remover todos os antigos” (ou “Remover” em um kernel) e confirme. É preciso a senha de administrador. Os kernels são marcados: “Em uso agora”, “O mais novo”, “Antigo”.
+- Se, para remover, o apt quiser remover também outros pacotes, o programa não remove nada, por segurança.
+## Fontes de software
+Fontes são de onde o sistema obtém atualizações. As fontes oficiais do sistema são protegidas. Fontes de terceiros (PPAs) podem ser removidas se não forem mais necessárias: os programas delas deixarão de receber atualizações. Uma cópia do arquivo da fonte é mantida, então a fonte pode ser trazida de volta.
+GO: tab_kern | Abrir “Kernels e fontes antigos”
+
+== autostart | Inicialização | Quais programas iniciam ao entrar na sessão
+Programas extras ao entrar na sessão deixam o início do computador mais lento. Aqui você os gerencia: nada é apagado, e o que você desligou pode ser ligado de novo.
+IMG: autostart | A lista de inicialização
+LEG: 1 | O interruptor: liga ou desliga o início de um programa ao entrar na sessão.
+LEG: 2 | O botão “Remover da inicialização”. O programa em si continua instalado.
+## O que você pode fazer
+- Desligar um programa para que não inicie ao entrar na sessão.
+- Adicionar um programa com o botão “Adicionar programa”.
+- Remover uma entrada. Nas entradas do sistema, o comportamento de início anterior permanece.
+- Entradas de serviço são marcadas: é melhor não mexer nelas.
+As mudanças valem a partir da próxima vez que você entrar na sessão.
+GO: tab_auto | Abrir “Inicialização”
+
+== ram | RAM e processos | O que usa memória e processador e como fechar o que sobra
+Se o computador está lento, abra esta seção: ela mostra quais programas usam memória e processador.
+IMG: ram | Memória e processos
+LEG: 1 | A barra de memória: quanta RAM (e swap) está em uso. A cor e a dica avisam quando a memória está acabando.
+LEG: 2 | A lista de programas: os mais pesados primeiro. Dá para ordenar por memória ou por processador e buscar pelo nome.
+LEG: 3 | O indicador de carga de cada processo.
+## Como liberar memória
+1. Pressione “Liberar memória…”: o programa mostra os mais pesados dos seus programas.
+2. Marque os desnecessários e pressione “Fechar marcados”. Salve antes o seu trabalho: dados não salvos podem ser perdidos.
+3. Confirme. Se um programa não responde, é oferecido o fechamento forçado (“Forçar fechamento”).
+
+Você também pode fechar um único programa com o botão “Fechar” da lista. A caixa de busca e os filtros “Meus programas” e “Todos os processos (incl. sistema)” ajudam a achar o que precisa; o botão “Mostrar processos” expande todas as partes de um programa.
+## Proteção
+- Processos do sistema e de outros usuários não podem ser fechados.
+- O próprio programa e o que o iniciou não podem ser fechados.
+- A quantidade de memória é aproximada: a memória compartilhada entre processos não é contada duas vezes.
+GO: tab_ram | Abrir “RAM e processos”
+
+@@ Mais
+== history | Registro de atividades | O que o programa fez e como terminou
+O registro ajuda a entender o que aconteceu: exclusões, limpezas, backups, operações de disco. Backups agendados que rodaram com o programa fechado também aparecem aqui.
+IMG: history | O registro de atividades
+LEG: 1 | Uma ação bem-sucedida.
+LEG: 2 | Um erro: clique na linha para ver os detalhes.
+## O que você pode fazer
+- Ver as entradas e alternar entre “Todos os eventos” e “Somente erros”.
+- Limpar o registro: apenas o histórico de eventos é apagado, os seus arquivos e cópias não são tocados.
+O registro técnico detalhado das tarefas fica em ~/.local/state/linux-system-suite/jobs.log: talvez peçam que você o anexe se um problema precisar ser investigado.
+GO: tab_history | Abrir “Registro de atividades”
+
+== settings | Componentes e configurações da janela | Botões do cabeçalho, instalação de utilitários que faltam, idioma e aparência da janela
+Há vários botões à direita do cabeçalho da janela.
+## Fila de operações
+O botão com uma lista mostra quais tarefas estão em execução agora e permite pará-las. Quando não há tarefas, ele diz isso.
+## Componentes (a engrenagem)
+Para o funcionamento completo são necessários pequenos utilitários do sistema: parted e e2fsprogs (partições e ext4), ntfs-3g (Windows), dosfstools e exfatprogs (pen drives), smartmontools (estado dos discos), ddrescue e testdisk (resgate de dados) e outros. A janela mostra o que já está instalado, o quanto um componente é necessário (“Obrigatório”, “Recomendado”, “Opcional”) e para que serve. Os que faltam são instalados com um botão, “Instalar o que falta”: serão necessários a senha de administrador e a internet.
+## Aparência da janela
+- “Margem inferior”: mova o controle se um dock ou painel cobrir a parte de baixo da janela. Escolha um valor em que a barra de status fique visível.
+- “Redefinir tamanho da janela” devolve o tamanho padrão.
+## Idioma
+A lista de idiomas no cabeçalho. O programa escolhe sozinho o idioma do sistema; se não estiver na lista, usa-se inglês.
+GO: tab_health | Abrir “Saúde do sistema”
+
+== widget | Widget da barra superior | Discos, carga e operações sem abrir o programa
+O widget é um ícone na barra superior do GNOME ou no painel do Cinnamon (Linux Mint). Funciona mesmo com a janela do programa fechada e não altera nada no sistema: apenas mostra informações. É ligado com o interruptor na janela «Componentes» (a engrenagem no cabeçalho); ao lado está o botão de configurações.
+## O que mostra
+- Uma avaliação geral no topo: «Tudo certo» ou o que precisa de atenção.
+- Indicadores redondos: processador, memória, temperatura e bateria.
+- Um gráfico da carga do processador e da memória nos últimos minutos.
+- Discos: nome, espaço usado, temperatura, horas de uso e estado SMART («Saudável», «Com avisos», «Perigo»). Sem dados, aparece «Estado ainda desconhecido».
+- Backups: quando foi o último (inclusive na nuvem). «Ainda não houve backups» significa que nenhuma tarefa foi executada até agora.
+## Operações
+- Enquanto cópias, imagens ou um envio para a nuvem estão em andamento, aparece no topo o bloco «Operações»: quantas há, qual está em execução e quantos por cento estão feitos.
+- Nos backups na nuvem também se vê quantos arquivos faltam e quanto falta, aproximadamente.
+- Quando tudo termina, o bloco desaparece sozinho.
+## Avisos sobre discos
+- O programa avisa se um disco superaquecer ou piorar de estado. Uma vez só, sem repetições seguidas: o próximo aviso sobre o mesmo disco vem no mínimo seis horas depois.
+- Se um disco puder falhar, o aviso recomenda fazer um backup.
+- Os avisos são desligados nas configurações do widget, em «Avisar se um disco superaquecer ou piorar de estado».
+TIP: Se um disco esquenta com frequência, verifique a ventilação e a poeira e copie os dados importantes para outro disco.
+
+== bugreport | Relatar um problema | Como enviar um relatório ao desenvolvedor sem revelar nada pessoal
+O botão com o triângulo de aviso no cabeçalho da janela prepara um relatório de problema. O programa não envia nada sozinho: uma página do GitHub abre com o texto preparado e você o envia clicando no botão do site.
+IMG: bugreport | A janela do relatório
+LEG: 1 | O relatório completo: você pode lê-lo e apagar qualquer linha.
+LEG: 2 | O campo «O que aconteceu?»: com suas palavras, sem dados pessoais.
+LEG: 3 | Copiar e salvá-lo em arquivo.
+LEG: 4 | O issue do GitHub: abre no navegador e você mesmo o envia.
+## Como funciona
+1. Clique em «Relatar um problema» no cabeçalho da janela.
+2. Aguarde um segundo: o programa coleta o relatório e o mostra por inteiro.
+3. Leia o texto. Qualquer linha pode ser apagada e, no campo «O que aconteceu?», você pode descrever o problema com suas palavras.
+4. Clique em «Abrir no GitHub»: no navegador abre a página de um novo issue com o texto preparado. É preciso uma conta do GitHub.
+5. Confira o texto e clique em «Submit new issue». Se não quiser enviar, basta fechar a página: nada será enviado.
+## O que há no relatório
+- Versão do programa, nome e versão do sistema, ambiente de trabalho, idioma da interface.
+- Versões das bibliotecas e lista de componentes ausentes.
+- Mensagens técnicas de erro: o que falhou e em que parte do programa.
+- Das operações com falha, só a hora e o código de erro, sem nomes de discos, pastas ou tarefas.
+## O que não há no relatório
+- Seus arquivos, seus nomes, pastas e nomes de tarefas de backup.
+- Seu nome de usuário e o nome do computador.
+- Senhas, chaves, endereços de e-mail, endereços IP e MAC, números de série dos discos.
+- Endereços de sites e contas na nuvem.
+WARN: Os issues do GitHub são visíveis para todos. Antes de enviar, leia o texto e apague o que não quiser compartilhar.
+TIP: Antes de mostrar o texto, o programa substitui dados pessoais por uma marca como «<…>». Sem conta do GitHub, clique em «Copiar» ou «Salvar em arquivo» e passe o relatório da forma que preferir.
+
+== about | Sobre e atualizações | Versão, link do GitHub e atualização segura
+A seção «Sobre» (no fim da lista à esquerda) mostra a versão e um gráfico do que o programa fez no seu computador nos últimos 14 dias e leva à página do autor no GitHub. As atualizações também são verificadas ali.
+IMG: about | A seção «Sobre»
+LEG: 1 | Versão do programa e um botão com link para o GitHub.
+LEG: 2 | Gráfico: o que o programa fez em 14 dias. Verde: com sucesso, vermelho: com erro.
+LEG: 3 | Verificar e instalar atualizações.
+LEG: 4 | Redefinir o programa ao estado após a instalação.
+## Como atualizar
+1. Abra «Sobre» e clique em «Verificar atualizações».
+2. Se houver versão nova, leia as novidades e clique em «Baixar e instalar».
+3. O programa baixa o arquivo e confere a soma de verificação: um arquivo danificado ou adulterado é rejeitado.
+4. Confirme a instalação, digite a senha de administrador e reinicie o programa.
+## O que é enviado
+- A verificação só ocorre ao clicar no botão; o programa não se conecta sozinho.
+- O pedido vai só ao GitHub e não contém nada sobre você ou seu computador.
+- Configurações, tarefas de backup e login na nuvem são mantidos na atualização.
+## Redefinir o programa
+- O botão «Redefinir o programa…» remove configurações, tarefas de backup, agendamentos, senhas lembradas, login na nuvem e registros.
+- O programa pede confirmação e lista o que será removido.
+- Os backups, imagens e seus arquivos não são tocados; depois o programa fecha.
+WARN: Se os backups são criptografados e a senha não está anotada em lugar nenhum, depois da redefinição não será possível descriptografá-los. Anote as senhas antes.
+TIP: Se uma versão não tem soma de verificação, a instalação automática fica desativada: abra a página da versão e baixe o arquivo você mesmo.
+
+== faq | Perguntas frequentes | Respostas curtas às perguntas mais comuns
+## O programa pediu uma senha. Isso é normal?
+Sim. Operações de disco, limpeza de arquivos do sistema e instalação de pacotes são feitas como administrador, e o sistema pede a sua senha na janela padrão. O programa nunca vê nem guarda a senha.
+## Um arquivo foi apagado e não está na Lixeira. E agora?
+Abra “Recuperação” → “Arquivos apagados”. Não grave dados novos nesse disco e salve o que for encontrado em outro disco.
+## Uma partição ou disco não abre
+Abra “O que aconteceu?” → “Um disco ou partição sumiu ou não abre”. Primeiro “Reparo de disco” (não grava nada sem a sua confirmação), depois “Uma partição perdida”.
+## Uma cópia de um disco ou partição
+Para um disco saudável use “Imagens de disco”; para discos que já estão falhando, a “Cópia de resgate”.
+## Posso usar o computador enquanto o programa trabalha?
+Sim. As operações pesadas rodam em segundo plano; o progresso é visível na barra de status e no painel da fila. Não desconecte os discos com que o programa está trabalhando.
+## O programa travou ou algo não funcionou
+Os detalhes são gravados no registro de tarefas: ~/.local/state/linux-system-suite/jobs.log, e se a janela travou, em hang.log ao lado.
+## Discos de macOS
+Discos APFS e HFS+ abrem somente para leitura: é mais confiável. Altere os arquivos deles no próprio macOS.
+GO: tab_wizard | Abrir “O que aconteceu?”

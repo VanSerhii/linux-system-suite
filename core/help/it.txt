@@ -1,0 +1,529 @@
+@@ Primi passi
+== start | Primi passi | Come è organizzata la finestra del programma e dove trovare ogni cosa
+Questo programma ti aiuta a prenderti cura di un computer con Linux: vedere dove è finito lo spazio, pulire, fare backup, recuperare file eliminati e lavorare con cautela sui dischi. Tutto è spiegato con parole semplici, e le azioni pericolose richiedono sempre la tua conferma.
+IMG: overview | La finestra principale
+LEG: 1 | La barra laterale. Qui ci sono tutte le sezioni del programma, raggruppate per argomento: «PANORAMICA», «DISCHI E DATI», «SISTEMA». Fai clic su una riga per aprire la sezione.
+LEG: 2 | I pulsanti nell’intestazione della finestra: la coda delle operazioni, «Componenti» (l’ingranaggio) e «Aspetto della finestra». Più dettagli nell’articolo «Componenti e impostazioni della finestra».
+LEG: 3 | La scelta della lingua dell’interfaccia. Al primo avvio la lingua segue quella del sistema; se non è nell’elenco, si usa l’inglese.
+LEG: 4 | L’area di lavoro della sezione scelta.
+LEG: 5 | La barra di stato in basso: dice brevemente cosa sta succedendo ora o come è finita l’ultima azione.
+## Se non sai da dove iniziare
+- Apri «Salute del sistema»: il programma controlla il computer e mostra cosa conviene sistemare.
+- Se qualcosa è andato storto (file spariti, un disco non si apre, lo spazio è finito), apri «Cos’è successo?» e scegli la tua situazione. Il programma suggerisce cosa fare e in quale ordine.
+- Se vuoi solo mettere ordine, guarda «Pulizia del sistema» e «Spazio su disco».
+## Come vengono trattate le azioni pericolose
+Tutto ciò che può modificare o eliminare dati si fa in tre passi: scegli l’azione, il programma mostra esattamente cosa succederà e solo dopo la tua conferma (a volte bisogna digitare il nome del disco) inizia. Più dettagli nell’articolo «Come il programma protegge i tuoi dati».
+TIP: Sotto ogni articolo di questa guida ci sono pulsanti «Apri»: portano alla sezione corrispondente.
+GO: tab_health | Apri «Salute del sistema»
+GO: tab_wizard | Apri «Cos’è successo?»
+
+== basics | Dischi, partizioni e file in parole semplici | Cosa sono un disco, una partizione, un file system e un’immagine
+Per usare il programma con sicurezza basta capire quattro parole.
+IMG: concept_disk | Dal disco fisico ai tuoi file
+LEG: 1 | Un disco è un dispositivo fisico: un disco rigido (HDD), un’unità a stato solido (SSD, NVMe), una chiavetta USB o un disco esterno.
+LEG: 2 | Una partizione è uno «scomparto» del disco. Un disco può essere diviso in più parti: per esempio una per Windows, una per Linux e una per i dati. L’elenco delle parti è conservato nella tabella delle partizioni (GPT o MBR).
+LEG: 3 | Un file system è il modo in cui una partizione conserva i file: NTFS (Windows), ext4 (Linux), FAT32 ed exFAT (chiavette USB), APFS e HFS+ (macOS). Una partizione senza file system è considerata vuota.
+LEG: 4 | Cartelle e file sono ciò che vedi nel gestore di file.
+## Parole utili
+- Montare una partizione significa rendere accessibile il suo contenuto come cartella. Smontare vuol dire «rilasciare» il disco in modo sicuro, così può essere rimosso o modificato.
+- Un’immagine del disco è una copia esatta di un disco o di una partizione in un unico file (.img). In seguito si può ripristinare tutto dall’immagine.
+- Un backup è una copia delle tue cartelle su un altro disco, con la cronologia delle versioni.
+- SMART è l’automonitoraggio integrato nel disco: segnala usura e guasti.
+- Il disco di sistema è quello su cui è installato Linux. Il programma lo protegge dalle operazioni pericolose.
+## Regole da ricordare
+- Una copia sullo stesso disco non serve se il disco si guasta. Tieni le copie su un altro disco o su una chiavetta USB.
+- Se un file è stato eliminato, non scrivere nuovi dati su quel disco: i resti di ciò che è stato eliminato possono essere sovrascritti.
+- Linux apre i dischi macOS (APFS, HFS+) solo in lettura: è sicuro modificarli solo nello stesso macOS.
+
+== safety | Come il programma protegge i tuoi dati | Conferme, Cestino, copie dei dati di servizio e protezione del sistema
+Il programma è fatto in modo che sia difficile sbagliare.
+IMG: safety | Quattro protezioni
+LEG: 1 | Conferma prima di ogni azione pericolosa. La finestra dice cosa succederà e cosa andrà perso. Per le azioni più pericolose (formattazione, eliminazione di una partizione) devi digitare il nome della partizione o spuntare «Ho capito…».
+LEG: 2 | Il Cestino invece dell’eliminazione. I file che rimuovi in «File grandi», «Cerca duplicati» e nell’analizzatore finiscono nel Cestino e si possono recuperare. I file vengono eliminati definitivamente solo quando svuoti tu il Cestino.
+LEG: 3 | Copie prima delle modifiche. Prima di modificare la tabella delle partizioni il programma ne salva una copia in ~/partition_backups, e prima di riparare un disco salva una copia dei dati di servizio in /var/backups/linux-system-suite/. Qualsiasi modifica alle partizioni può essere annullata.
+LEG: 4 | Protezione di ciò che conta. Le cartelle di sistema, il disco di sistema e le partizioni montate sono protetti: il programma rifiuta di eliminarli o modificarli e spiega perché.
+## Inoltre
+- Le operazioni sui dischi vanno prima in coda e vedi come cambierà la mappa del disco. Finché non premi «Applica», sul disco non cambia nulla.
+- Quando il programma si limita a leggere un disco (ricerca di file eliminati, controllo della superficie, copia del disco), non vi scrive nulla.
+- Tutto ciò che il programma fa come amministratore chiede la tua password tramite la finestra standard del sistema.
+- Ogni azione viene registrata nel registro: vedi «Registro attività».
+WARN: Nessun programma può garantire che i dati tornino. Tieni sempre i dati importanti in un backup su un altro disco.
+GO: tab_backup | Apri «Backup»
+GO: tab_history | Apri «Registro attività»
+
+@@ Panoramica
+== health | Salute del sistema | Un controllo rapido del computer: spazio, memoria, rifiuti, kernel, avvio automatico
+Questa sezione si apre per prima. Non richiede la password di amministratore e non cambia nulla: guarda e consiglia soltanto.
+IMG: health | La sezione «Salute del sistema»
+LEG: 1 | Il voto complessivo: «Eccellente», «Buono», «Potrebbe andare meglio» o «Richiede attenzione», e un breve riepilogo del controllo.
+LEG: 2 | Riquadri: carico del processore, memoria in uso e spazio libero sul disco di sistema, e da quanto tempo il computer è acceso.
+LEG: 3 | Il monitor in tempo reale: un grafico del carico del processore e della memoria nell’ultimo minuto e mezzo. Si aggiorna da solo.
+LEG: 4 | Controlli: spazio libero, memoria, rifiuti, vecchi kernel, avvio automatico, se serve riavviare. Ognuno ha il suo contrassegno: «OK», «Per informazione», «Attenzione» o «Problema», e un pulsante «Apri» che porta alla sezione giusta.
+## Cosa viene controllato
+- Lo spazio libero sul disco di sistema: se il disco è quasi pieno, il sistema può diventare instabile.
+- La memoria: se ce n’è abbastanza libera.
+- I rifiuti: quanto spazio può liberare la pulizia.
+- I vecchi kernel Linux: versioni in più che occupano gigabyte.
+- L’avvio automatico: troppi programmi all’accesso rallentano l’avvio.
+- Il riavvio: a volte necessario dopo gli aggiornamenti.
+- Lo stato del disco: SMART e il controllo della superficie richiedono la password, quindi si avviano a parte (sezione «Recupero»).
+TIP: Premi «Ricontrolla» dopo aver pulito o chiuso qualcosa, e il voto si aggiorna.
+GO: tab_health | Apri «Salute del sistema»
+
+== wizard | Cos’è successo? | Un aiutante: scegli la tua situazione con parole semplici
+Se non sai di quale strumento hai bisogno, descrivi il problema con parole tue. La procedura guidata propone un piano passo per passo e pulsanti per andare al posto giusto.
+IMG: wizard | La procedura guidata «Cos’è successo?»
+LEG: 1 | Il campo di ricerca: scrivi, per esempio, «ho eliminato una foto» o «lento». Le situazioni corrispondenti salgono in cima.
+LEG: 2 | Schede delle situazioni: «Sto finendo lo spazio su disco», «Ho eliminato dei file per sbaglio», «Il computer è lento», «Sono preoccupato per il mio disco», «Voglio proteggere i miei file», «Sto sostituendo il disco o passando a uno nuovo», «Un disco o una partizione è sparito o non si apre», «Qualcosa si è rotto dopo un aggiornamento», «Ho un’immagine del disco e voglio guardarci dentro», «Solo controllare che sia tutto a posto».
+## Come usarla
+1. Scegli una scheda o trovala con la ricerca.
+2. Leggi l’avviso (se c’è) e l’ordine dei passi.
+3. Premi «Apri» accanto a ogni passo: il programma va da solo alla sezione giusta.
+TIP: Segui i passi in ordine e fermati appena il problema è risolto.
+GO: tab_wizard | Apri «Cos’è successo?»
+
+@@ Dischi e dati
+== space | Dov’è finito lo spazio | L’analizzatore: cartelle e dischi, i più pesanti in alto
+La sezione «Spazio su disco» ha tre schede: «Cartelle e dischi», «File grandi» e «Duplicati». La prima mostra cosa occupa spazio; le altre due aiutano a liberarlo.
+IMG: space_folders | L’analizzatore di dischi
+LEG: 1 | La scelta di un disco o di una cartella. Vengono mostrate la tua cartella personale, il disco di sistema e gli altri dischi collegati (con l’etichetta «sola lettura» per i dischi macOS). Premi «Esplora».
+LEG: 2 | L’elenco delle cartelle con barre colorate: le più pesanti in alto. Fai clic su una cartella per entrarvi, su «Su» per tornare indietro.
+## Cosa puoi fare
+- Entrare nelle cartelle e vedere cosa vi occupa spazio. L’analisi non cambia nulla.
+- Aprire una cartella o mostrarla nel gestore di file.
+- Mandare nel Cestino una cartella o un file non necessario: il programma mostra prima la dimensione e chiede conferma.
+- Trovare file grandi direttamente nella cartella scelta (il pulsante «Trova qui i file grandi»).
+- Aprire i risultati in una finestra separata per confrontarli con un altro disco.
+- Fare clic su una partizione non montata per montarla in sola lettura e vedere cosa c’è dentro.
+## Cosa è protetto
+Il programma non permette di eliminare le cartelle di sistema, l’intera cartella personale, i punti di montaggio dei dischi e i dischi in sola lettura. Le etichette aiutano a capire cosa c’è dove: «Sistema — non eliminare», «Impostazioni delle applicazioni», «Cache — si può pulire senza rischi».
+GO: tab_disk | Apri «Cartelle e dischi»
+
+== large | File grandi e duplicati | Troviamo file pesanti e identici e mandiamo il superfluo nel Cestino
+Le due schede funzionano allo stesso modo: scegli un posto, avvia la ricerca, spunta il superfluo e mandalo nel Cestino.
+IMG: file_lists | Un elenco di file trovati
+LEG: 1 | Caselle a sinistra: spunta i file che vuoi rimuovere.
+LEG: 2 | Il totale: quanti file sono spuntati e quanto spazio si libererà.
+LEG: 3 | Pulsanti di azione: «Sposta…» (solo per i file grandi) e «Nel Cestino».
+## File grandi
+1. Scegli dove cercare: la cartella personale o qualsiasi disco o cartella.
+2. Imposta la dimensione «da» e premi «Scansiona». Una ricerca in corso può essere fermata.
+3. Il risultato può essere filtrato per categoria: immagini di macchine virtuali, ISO, archivi, pacchetti, file più vecchi di 6 mesi.
+4. Spunta ciò che ti serve e premi «Nel Cestino» o «Sposta…»: i file vanno su un altro disco e spariscono dal vecchio posto.
+## Duplicati
+Il programma confronta i file in base al contenuto, non al nome. I file identici vengono raccolti in gruppi.
+1. Scegli un posto e un tipo di file: tutti, foto, video, musica, documenti o archivi.
+2. Premi «Cerca». La ricerca avviene in tre fasi: esame dei file, confronto e verifica della corrispondenza esatta.
+3. Premi «Spunta il superfluo», scegliendo quali copie tenere: le più vecchie o le più nuove. Oppure spunta a mano.
+4. Premi «Nel Cestino».
+WARN: In ogni gruppo resta sempre almeno una copia: il programma non permette di spuntarle tutte. Le cartelle e i file nascosti (con un punto all’inizio del nome) non vengono controllati.
+TIP: I file si possono sempre recuperare dal Cestino finché non lo svuoti (sezione «Recupero»).
+GO: tab_large | Apri «File grandi»
+GO: tab_dups | Apri «Duplicati»
+
+== diskmgr | Gestione dischi | La mappa dei dischi e le operazioni sulle partizioni
+La Gestione dischi mostra tutti i dischi e le partizioni e permette di ridimensionarli, crearli, formattarli ed eliminarli. È fatta in modo che sia difficile causare danni per errore.
+IMG: disk_map | Gestione dischi
+LEG: 1 | La mappa del disco: ogni blocco colorato è una partizione, una cornice tratteggiata è spazio libero. La partizione selezionata ha un contorno bianco. Il colore indica il tipo (sistema/EFI, dati, macOS), e il filtro sopra la mappa può mostrare solo Linux, solo Windows o solo macOS.
+LEG: 2 | Dettagli della partizione selezionata: nome, file system, dimensione, quanto è usato, dove è montata.
+LEG: 3 | Pulsanti delle operazioni. Quelli non disponibili per questa partizione sono grigi.
+LEG: 4 | La barra della coda: quante operazioni attendono, i pulsanti «Applica», «Annulla la coda» e «Backup / Ripristino».
+## Cosa puoi fare
+- Ridimensionare: ridurre o ingrandire una partizione insieme ai dati (ext4, NTFS).
+- Unire due partizioni adiacenti in una (la seconda partizione viene eliminata).
+- Dividere una partizione in due. La prima conserva i dati.
+- Spostare una partizione in un altro spazio libero.
+- Clonare una partizione su un’altra partizione.
+- Creare una nuova partizione nello spazio libero e scegliere file system ed etichetta.
+- Formattare una partizione. Tutti i dati sulla partizione verranno distrutti.
+- Eliminare una partizione o cancellarla («Cancella»: le firme del file system e i primi 64 MiB vengono riempiti di zeri).
+- Cambiare l’etichetta (il nome) di una partizione.
+- Montare una partizione in una cartella scelta (fino al riavvio) e sfogliare i file. I dischi macOS si aprono solo per la visualizzazione.
+- Controllare gli errori del file system e ottimizzare un SSD (TRIM).
+- Nascondere o mostrare una partizione, rendere attiva una partizione (solo tabelle MBR), convertire la tabella GPT ↔ MBR.
+## Cosa è protetto
+- Le partizioni di sistema e il disco con il sistema in esecuzione sono contrassegnati come «di sistema (operazioni bloccate)».
+- Una partizione montata non può essere modificata: premi prima «Smonta».
+- Formattazione, eliminazione e cancellazione richiedono di digitare il nome della partizione.
+- Se l’elenco dei dischi cambia (per esempio viene inserita una chiavetta), il programma propone di aggiornare la mappa ed elimina le operazioni non applicate, per non lavorare mai con dati superati.
+WARN: Dopo il ridimensionamento di NTFS, Windows può controllare il disco al primo avvio. È normale. Prima di operazioni importanti fai un backup dei dati importanti.
+GO: tab_diskmgr | Apri «Gestione dischi»
+
+== queue | Coda delle operazioni e ripristino | Come vengono applicate le modifiche e come riportare indietro la tabella delle partizioni
+Le operazioni sulle partizioni non vengono eseguite subito: si mettono in coda, e vedi il risultato in anticipo.
+IMG: op_queue | La coda delle operazioni
+LEG: 1 | Un confronto tra «com’è ora» e «com’è dopo l’applicazione». Così si vede come cambierà la mappa del disco.
+LEG: 2 | I passi della coda in ordine. Vengono eseguiti dall’alto in basso; al primo errore la coda si ferma e i passi successivi non vengono eseguiti.
+LEG: 3 | «Annulla la coda» cancella tutto, «Applica» la avvia. Fino ad allora il disco non viene toccato.
+## Come funziona
+1. Scegli una partizione e un’operazione e compila i parametri. L’operazione va in coda («In coda: N»).
+2. Se serve, aggiungi altre operazioni. Il pulsante «Annulla l’ultima operazione» rimuove l’ultima.
+3. Premi «Applica». Il programma mostra l’elenco dei passi e salva una copia della tabella delle partizioni.
+4. Attendi il completamento. L’avanzamento si vede nella barra di stato e nel pannello della coda nell’intestazione della finestra; un lavoro può essere fermato.
+## Ripristino
+Il pulsante «Backup / Ripristino» mostra le istantanee delle tabelle delle partizioni: vengono create automaticamente a ogni «Applica» e prima di creare ed eliminare partizioni, e a mano con il pulsante «Crea istantanea».
+- Il ripristino riporta indietro solo la tabella delle partizioni, non il contenuto dei file system. Se una partizione è stata ridimensionata dopo l’istantanea, il confine della partizione e la dimensione del file system possono non coincidere.
+- Prima del ripristino il programma salva la tabella attuale.
+- Per confermare un ripristino bisogna digitare la parola RIPRISTINA.
+- Un ripristino non viene eseguito finché il disco ha partizioni montate: smontale prima. Se il disco risulta essere un altro, il ripristino viene annullato.
+GO: tab_diskmgr | Apri «Gestione dischi»
+
+== backup | Backup | Copie delle cartelle su un altro disco con cronologia delle versioni e pianificazione
+Un backup è la migliore protezione contro la perdita di file. Il programma conserva più versioni, e ogni nuova copia solo ciò che è cambiato, quindi serve poco spazio.
+IMG: backup | Attività di backup
+LEG: 1 | Un’attività: nome, cosa viene copiato e dove. Il pulsante «Crea attività…» ne aggiunge una nuova.
+LEG: 2 | Pulsanti dell’attività: «Esegui backup ora», «Versioni e ripristino», «Modifica», «Elimina attività». Viene eliminata solo l’attività; le copie già fatte restano sul disco.
+LEG: 3 | Versioni: ogni riga è lo stato delle tue cartelle in un certo momento.
+LEG: 4 | Ripristino: puoi aprire una versione e riportare indietro un file o una cartella, oppure ripristinare l’intera versione.
+## Come creare un’attività
+1. Premi «Crea attività…» e dalle un nome.
+2. Aggiungi le cartelle da salvare.
+3. Scegli una cartella su un altro disco o chiavetta in cui mettere le copie.
+4. Imposta quante versioni conservare. Quando ce ne sono di più, le più vecchie vengono eliminate; l’ultima versione non viene mai eliminata.
+5. Se serve, indica cosa non copiare: per esempio *.tmp, cache, Cestino.
+6. Scegli una pianificazione: disattivata, ogni giorno, ogni settimana o personalizzata (una volta, ogni N giorni, mensile).
+## Come funziona la pianificazione
+Il backup parte da solo anche quando il programma è chiuso (tramite un timer utente di systemd). Se il computer era spento in quel momento, il backup viene fatto alla prossima accensione. Al termine ricevi una notifica e la voce va nel «Registro attività».
+WARN: Se il percorso del programma cambia (per esempio sposti la sua cartella), ricrea la pianificazione: i timer ricordano dove si trova il programma.
+## Versioni e ripristino
+- Apri «Versioni e ripristino», scegli una versione e trova il file che ti serve.
+- Premi «Ripristina…» accanto a un file o una cartella, oppure riporta l’intera versione in un posto a tua scelta. I file già esistenti non vengono sovrascritti.
+- «Verifica» confronta la copia con la sua descrizione e dice se è danneggiata.
+- Una vecchia versione può essere eliminata: i file necessari ad altre versioni vengono conservati.
+WARN: Le copie sullo stesso disco delle cartelle di origine non servono se il disco si rompe. Il programma avvisa e propone di scegliere un altro disco.
+## Compressione e password
+Un’attività può usare la compressione (i documenti occupano meno) e la protezione con password: allora né il contenuto dei file né il loro elenco si può leggere senza password (AES-256). I nomi di cartelle e file restano visibili. Le copie compresse e cifrate si aprono solo con questo programma, non nel gestore file. Per le copie pianificate attiva «Ricorda la password»: è salvata in un file che solo il tuo account può leggere.
+WARN: Una password dimenticata non si può recuperare e senza di essa le copie non si leggono. Conservala in un posto sicuro. Se cambi la compressione o la modalità password, la prossima copia viene salvata per intero.
+## Copia nel cloud
+- Nel lavoro attiva «Invia la copia anche nel cloud» e collega un account: Google Drive, Yandex Disk, MEGA o un tuo server FTP/SFTP. Serve il programma rclone: lo installa la finestra «Componenti», oppure sudo apt install rclone.
+- La cifratura è attiva di default: il cloud vede solo file e nomi cifrati. La password resta sul tuo computer in un file che legge solo il tuo account, così le copie pianificate partono da sole.
+- L'interruttore «Solo nel cloud» non copia su un disco locale: la copia va direttamente nel cloud.
+- Vengono inviati solo i file nuovi e modificati; le versioni precedenti dei file modificati vanno nella cartella versions. La prima esecuzione è sempre lunga perché si invia tutto. Google Drive ha un limite: accetta solo 2–3 file nuovi al secondo, quindi molti file piccoli, come gli screenshot, vanno lenti anche con internet veloce. Un solo video grande va veloce. È un limite di Google stesso.
+- Con «Dal cloud…» riporti indietro i file: vengono scaricati in una nuova cartella e i file attuali non vengono sostituiti. La barra di avanzamento mostra file rimasti, tempo e velocità.
+WARN: Una password dimenticata della copia nel cloud non si recupera: senza di essa i file nel cloud non sono leggibili.
+GO: tab_backup | Apri «Backup»
+
+== images | Immagini del disco e clonazione | Una copia esatta di un disco in un file, ripristino da un’immagine e copia da disco a disco
+Questi strumenti si trovano nella sezione «Backup» (il blocco «Immagini del disco»: i pulsanti «Crea immagine del disco…», «Ripristina immagine…», «Clona disco…» e «Apri una copia del disco…») e nella procedura guidata «Cos’è successo?».
+## Tre azioni
+- Creare un’immagine: un disco o una partizione viene salvato in un file. Puoi attivare la compressione (meno spazio, un po’ più lento). Il disco di origine viene solo letto.
+- Ripristinare un’immagine: l’immagine viene scritta sul disco o sulla partizione scelti. Tutto ciò che c’era viene sostituito. L’immagine viene verificata prima e, dopo la scrittura, i dati vengono riletti e confrontati.
+- Clonare un disco: copia un disco (per esempio una chiavetta) su un altro byte per byte. I dati sul disco di destinazione vengono sostituiti.
+## Misure di sicurezza
+- Si può scrivere solo su un dispositivo smontato. Il disco con il sistema in esecuzione, le partizioni montate e «origine = destinazione» sono vietati.
+- Il dispositivo di destinazione non può essere più piccolo dell’origine.
+- Le immagini esistenti non vengono mai sovrascritte: scegli un altro nome di file.
+- Per scrivere devi confermare di aver capito che i dati sul dispositivo di destinazione verranno distrutti. La finestra mostra cosa c’è ora sul dispositivo.
+## Immagini nel cloud
+- Dopo aver creato un'immagine premi «Carica immagine nel cloud…»; nella modalità «Ripristina immagine» il pulsante «Dal cloud…» scarica un'immagine.
+- Le immagini sono grandi: caricare e scaricare può richiedere ore. La barra di avanzamento mostra tempo rimasto e velocità.
+- La password dell'immagine non viene salvata: annotala. I file esistenti non vengono sovrascritti durante il download.
+TIP: Per un disco che si sta già guastando non usare questo strumento ma la «Copia di salvataggio» nella sezione «Recupero»: salta i punti illeggibili.
+GO: win:img_create | Crea immagine
+GO: win:img_restore | Ripristina immagine
+GO: win:img_clone | Clona disco
+
+@@ Recupero
+== recovery | Recupero: cosa scegliere | Il Cestino, file eliminati, partizione mancante, riparazione e salvataggio di un disco
+La sezione «Recupero» riunisce tutti gli strumenti di salvataggio. Scegli in base alla situazione.
+IMG: recovery_flow | Quale strumento scegliere
+LEG: 1 | Un file è stato eliminato: vedi «Cestino», poi «File eliminati».
+LEG: 2 | Un disco o una partizione è sparito o non si apre: «Una partizione o un disco mancante», «Il disco non si apre — ripararlo».
+LEG: 3 | Il disco fa rumore, è lento o si sta guastando: «Controlla i guasti del disco», poi «Copia di salvataggio».
+LEG: 4 | Hai un’immagine (.img) e ti servono file da essa: «Apri una copia del disco».
+## La regola principale
+Se i tuoi dati sono importanti, non scrivere nulla sul disco problematico. Tutti gli strumenti di ricerca del programma leggono soltanto il disco e salvano ciò che trovano su un altro disco.
+WARN: Se il disco si sta guastando (fa clic, sparisce, è molto lento), comincia dalla «Copia di salvataggio»: ogni lettura ripetuta può finire il disco.
+GO: tab_rec | Apri «Recupero»
+
+== trash | Cestino: recuperare i file eliminati | Rimettere un file al suo vecchio posto o eliminarlo definitivamente
+Il primo posto in cui guardare se un file è sparito. Qui c’è tutto ciò che hai mandato nel Cestino dalla cartella personale (anche da altre sezioni del programma).
+## Cosa puoi fare
+1. Trova il file: la ricerca funziona sul nome e sulla cartella da cui il file è stato eliminato.
+2. Premi «Ripristina»: il file torna al suo vecchio posto.
+3. Oppure premi «Elimina definitivamente» o «Svuota il Cestino». Questi file non si possono recuperare.
+## Cosa è utile sapere
+- Si può ripristinare solo ciò che è ancora nel Cestino.
+- Se il file si trovava in una cartella di sistema, il programma non lo rimetterà lì da solo: apri il Cestino e spostalo a mano.
+- Se il file non è più nel Cestino, aggiorna l’elenco.
+GO: tab_rec#trash | Apri il Cestino
+
+== deleted | File eliminati | Ricerca di file eliminati senza passare dal Cestino o persi dopo la formattazione
+Se un file è stato eliminato senza passare dal Cestino (o il disco è stato formattato), i suoi resti possono restare sul disco finché non viene scritto qualcosa di nuovo sopra.
+## Come cercare
+1. Premi «File eliminati». Scegli cosa controllare: una partizione, un intero disco o un file immagine.
+2. Spunta i tipi di file: foto, video, musica, documenti, archivi, altro.
+3. Scegli il metodo: «Solo eliminati (veloce)» cerca nell’area che il sistema considera libera, «Intera partizione (lento)» controlla tutto, comprese le aree sotto i file esistenti, e può richiedere molte ore. Per i dischi NTFS c’è la modalità «File NTFS eliminati — con i nomi»: i file tornano con i vecchi nomi e le vecchie date.
+4. Scegli una cartella per i risultati. Deve trovarsi su un altro disco: se la cartella è sulla partizione esaminata, ciò che viene trovato sovrascriverebbe ciò che ancora si può salvare. Il programma non permette di scegliere una cartella simile.
+5. Premi «Avvia ricerca». L’avanzamento è visibile nella finestra: i file trovati compaiono nella cartella man mano che vengono trovati, e la ricerca può essere fermata.
+## Vedere i risultati
+Nella finestra «File trovati» spunta ciò che ti serve e premi «Ripristina selezionati». Le foto si possono vedere in anteprima a destra. I risultati si possono filtrare per tipo e nome; i file danneggiati sono nascosti per impostazione predefinita e si possono mostrare. I file selezionati vanno nella cartella «Ripristinati». Il resto si può eliminare con il pulsante «Elimina gli avanzi».
+TIP: Non ripristinare i file sulla stessa partizione che stai esaminando e non installare nuovi programmi su quel disco finché il recupero non è finito.
+GO: tab_rec#disk | Apri «Salva file e dischi»
+
+== parts | Una partizione o un disco mancante | Cercare le partizioni perse e rimetterle nella tabella
+A volte una partizione «sparisce», diventa «non allocata» o un disco smette di aprirsi dopo un guasto della tabella delle partizioni. I dati al suo interno sono spesso integri.
+## Come cercare
+1. Scegli un disco.
+2. Scegli il metodo: la ricerca normale è veloce, «Ricerca accurata su tutto il disco» controlla ogni megabyte e su un disco grande può richiedere fino a un’ora.
+3. Premi «Cerca partizioni». Il programma cerca gli inizi dei file system (NTFS, FAT, exFAT, ext, XFS, btrfs, APFS, HFS+) e con essi determina la dimensione esatta della partizione.
+## Risultati
+- «Persa»: la partizione non è nella tabella e può essere recuperata.
+- «Già nella tabella»: tutto è a posto, non c’è nulla da ripristinare.
+- «Conflitto»: si sovrappone a una partizione esistente; molto probabilmente è un resto di una vecchia.
+- Fai clic su una partizione trovata per vedere cosa contiene. Per questo la partizione viene montata in sola lettura e smontata subito.
+- Spunta quelle che ti servono e premi «Ripristina partizioni». Il programma mostra un confronto «prima / dopo» e salva una copia della tabella. Il contenuto delle partizioni non cambia e nulla viene formattato.
+GO: tab_rec#disk | Apri «Salva file e dischi»
+
+== fix | Riparazione del disco | Controllo e correzione della tabella delle partizioni GPT, del settore di avvio NTFS e del superblocco ext
+Se un disco non si apre o un file system è danneggiato, comincia da qui. Il controllo non scrive nulla sul disco.
+## Cosa viene controllato
+- La tabella delle partizioni GPT: la copia primaria e quella di riserva della tabella. Se una è danneggiata, si può ripristinare dall’altra.
+- NTFS: se il sistema è contrassegnato come «sporco» (Windows non è stato spento correttamente), se è attivo l’avvio rapido o l’ibernazione, se il settore di avvio è integro.
+- ext2/3/4: se il superblocco primario è integro e se ci sono errori nel file system.
+## Come usarla
+1. Scegli un disco e premi «Controlla disco».
+2. Per ogni problema c’è un contrassegno «OK», «Problema» o «Nota» e una spiegazione.
+3. Premi «Correggi» accanto a un problema e conferma. Prima della correzione il programma salva una copia dei dati di servizio in /var/backups/linux-system-suite/. Dopo la correzione il controllo viene rieseguito.
+## Limitazioni
+- Una partizione montata non si può controllare: smontala prima nella Gestione dischi.
+- Se il disco si sta guastando, fai prima una copia di salvataggio.
+- Se Windows è in ibernazione o in avvio rapido, scrivere su quel disco è pericoloso. Disattiva l’avvio rapido e spegni completamente Windows.
+GO: tab_rec#disk | Apri «Salva file e dischi»
+
+== rescue | Copia di salvataggio di un disco che si sta guastando | Una copia del disco in un file, saltando i punti illeggibili, e un controllo dello stato
+Il disco ha iniziato a guastarsi? Per prima cosa fanne una copia in un file: così eviti letture in più e poi potrai cercare i file nella copia.
+## Come fare
+1. Scegli il disco. Il programma mostra il suo stato SMART: «sano», «segni di allarme» o «cattivo stato», oltre al numero di settori riallocati e in sospeso, alla temperatura e alle ore di funzionamento.
+2. Scegli dove salvare la copia. Serve un altro disco con spazio libero almeno pari alla dimensione di quello copiato. Il programma lo controlla in anticipo e suggerisce posti adatti.
+3. Se vuoi, attiva «Riprova i punti difettosi (più lento)»: prima viene copiato tutto ciò che si legge facilmente, poi le aree problematiche vengono lette ancora più volte.
+4. Premi «Crea copia». I punti illeggibili vengono saltati e ricordati. Se la copia è stata interrotta, riavvia: riprende dallo stesso punto.
+5. La copia finita si può aprire con il pulsante «Cerca file nella copia».
+TIP: Lo stato SMART non è disponibile per ogni disco: le chiavette USB e alcuni dischi USB non lo hanno. È normale.
+GO: win:img_create | Apri la finestra della copia
+
+== surface | Controllo dei guasti del disco | Una mappa della velocità di lettura e SMART: scopri un problema prima che accada
+Il controllo legge tutto il disco e misura la velocità di ogni area. I punti lenti e illeggibili sono il primo segno di un guasto imminente. Per impostazione predefinita non si scrive nulla.
+IMG: surface_map | La mappa della superficie del disco
+LEG: 1 | La mappa del disco: ogni quadrato è un’area. Il colore indica la velocità: verde è veloce, giallo e arancione sono lenti, rosso sono errori di lettura.
+LEG: 2 | Un grafico della velocità di lettura lungo il disco: l’inizio a sinistra, la fine a destra. Le cadute mostrano i punti difettosi.
+## La finestra «Controllo del disco»
+Scegli il dispositivo in alto. La finestra ha tre schede:
+- «Standard»: informazioni sul disco (modello, numero di serie, capacità, tipo HDD/SSD/NVMe/USB, tabella delle partizioni).
+- SMART: il pulsante «Leggi SMART» chiede al disco la sua autodiagnosi (serve la password di amministratore). Gli attributi ricevono lo stato «GOOD», «WARNING» o «BAD».
+- «Test»: la mappa, il grafico della velocità, l’intervallo da controllare (LBA iniziale e finale), la dimensione del blocco e i pulsanti «Avvia» e «Ferma».
+## Colori sulla mappa
+Veloce, normale, lento, molto lento, quasi bloccato, critico, errori di lettura. I contatori mostrano quanti blocchi sono stati letti in ciascun tempo (ms per 1 MB); le caselle attivano la registrazione di quei blocchi.
+## Come usarlo
+1. Scegli un disco.
+2. Lascia la modalità «Sola lettura» e premi «Avvia». Puoi fermare il controllo in qualsiasi momento con «Ferma».
+3. Alla fine il programma dice: «La superficie è a posto», «Ci sono aree lente — il disco sta invecchiando» o «Trovate aree illeggibili». Nel secondo e nel terzo caso fai un backup dei dati importanti.
+## Modalità per trattare i punti problematici
+- Sola lettura: non si scrive nulla. Adatta a qualsiasi disco.
+- Riparazione (Remap): i settori illeggibili vengono riempiti di zeri perché l’unità li sostituisca con settori di riserva. I dati in essi sono già persi; il resto non viene toccato.
+- Aggiornamento: le aree lente e difettose vengono lette e scritte di nuovo: ciò che è leggibile viene conservato, ciò che è illeggibile diventa zeri.
+- Cancellazione: queste aree vengono riempite di zeri e i loro dati distrutti. Solo per dischi i cui dati non servono.
+WARN: Le modalità che scrivono modificano il disco. Il programma richiede che tutte le partizioni del disco siano smontate, mostra un avviso e chiede di spuntare «Non mi servono i dati su questo disco o ne ho una copia». Una mancanza di corrente durante la scrittura può far perdere i dati dell’area in elaborazione.
+GO: win:surface | Controlla i guasti del disco
+
+== mount | Aprire una copia del disco | Collegare un file immagine come un normale disco e prendere i file che ti servono
+Un file di copia (.img, .raw, .dd, .iso) può essere collegato come un normale disco per guardarlo o copiare i file che ti servono. Sola lettura: né la copia né i suoi file cambieranno.
+## Come fare
+1. Premi «Apri una copia del disco» e scegli un file. Il programma propone anche le copie che ha trovato sul computer.
+2. Premi «Apri copia». Le partizioni vengono collegate in sola lettura.
+3. Premi «Apri cartella» e copia ciò che ti serve.
+4. Quando hai finito, premi «Scollega copia».
+TIP: Finché la copia è collegata, resta collegata anche se chiudi la finestra. Scollegala con il pulsante «Scollega copia» nella stessa finestra.
+GO: win:mount | Apri una copia del disco
+
+@@ Sistema
+== cleaner | Pulizia del sistema | Liberare spazio in sicurezza: file temporanei e non necessari
+La pulizia elimina solo ciò che è temporaneo e non necessario. I file personali, i documenti e le impostazioni delle applicazioni non vengono toccati.
+IMG: cleaner | Pulizia del sistema
+LEG: 1 | Quanto spazio si può liberare e il pulsante «Pulisci tutto».
+LEG: 2 | Un contrassegno su ogni categoria: «Sicuro» o «Non annullabile», e una nota su se serve la password di amministratore.
+LEG: 3 | Il pulsante che pulisce una categoria specifica.
+## Categorie
+- Pacchetti inutilizzati: librerie e componenti rimasti dopo la rimozione dei programmi.
+- File di installazione scaricati: copie di programmi di installazione (.deb) già usati. Vengono scaricati di nuovo se serve.
+- Cache delle miniature: piccole immagini di anteprima dei gestori di file; vengono ricreate.
+- Cestino: solo il Cestino della tua cartella personale. Dopo la pulizia i file non si possono recuperare.
+- Vecchie versioni delle applicazioni Snap: versioni precedenti dopo un aggiornamento. Quelle attuali non vengono toccate.
+- Log di sistema: vecchie registrazioni del funzionamento del sistema; le ultime 2 settimane vengono conservate.
+## Come pulire
+1. Premi «Ricontrolla» e guarda le dimensioni.
+2. Premi «Pulisci» accanto a una categoria o «Pulisci tutto».
+3. La finestra di conferma elenca cosa verrà eliminato, con le note «non annullabile» e «servirà la password di amministratore».
+4. Conferma. Al termine il programma mostra quanto spazio è stato liberato.
+TIP: Devi riavere qualcosa di eliminato? Guarda «Recupero».
+GO: tab_clean | Apri «Pulizia del sistema»
+
+== apps | Programmi: disinstallazione | Un elenco di tutti i programmi e una rimozione ordinata, resti compresi
+La sezione «Disinstallazione» ha due schede: «Programmi» (il disinstallatore) e «Kernel e sorgenti».
+IMG: uninstaller | Il disinstallatore
+LEG: 1 | Ricerca per nome o pacchetto, ordinamento per nome o dimensione, un filtro per origine (compresi i programmi «Portatili») e l’interruttore «Mostra pacchetti di sistema».
+LEG: 2 | Caselle: spunta i programmi che vuoi rimuovere. Si vede quanto spazio occupano.
+LEG: 3 | I pulsanti «Rimuovi» e «Rimuovi con le impostazioni».
+## Due modi di rimuovere
+- «Rimuovi»: il programma viene rimosso e le sue impostazioni restano. Se lo reinstalli, tutto sarà come prima.
+- «Rimuovi con le impostazioni»: il programma viene rimosso insieme alle sue impostazioni dalle cartelle di sistema. I file personali non vengono toccati.
+## Protezione dagli errori
+- Prima della rimozione il programma controlla cosa il sistema rimuoverà insieme ai programmi scelti e mostra i pacchetti aggiuntivi.
+- Se la rimozione toccasse pacchetti di sistema senza i quali Linux non funziona, viene annullata.
+- Se il controllo non è stato possibile, anche la rimozione viene annullata per sicurezza.
+- I pacchetti di sistema sono nascosti per impostazione predefinita; se li mostri, sono contrassegnati «Sistema» e non si possono rimuovere.
+## Resti dopo la rimozione
+Dopo la rimozione il programma trova dati nella tua cartella (impostazioni, cache) e propone di spuntare ciò che non serve ed eliminarlo. Ciò che viene eliminato qui non si può ripristinare; «Conserva» non tocca nulla.
+## Programmi portatili
+I programmi portatili che stanno semplicemente in una cartella (per esempio un AppImage) vengono eliminati insieme ai loro file e al collegamento. Non si possono ripristinare: l’elenco completo viene mostrato prima della conferma.
+GO: tab_uninst | Apri «Disinstallazione»
+
+== kernels | Vecchi kernel e sorgenti di aggiornamento | Liberare gigabyte e rimuovere sorgenti di terze parti non necessarie
+Il kernel è il cuore del sistema. Dopo gli aggiornamenti i vecchi kernel restano e occupano gigabyte.
+## Kernel
+- È sicuro rimuoverli tutti tranne quello attuale (da cui il sistema si è avviato) e il più recente: questi vengono sempre conservati.
+- Premi «Rimuovi tutti i vecchi» (o «Rimuovi» su un singolo kernel) e conferma. Serve la password di amministratore. I kernel sono contrassegnati: «In uso ora», «Il più recente», «Vecchio».
+- Se, per rimuovere, apt vuole rimuovere anche altri pacchetti, il programma per sicurezza non rimuove nulla.
+## Sorgenti del software
+Le sorgenti sono i posti da cui il sistema prende gli aggiornamenti. Le sorgenti ufficiali del sistema sono protette. Le sorgenti di terze parti (PPA) si possono rimuovere se non servono più: i programmi che ne provengono smetteranno di ricevere aggiornamenti. Una copia del file della sorgente viene conservata, quindi la sorgente si può ripristinare.
+GO: tab_kern | Apri «Vecchi kernel e sorgenti»
+
+== autostart | Avvio automatico | Quali programmi partono all’accesso
+Programmi in più all’accesso rallentano l’avvio del computer. Qui li gestisci: nulla viene eliminato, e ciò che hai disattivato si può riattivare.
+IMG: autostart | L’elenco dell’avvio automatico
+LEG: 1 | L’interruttore: attiva o disattiva l’avvio di un programma all’accesso.
+LEG: 2 | Il pulsante «Rimuovi dall’avvio». Il programma stesso resta installato.
+## Cosa puoi fare
+- Disattivare un programma perché non parta all’accesso.
+- Aggiungere un programma con il pulsante «Aggiungi programma».
+- Rimuovere una voce. Per le voci di sistema resta il comportamento di avvio precedente.
+- Le voci di servizio sono contrassegnate: meglio non toccarle.
+Le modifiche hanno effetto al prossimo accesso.
+GO: tab_auto | Apri «Avvio automatico»
+
+== ram | RAM e processi | Cosa usa memoria e processore e come chiudere il superfluo
+Se il computer è lento, apri questa sezione: mostra quali programmi usano memoria e processore.
+IMG: ram | Memoria e processi
+LEG: 1 | La barra della memoria: quanta RAM (e swap) è in uso. Il colore e il suggerimento avvisano se la memoria scarseggia.
+LEG: 2 | L’elenco dei programmi: i più pesanti per primi. Puoi ordinare per memoria o processore e cercare per nome.
+LEG: 3 | L’indicatore di carico di ogni processo.
+## Come liberare memoria
+1. Premi «Libera memoria…»: il programma mostra i più pesanti tra i tuoi programmi.
+2. Spunta quelli non necessari e premi «Chiudi selezionati». Prima salva il lavoro: i dati non salvati possono andare persi.
+3. Conferma. Se un programma non risponde, viene proposta la chiusura forzata («Forza chiusura»).
+
+Puoi anche chiudere un singolo programma con il pulsante «Chiudi» nell’elenco. Il campo di ricerca e i filtri «I miei programmi» e «Tutti i processi (compresi quelli di sistema)» aiutano a trovare ciò che serve; il pulsante «Mostra processi» espande tutte le parti di un programma.
+## Protezione
+- I processi di sistema e quelli di altri utenti non si possono chiudere.
+- Il programma stesso e ciò che lo ha avviato non si possono chiudere.
+- La quantità di memoria è approssimativa: la memoria condivisa tra processi non viene contata due volte.
+GO: tab_ram | Apri «RAM e processi»
+
+@@ Altro
+== history | Registro attività | Cosa ha fatto il programma e come è finita
+Il registro aiuta a capire cosa è successo: eliminazioni, pulizie, backup, operazioni sui dischi. Anche i backup pianificati eseguiti mentre il programma era chiuso compaiono qui.
+IMG: history | Il registro attività
+LEG: 1 | Un’azione riuscita.
+LEG: 2 | Un errore: fai clic sulla riga per vedere i dettagli.
+## Cosa puoi fare
+- Vedere le voci e passare da «Tutti gli eventi» a «Solo errori».
+- Svuotare il registro: viene eliminata solo la cronologia degli eventi, i tuoi file e le copie non vengono toccati.
+Il registro tecnico dettagliato dei lavori si trova in ~/.local/state/linux-system-suite/jobs.log: potrebbe esserti chiesto di allegarlo se un problema va indagato.
+GO: tab_history | Apri «Registro attività»
+
+== settings | Componenti e impostazioni della finestra | Pulsanti dell’intestazione, installazione delle utilità mancanti, lingua e aspetto della finestra
+A destra nell’intestazione della finestra ci sono alcuni pulsanti.
+## Coda delle operazioni
+Il pulsante con un elenco mostra quali lavori sono in esecuzione ora e permette di fermarli. Quando non ci sono lavori, lo dice.
+## Componenti (l’ingranaggio)
+Per il funzionamento completo servono piccole utilità di sistema: parted ed e2fsprogs (partizioni ed ext4), ntfs-3g (Windows), dosfstools ed exfatprogs (chiavette USB), smartmontools (stato dei dischi), ddrescue e testdisk (salvataggio dati) e altre. La finestra mostra cosa è già installato, quanto un componente è necessario («Obbligatorio», «Consigliato», «Facoltativo») e a cosa serve. Quelli mancanti si installano con un solo pulsante, «Installa i mancanti»: serviranno la password di amministratore e internet.
+## Aspetto della finestra
+- «Margine inferiore»: sposta il cursore se un dock o un pannello copre la parte bassa della finestra. Scegli un valore per cui la barra di stato sia visibile.
+- «Ripristina dimensione finestra» riporta la dimensione predefinita.
+## Lingua
+L’elenco delle lingue nell’intestazione. Il programma sceglie da solo la lingua del sistema; se non è nell’elenco, si usa l’inglese.
+GO: tab_health | Apri «Salute del sistema»
+
+== widget | Widget nella barra superiore | Dischi, carico e operazioni senza aprire il programma
+Il widget è un’icona nella barra superiore di GNOME o nel pannello di Cinnamon (Linux Mint). Funziona anche con la finestra del programma chiusa e non modifica nulla nel sistema: mostra soltanto. Si attiva con l’interruttore nella finestra «Componenti» (l’ingranaggio nell’intestazione); accanto c’è il pulsante delle impostazioni.
+## Cosa mostra
+- Una valutazione generale in alto: «Tutto a posto» o cosa richiede attenzione.
+- Indicatori rotondi: processore, memoria, temperatura e batteria.
+- Un grafico del carico di processore e memoria negli ultimi minuti.
+- Dischi: nome, spazio usato, temperatura, ore di funzionamento e stato SMART («Sano», «Con avvisi», «Pericolo»). Senza dati compare «Stato ancora sconosciuto».
+- Backup: quando è stato fatto l’ultimo (anche nel cloud). «Ancora nessun backup» significa che nessuna attività è stata eseguita finora.
+## Operazioni
+- Mentre sono in corso copie, immagini o un caricamento nel cloud, in alto compare il blocco «Operazioni»: quante sono, quale è in corso e quanta percentuale è completata.
+- Per i backup nel cloud si vede anche quanti file mancano e quanto manca all’incirca.
+- Quando tutto finisce, il blocco scompare da solo.
+## Avvisi sui dischi
+- Il programma avvisa se un disco si surriscalda o il suo stato peggiora. Una sola volta, senza ripetizioni di fila: il promemoria successivo sullo stesso disco arriva non prima di sei ore.
+- Se un disco può guastarsi, l’avviso consiglia di fare un backup.
+- Gli avvisi si disattivano nelle impostazioni del widget, alla voce «Avvisami se un disco si surriscalda o peggiora».
+TIP: Se un disco si surriscalda spesso, controlla la ventilazione e la polvere e copia i dati importanti su un altro disco.
+
+== bugreport | Segnala un problema | Come inviare un rapporto allo sviluppatore senza rivelare nulla di personale
+Il pulsante con il triangolo di avviso nell’intestazione della finestra prepara un rapporto sul problema. Il programma non invia nulla da solo: si apre una pagina di GitHub con il testo preparato e lo invii tu premendo il pulsante sul sito.
+IMG: bugreport | La finestra del rapporto
+LEG: 1 | Il rapporto completo: puoi leggerlo e cancellare qualsiasi riga.
+LEG: 2 | Il campo «Cosa è successo?»: con parole tue, senza dati personali.
+LEG: 3 | Copia del rapporto e salvataggio in un file.
+LEG: 4 | La segnalazione su GitHub: si apre nel browser e la invii tu.
+## Come funziona
+1. Premi «Segnala un problema» nell’intestazione della finestra.
+2. Attendi un secondo: il programma raccoglie il rapporto e lo mostra per intero.
+3. Leggi il testo. Qualsiasi riga può essere eliminata e nel campo «Cosa è successo?» puoi descrivere il problema con parole tue.
+4. Premi «Apri su GitHub»: nel browser si apre la pagina di una nuova segnalazione con il testo preparato. Serve un account GitHub.
+5. Controlla il testo e premi «Submit new issue». Se non vuoi inviarlo, chiudi semplicemente la pagina: non verrà inviato nulla.
+## Cosa contiene il rapporto
+- Versione del programma, nome e versione del sistema, desktop, lingua dell’interfaccia.
+- Versioni delle librerie ed elenco dei componenti mancanti.
+- Messaggi tecnici di errore: cosa si è rotto e in quale punto del programma.
+- Per le operazioni non riuscite solo l’ora e il codice di errore, senza nomi di dischi, cartelle o attività.
+## Cosa non contiene il rapporto
+- I tuoi file, i loro nomi, le cartelle e i nomi delle attività di backup.
+- Il tuo nome utente e il nome del computer.
+- Password, chiavi, indirizzi email, indirizzi IP e MAC, numeri di serie dei dischi.
+- Indirizzi di siti web e account cloud.
+WARN: Le segnalazioni su GitHub sono visibili a tutti. Prima di inviare, leggi il testo e cancella ciò che non vuoi condividere.
+TIP: Prima di mostrare il testo, il programma sostituisce i dati personali con un segnaposto come «<…>». Senza account GitHub, premi «Copia» o «Salva in un file» e passa il rapporto come preferisci.
+
+== about | Informazioni e aggiornamenti | Versione, link a GitHub e aggiornamento sicuro
+La sezione «Informazioni» (in fondo all’elenco a sinistra) mostra la versione e un grafico di ciò che il programma ha fatto sul tuo computer negli ultimi 14 giorni e rimanda alla pagina GitHub dell’autore. Qui si controllano anche gli aggiornamenti.
+IMG: about | La sezione «Informazioni»
+LEG: 1 | Versione del programma e un pulsante con link a GitHub.
+LEG: 2 | Grafico: cosa ha fatto il programma in 14 giorni. Verde: riuscite, rosso: con errore.
+LEG: 3 | Controllo e installazione degli aggiornamenti.
+LEG: 4 | Ripristino del programma allo stato dopo l’installazione.
+## Come aggiornare
+1. Apri «Informazioni» e premi «Controlla aggiornamenti».
+2. Se c’è una nuova versione, leggi le novità e premi «Scarica e installa».
+3. Il programma scarica il file e verifica il checksum: un file danneggiato o manomesso viene scartato.
+4. Conferma l’installazione, inserisci la password di amministratore e riavvia il programma.
+## Cosa viene inviato
+- Il controllo avviene solo premendo il pulsante; il programma non si collega da solo.
+- La richiesta va solo a GitHub e non contiene nulla su di te o sul tuo computer.
+- Impostazioni, attività di backup e accesso al cloud restano dopo l’aggiornamento.
+## Ripristino del programma
+- Il pulsante «Ripristina il programma…» rimuove impostazioni, attività di backup, pianificazioni, password ricordate, accesso al cloud e registri.
+- Il programma chiede conferma ed elenca cosa verrà rimosso.
+- I backup, le immagini e i tuoi file non vengono toccati; dopo il ripristino il programma si chiude.
+WARN: Se i backup sono cifrati e la password non è annotata da nessuna parte, dopo il ripristino non potrai decifrarli. Annota prima le password.
+TIP: Se una release non ha il checksum, l’installazione automatica è disattivata: apri la pagina della release e scarica il file da solo.
+
+== faq | Domande frequenti | Risposte brevi alle domande più comuni
+## Il programma ha chiesto una password. È normale?
+Sì. Le operazioni sui dischi, la pulizia dei file di sistema e l’installazione dei pacchetti si fanno come amministratore, e il sistema chiede la tua password nella finestra standard. Il programma non vede né conserva mai la password.
+## Un file è stato eliminato e non è nel Cestino. E ora?
+Apri «Recupero» → «File eliminati». Non scrivere nuovi dati su quel disco e salva ciò che trovi su un altro disco.
+## Una partizione o un disco non si apre
+Apri «Cos’è successo?» → «Un disco o una partizione è sparito o non si apre». Prima «Riparazione del disco» (non scrive nulla senza la tua conferma), poi «Una partizione mancante».
+## Una copia di un disco o di una partizione
+Per un disco sano usa «Immagini del disco»; per i dischi che si stanno già guastando, la «Copia di salvataggio».
+## Posso usare il computer mentre il programma lavora?
+Sì. Le operazioni pesanti vengono eseguite in background; l’avanzamento si vede nella barra di stato e nel pannello della coda. Non scollegare i dischi con cui il programma sta lavorando.
+## Il programma si è bloccato o qualcosa non ha funzionato
+I dettagli vengono scritti nel registro dei lavori: ~/.local/state/linux-system-suite/jobs.log, e se la finestra si è bloccata, in hang.log accanto.
+## Dischi macOS
+I dischi APFS e HFS+ si aprono solo in lettura: è più affidabile. Modifica i loro file nello stesso macOS.
+GO: tab_wizard | Apri «Cos’è successo?»

@@ -1,0 +1,529 @@
+@@ Pierwsze kroki
+== start | Pierwsze kroki | Jak jest zbudowane okno programu i gdzie czego szukać
+Ten program pomaga dbać o komputer z Linux: widzieć, gdzie zniknęło miejsce, sprzątać, robić kopie zapasowe, ratować usunięte pliki i ostrożnie pracować z dyskami. Wszystko jest wyjaśnione prostymi słowami, a niebezpieczne działania zawsze wymagają Twojego potwierdzenia.
+IMG: overview | Główne okno
+LEG: 1 | Pasek boczny. Są tu wszystkie sekcje programu, pogrupowane tematycznie: „PRZEGLĄD”, „DYSKI I DANE”, „SYSTEM”. Kliknij wiersz, aby otworzyć sekcję.
+LEG: 2 | Przyciski w nagłówku okna: kolejka operacji, „Komponenty” (zębatka) i „Widok okna”. Więcej w artykule „Komponenty i ustawienia okna”.
+LEG: 3 | Wybór języka interfejsu. Przy pierwszym uruchomieniu język jest taki jak w systemie; jeśli go nie ma na liście, używany jest angielski.
+LEG: 4 | Obszar roboczy wybranej sekcji.
+LEG: 5 | Pasek stanu na dole: krótko mówi, co dzieje się teraz lub jak zakończyło się ostatnie działanie.
+## Jeśli nie wiesz, od czego zacząć
+- Otwórz „Kondycja systemu”: program sprawdzi komputer i pokaże, co warto naprawić.
+- Jeśli coś poszło nie tak (zniknęły pliki, dysk się nie otwiera, zabrakło miejsca), otwórz „Co się stało?” i wybierz swoją sytuację. Program podpowie, co robić i w jakiej kolejności.
+- Jeśli chcesz po prostu posprzątać, zajrzyj do „Czyszczenie systemu” i „Miejsce na dysku”.
+## Jak traktowane są niebezpieczne działania
+Wszystko, co może zmienić lub usunąć dane, odbywa się w trzech krokach: wybierasz działanie, program pokazuje dokładnie, co się stanie, i dopiero po Twoim potwierdzeniu (czasem trzeba wpisać nazwę dysku) zaczyna pracę. Więcej w artykule „Jak program chroni Twoje dane”.
+TIP: Pod każdym artykułem tej pomocy są przyciski „Otwórz”: przełączają do odpowiedniej sekcji.
+GO: tab_health | Otwórz „Kondycja systemu”
+GO: tab_wizard | Otwórz „Co się stało?”
+
+== basics | Dyski, partycje i pliki prostymi słowami | Czym jest dysk, partycja, system plików i obraz
+Aby pewnie korzystać z programu, wystarczy zrozumieć cztery słowa.
+IMG: concept_disk | Od fizycznego dysku do Twoich plików
+LEG: 1 | Dysk to fizyczne urządzenie: dysk twardy (HDD), dysk SSD (SSD, NVMe), pendrive lub dysk zewnętrzny.
+LEG: 2 | Partycja to „przegródka” dysku. Dysk można podzielić na kilka części: na przykład jedną dla Windows, drugą dla Linuksa, trzecią na dane. Lista części jest zapisana w tablicy partycji (GPT lub MBR).
+LEG: 3 | System plików to sposób, w jaki partycja przechowuje pliki: NTFS (Windows), ext4 (Linux), FAT32 i exFAT (pendrive’y), APFS i HFS+ (macOS). Partycja bez systemu plików jest uważana za pustą.
+LEG: 4 | Foldery i pliki to to, co widzisz w menedżerze plików.
+## Przydatne słowa
+- Zamontować partycję znaczy udostępnić jej zawartość jako folder. Odmontować to bezpiecznie „zwolnić” dysk, aby można go było wyjąć lub zmienić.
+- Obraz dysku to dokładna kopia dysku lub partycji w jednym pliku (.img). Później z obrazu można przywrócić wszystko.
+- Kopia zapasowa to kopia Twoich folderów na innym dysku, z historią wersji.
+- SMART to wbudowany w dysk system samokontroli: informuje o zużyciu i usterkach.
+- Dysk systemowy to ten, na którym zainstalowano Linux. Program chroni go przed niebezpiecznymi operacjami.
+## Zasady, które warto zapamiętać
+- Kopia na tym samym dysku nie pomoże, jeśli dysk się zepsuje. Trzymaj kopie na innym dysku lub pendrivie.
+- Jeśli plik został usunięty, nie zapisuj nowych danych na ten dysk: resztki usuniętych danych mogą zostać nadpisane.
+- Linux otwiera dyski macOS (APFS, HFS+) tylko do odczytu: bezpiecznie zmieniać je można tylko w samym macOS.
+
+== safety | Jak program chroni Twoje dane | Potwierdzenia, Kosz, kopie danych usługowych i ochrona systemu
+Program jest zbudowany tak, aby trudno było się pomylić.
+IMG: safety | Cztery zabezpieczenia
+LEG: 1 | Potwierdzenie przed każdym niebezpiecznym działaniem. Okno mówi, co się stanie i co zostanie utracone. Przy najniebezpieczniejszych działaniach (formatowanie, usuwanie partycji) trzeba wpisać nazwę partycji lub zaznaczyć „Rozumiem…”.
+LEG: 2 | Kosz zamiast usuwania. Pliki, które usuwasz w „Duże pliki”, „Wyszukiwanie duplikatów” i w analizatorze, trafiają do Kosza i można je przywrócić. Pliki są usuwane na zawsze dopiero wtedy, gdy sam opróżnisz Kosz.
+LEG: 3 | Kopie przed zmianami. Przed edycją tablicy partycji program zapisuje jej kopię w ~/partition_backups, a przed naprawą dysku — kopię danych usługowych w /var/backups/linux-system-suite/. Każdą zmianę partycji można cofnąć.
+LEG: 4 | Ochrona tego, co ważne. Foldery systemowe, dysk systemowy i zamontowane partycje są chronione: program odmawia ich usunięcia lub zmiany i wyjaśnia dlaczego.
+## Poza tym
+- Operacje na dyskach najpierw trafiają do kolejki i widzisz, jak zmieni się mapa dysku. Dopóki nie naciśniesz „Zastosuj”, na dysku nic się nie zmienia.
+- Gdy program tylko odczytuje dysk (wyszukiwanie usuniętych plików, sprawdzanie powierzchni, kopia dysku), nic na nim nie zapisuje.
+- Wszystko, co program robi jako administrator, prosi o hasło przez standardowe okno systemowe.
+- Każde działanie jest zapisywane w dzienniku: zobacz „Dziennik działań”.
+WARN: Żaden program nie może zagwarantować, że dane wrócą. Zawsze trzymaj ważne dane w kopii zapasowej na innym dysku.
+GO: tab_backup | Otwórz „Kopie zapasowe”
+GO: tab_history | Otwórz „Dziennik działań”
+
+@@ Przegląd
+== health | Kondycja systemu | Szybkie sprawdzenie komputera: miejsce, pamięć, śmieci, jądra, autostart
+Ta sekcja otwiera się jako pierwsza. Nie potrzebuje hasła administratora i niczego nie zmienia — tylko patrzy i doradza.
+IMG: health | Sekcja „Kondycja systemu”
+LEG: 1 | Ocena ogólna: „Doskonale”, „Dobrze”, „Mogłoby być lepiej” lub „Wymaga uwagi”, i krótkie podsumowanie sprawdzenia.
+LEG: 2 | Kafelki: obciążenie procesora, zajęta pamięć i wolne miejsce na dysku systemowym oraz czas pracy komputera.
+LEG: 3 | Monitor na żywo: wykres obciążenia procesora i pamięci z ostatnich półtorej minuty. Odświeża się sam.
+LEG: 4 | Sprawdzenia: wolne miejsce, pamięć, śmieci, stare jądra, autostart, czy potrzebny jest restart. Każde ma swoje oznaczenie: „OK”, „Do wiadomości”, „Uwaga” lub „Problem”, oraz przycisk „Otwórz”, który prowadzi do właściwej sekcji.
+## Co jest sprawdzane
+- Wolne miejsce na dysku systemowym: jeśli dysk jest prawie pełny, system może działać niestabilnie.
+- Pamięć: czy jest jej dość.
+- Śmieci: ile miejsca można zwolnić czyszczeniem.
+- Stare jądra Linuksa: zbędne wersje zajmujące gigabajty.
+- Autostart: zbyt wiele programów przy logowaniu spowalnia start.
+- Restart: czasem potrzebny po aktualizacjach.
+- Stan dysku: SMART i sprawdzanie powierzchni wymagają hasła, więc uruchamia się je osobno (sekcja „Odzyskiwanie”).
+TIP: Naciśnij „Sprawdź ponownie” po posprzątaniu lub zamknięciu czegoś, a ocena się odświeży.
+GO: tab_health | Otwórz „Kondycja systemu”
+
+== wizard | Co się stało? | Pomocnik: wybierz swoją sytuację prostymi słowami
+Jeśli nie wiesz, jakiego narzędzia potrzebujesz, opisz problem własnymi słowami. Kreator proponuje plan krok po kroku i przyciski przejścia we właściwe miejsce.
+IMG: wizard | Kreator „Co się stało?”
+LEG: 1 | Pole wyszukiwania: wpisz na przykład „usunąłem zdjęcie” lub „wolno”. Pasujące sytuacje przesuną się na górę.
+LEG: 2 | Karty sytuacji: „Kończy się miejsce na dysku”, „Przypadkiem usunąłem pliki”, „Komputer działa wolno”, „Martwię się o swój dysk”, „Chcę chronić swoje pliki”, „Wymieniam dysk lub przechodzę na nowy”, „Dysk lub partycja zniknęły albo się nie otwierają”, „Coś się zepsuło po aktualizacji”, „Mam obraz dysku i chcę zajrzeć do środka”, „Tylko sprawdzić, czy wszystko w porządku”.
+## Jak z niego korzystać
+1. Wybierz kartę lub znajdź ją wyszukiwaniem.
+2. Przeczytaj ostrzeżenie (jeśli jest) i kolejność kroków.
+3. Naciskaj „Otwórz” przy każdym kroku: program sam przejdzie do właściwej sekcji.
+TIP: Wykonuj kroki po kolei i przerwij, gdy tylko problem zostanie rozwiązany.
+GO: tab_wizard | Otwórz „Co się stało?”
+
+@@ Dyski i dane
+== space | Gdzie zniknęło miejsce | Analizator: foldery i dyski, najcięższe na górze
+Sekcja „Miejsce na dysku” ma trzy karty: „Foldery i dyski”, „Duże pliki” i „Duplikaty”. Pierwsza pokazuje, co zajmuje miejsce; pozostałe dwie pomagają je zwolnić.
+IMG: space_folders | Analizator dysków
+LEG: 1 | Wybór dysku lub folderu. Pokazane są Twój folder domowy, dysk systemowy i inne podłączone dyski (z oznaczeniem „tylko do odczytu” dla dysków macOS). Naciśnij „Badaj”.
+LEG: 2 | Lista folderów z kolorowymi paskami: najcięższe na górze. Kliknij folder, aby do niego wejść, „W górę”, aby wrócić.
+## Co możesz zrobić
+- Wchodzić do folderów i widzieć, co w nich zajmuje miejsce. Analiza niczego nie zmienia.
+- Otworzyć folder lub pokazać go w menedżerze plików.
+- Przenieść niepotrzebny folder lub plik do Kosza: program najpierw pokazuje rozmiar i prosi o potwierdzenie.
+- Znaleźć duże pliki w wybranym folderze (przycisk „Znajdź tu duże pliki”).
+- Otworzyć wyniki w osobnym oknie, aby porównać z innym dyskiem.
+- Kliknąć niezamontowaną partycję, aby zamontować ją tylko do odczytu i zobaczyć, co jest w środku.
+## Co jest chronione
+Program nie pozwala usuwać folderów systemowych, całego folderu domowego, punktów montowania dysków i dysków tylko do odczytu. Oznaczenia pomagają zrozumieć, co gdzie leży: „System — nie usuwać”, „Ustawienia aplikacji”, „Pamięć podręczna — można bezpiecznie czyścić”.
+GO: tab_disk | Otwórz „Foldery i dyski”
+
+== large | Duże pliki i duplikaty | Znajdujemy ciężkie i identyczne pliki i wysyłamy zbędne do Kosza
+Obie karty działają tak samo: wybierz miejsce, uruchom wyszukiwanie, zaznacz zbędne i wyślij do Kosza.
+IMG: file_lists | Lista znalezionych plików
+LEG: 1 | Pola wyboru po lewej: zaznacz pliki, które chcesz usunąć.
+LEG: 2 | Podsumowanie: ile plików zaznaczono i ile miejsca się zwolni.
+LEG: 3 | Przyciski działań: „Przenieś…” (tylko dla dużych plików) i „Do Kosza”.
+## Duże pliki
+1. Wybierz, gdzie szukać: w folderze domowym lub na dowolnym dysku czy w folderze.
+2. Ustaw rozmiar „od” i naciśnij „Skanuj”. Trwające wyszukiwanie można zatrzymać.
+3. Wynik można filtrować według kategorii: obrazy maszyn wirtualnych, ISO, archiwa, pakiety, pliki starsze niż 6 miesięcy.
+4. Zaznacz, co trzeba, i naciśnij „Do Kosza” lub „Przenieś…”: pliki przeniosą się na inny dysk i znikną ze starego miejsca.
+## Duplikaty
+Program porównuje pliki według zawartości, a nie nazwy. Identyczne pliki są zbierane w grupy.
+1. Wybierz miejsce i typ plików: wszystkie, zdjęcia, wideo, muzyka, dokumenty lub archiwa.
+2. Naciśnij „Szukaj”. Wyszukiwanie przebiega w trzech etapach: przeglądanie plików, porównywanie i sprawdzenie dokładnej zgodności.
+3. Naciśnij „Zaznacz zbędne”, wybierając, które kopie zostawić: najstarsze lub najnowsze. Albo zaznacz ręcznie.
+4. Naciśnij „Do Kosza”.
+WARN: W każdej grupie zawsze zostaje co najmniej jedna kopia: program nie pozwoli zaznaczyć wszystkich. Ukryte foldery i pliki (z kropką na początku nazwy) nie są sprawdzane.
+TIP: Pliki zawsze można przywrócić z Kosza, dopóki go nie opróżnisz (sekcja „Odzyskiwanie”).
+GO: tab_large | Otwórz „Duże pliki”
+GO: tab_dups | Otwórz „Duplikaty”
+
+== diskmgr | Menedżer dysków | Mapa dysków i operacje na partycjach
+Menedżer dysków pokazuje wszystkie dyski i partycje i pozwala zmieniać ich rozmiar, tworzyć, formatować i usuwać. Jest zbudowany tak, aby trudno było przypadkiem wyrządzić szkodę.
+IMG: disk_map | Menedżer dysków
+LEG: 1 | Mapa dysku: każdy kolorowy blok to partycja, ramka z przerywanej linii to wolne miejsce. Wybrana partycja ma biały obrys. Kolor oznacza typ (systemowa/EFI, dane, macOS), a filtr nad mapą może pokazywać tylko Linux, tylko Windows lub tylko macOS.
+LEG: 2 | Szczegóły wybranej partycji: nazwa, system plików, rozmiar, ile zajęto, gdzie jest zamontowana.
+LEG: 3 | Przyciski operacji. Niedostępne dla tej partycji są szare.
+LEG: 4 | Pasek kolejki: ile operacji czeka, przyciski „Zastosuj”, „Anuluj kolejkę” i „Kopia / Cofnięcie”.
+## Co możesz zrobić
+- Zmienić rozmiar: zmniejszyć lub powiększyć partycję razem z danymi (ext4, NTFS).
+- Scalić dwie sąsiednie partycje w jedną (druga partycja jest usuwana).
+- Podzielić partycję na dwie. Pierwsza zachowuje dane.
+- Przenieść partycję na inne wolne miejsce.
+- Sklonować partycję na inną partycję.
+- Utworzyć nową partycję w wolnym miejscu i wybrać system plików i etykietę.
+- Sformatować partycję. Wszystkie dane na niej zostaną zniszczone.
+- Usunąć partycję lub ją wyczyścić („Wyczyść”: sygnatury systemu plików i pierwsze 64 MiB są wypełniane zerami).
+- Zmienić etykietę (nazwę) partycji.
+- Zamontować partycję w wybranym folderze (do restartu) i przeglądać pliki. Dyski macOS otwierają się tylko do podglądu.
+- Sprawdzić system plików pod kątem błędów i zoptymalizować dysk SSD (TRIM).
+- Ukryć lub pokazać partycję, ustawić partycję jako aktywną (tylko tablice MBR), przekonwertować tablicę GPT ↔ MBR.
+## Co jest chronione
+- Partycje systemowe i dysk z działającym systemem są oznaczone „systemowy (operacje zablokowane)”.
+- Zamontowanej partycji nie można zmieniać: najpierw naciśnij „Odmontuj”.
+- Formatowanie, usuwanie i czyszczenie wymagają wpisania nazwy partycji.
+- Jeśli lista dysków się zmieni (na przykład włożono pendrive), program proponuje odświeżenie mapy i kasuje niezastosowane operacje, aby nigdy nie pracować na nieaktualnych danych.
+WARN: Po zmianie rozmiaru NTFS Windows może sprawdzić dysk przy pierwszym uruchomieniu. To normalne. Przed poważnymi operacjami zrób kopię ważnych danych.
+GO: tab_diskmgr | Otwórz „Menedżer dysków”
+
+== queue | Kolejka operacji i cofanie | Jak stosowane są zmiany i jak przywrócić tablicę partycji
+Operacje na partycjach nie są wykonywane od razu: ustawiają się w kolejce, a Ty widzisz wynik z góry.
+IMG: op_queue | Kolejka operacji
+LEG: 1 | Porównanie „jak jest teraz” i „jak będzie po zastosowaniu”. Widać, jak zmieni się mapa dysku.
+LEG: 2 | Kroki kolejki po kolei. Wykonują się od góry do dołu; przy pierwszym błędzie kolejka zatrzymuje się i kolejne kroki nie są wykonywane.
+LEG: 3 | „Anuluj kolejkę” czyści wszystko, „Zastosuj” ją uruchamia. Do tego czasu dysk pozostaje nietknięty.
+## Jak to działa
+1. Wybierz partycję i operację, wypełnij parametry. Operacja trafia do kolejki („W kolejce: N”).
+2. W razie potrzeby dodaj kolejne operacje. Przycisk „Cofnij ostatnią operację” usuwa ostatnią.
+3. Naciśnij „Zastosuj”. Program pokaże listę kroków i zapisze kopię tablicy partycji.
+4. Poczekaj na zakończenie. Postęp widać na pasku stanu i w panelu kolejki w nagłówku okna; zadanie można zatrzymać.
+## Cofanie
+Przycisk „Kopia / Cofnięcie” pokazuje migawki tablic partycji: powstają automatycznie przy każdym „Zastosuj” i przed tworzeniem i usuwaniem partycji, a ręcznie — przyciskiem „Utwórz migawkę”.
+- Cofnięcie przywraca tylko tablicę partycji, a nie zawartość systemów plików. Jeśli rozmiar partycji zmieniono po migawce, granica partycji i rozmiar systemu plików mogą się nie zgadzać.
+- Przed cofnięciem program zapisuje bieżącą tablicę.
+- Aby potwierdzić cofnięcie, trzeba wpisać słowo COFNIJ.
+- Cofnięcie nie działa, dopóki na dysku są zamontowane partycje: najpierw je odmontuj. Jeśli okaże się, że to inny dysk, cofnięcie zostaje anulowane.
+GO: tab_diskmgr | Otwórz „Menedżer dysków”
+
+== backup | Kopie zapasowe | Kopie folderów na inny dysk z historią wersji i harmonogramem
+Kopia zapasowa to najlepsza ochrona przed utratą plików. Program przechowuje kilka wersji, a każda nowa kopiuje tylko to, co się zmieniło, więc potrzeba niewiele miejsca.
+IMG: backup | Zadania kopii zapasowych
+LEG: 1 | Zadanie: nazwa, co jest kopiowane i dokąd. Przycisk „Utwórz zadanie…” dodaje nowe.
+LEG: 2 | Przyciski zadania: „Kopiuj teraz”, „Wersje i przywracanie”, „Edytuj”, „Usuń zadanie”. Usuwane jest tylko zadanie; już wykonane kopie zostają na dysku.
+LEG: 3 | Wersje: każdy wiersz to stan Twoich folderów w pewnym momencie.
+LEG: 4 | Przywracanie: możesz otworzyć wersję i przywrócić jeden plik lub folder albo całą wersję.
+## Jak utworzyć zadanie
+1. Naciśnij „Utwórz zadanie…” i nadaj mu nazwę.
+2. Dodaj foldery do zapisania.
+3. Wybierz folder na innym dysku lub pendrivie, w którym będą kopie.
+4. Ustaw, ile wersji przechowywać. Gdy jest ich więcej, najstarsze są usuwane; najnowsza wersja nigdy nie jest usuwana.
+5. W razie potrzeby wpisz, czego nie kopiować: na przykład *.tmp, pamięć podręczna, Kosz.
+6. Wybierz harmonogram: wyłączony, codziennie, co tydzień lub własny (jednorazowo, co N dni, co miesiąc).
+## Jak działa harmonogram
+Kopia wykonuje się sama, nawet gdy program jest zamknięty (przez użytkownikowy timer systemd). Jeśli komputer był w tym czasie wyłączony, kopia zostanie wykonana przy następnym włączeniu. Po zakończeniu dostaniesz powiadomienie, a wpis trafi do „Dziennika działań”.
+WARN: Jeśli ścieżka programu się zmieni (na przykład przeniesiesz jego folder), utwórz harmonogram od nowa: timery pamiętają, gdzie jest program.
+## Wersje i przywracanie
+- Otwórz „Wersje i przywracanie”, wybierz wersję i znajdź potrzebny plik.
+- Naciśnij „Przywróć…” przy pliku lub folderze albo przywróć całą wersję w wybrane miejsce. Istniejące pliki nie są nadpisywane.
+- „Sprawdź” porównuje kopię z jej opisem i mówi, czy jest uszkodzona.
+- Starą wersję można usunąć: pliki potrzebne innym wersjom zostają.
+WARN: Kopie na tym samym dysku co foldery źródłowe nie pomogą, jeśli dysk się zepsuje. Program ostrzega o tym i proponuje wybór innego dysku.
+## Kompresja i hasło
+Zadanie może używać kompresji (dokumenty zajmują mniej miejsca) i ochrony hasłem: wtedy bez hasła nie da się odczytać ani zawartości plików, ani ich listy (AES-256). Nazwy folderów i plików pozostają widoczne. Skompresowane i zaszyfrowane kopie otwiera się tylko w tym programie, nie w menedżerze plików. Przy kopiach według harmonogramu włącz „Zapamiętaj hasło”: leży w pliku, który odczyta tylko Twoje konto.
+WARN: Zapomnianego hasła nie da się odzyskać, a bez niego kopii nie odczytasz. Przechowaj hasło w bezpiecznym miejscu. Po zmianie kompresji lub trybu hasła następna kopia zostanie zapisana w całości.
+## Kopia w chmurze
+- W zadaniu włącz „Wysyłaj kopię także do chmury” i połącz konto: Dysk Google, Yandex Disk, MEGA lub własny serwer FTP/SFTP. Potrzebny jest program rclone: instaluje go okno „Składniki” albo polecenie sudo apt install rclone.
+- Szyfrowanie jest domyślnie włączone: chmura widzi tylko zaszyfrowane pliki i nazwy. Hasło jest na Twoim komputerze w pliku, który czyta tylko Twoje konto, aby kopie według harmonogramu robiły się same.
+- Przełącznik „Tylko do chmury” nie kopiuje na dysk lokalny: kopia idzie prosto do chmury.
+- Wysyłane są tylko nowe i zmienione pliki; wcześniejsze wersje zmienionych plików trafiają do folderu versions. Pierwsze uruchomienie zawsze trwa długo, bo wysyłane jest wszystko. Dysk Google ma ograniczenie: przyjmuje tylko 2–3 nowe pliki na sekundę, więc wiele małych plików, np. zrzutów ekranu, idzie wolno nawet przy szybkim internecie. Jeden duży film idzie szybko. To ograniczenie samego Google.
+- Przyciskiem „Z chmury…” przywrócisz pliki: pobiorą się do nowego folderu, bieżące pliki nie są zastępowane. Pasek postępu pokazuje pozostałe pliki, czas i prędkość.
+WARN: Zapomnianego hasła kopii w chmurze nie da się odzyskać: bez niego pliki w chmurze są nieczytelne.
+GO: tab_backup | Otwórz „Kopie zapasowe”
+
+== images | Obrazy dysków i klonowanie | Dokładna kopia dysku w pliku, przywracanie z obrazu i kopiowanie z dysku na dysk
+Te narzędzia są w sekcji „Kopie zapasowe” (blok „Obrazy dysków”: przyciski „Utwórz obraz dysku…”, „Przywróć obraz…”, „Klonuj dysk…” i „Otwórz kopię dysku…”) oraz w kreatorze „Co się stało?”.
+## Trzy działania
+- Utworzyć obraz: dysk lub partycja jest zapisywana do pliku. Możesz włączyć kompresję (mniej miejsca, nieco wolniej). Dysk źródłowy jest tylko odczytywany.
+- Przywrócić obraz: obraz jest zapisywany na wybrany dysk lub partycję. Wszystko, co tam było, zostaje zastąpione. Obraz jest wcześniej sprawdzany, a po zapisie dane są odczytywane i porównywane.
+- Sklonować dysk: kopiuje jeden dysk (na przykład pendrive) na inny bajt po bajcie. Dane na dysku docelowym są zastępowane.
+## Środki bezpieczeństwa
+- Zapisywać można tylko na odmontowane urządzenie. Dysk z działającym systemem, zamontowane partycje i „źródło = cel” są zabronione.
+- Urządzenie docelowe nie może być mniejsze niż źródło.
+- Istniejące obrazy nigdy nie są nadpisywane: wybierz inną nazwę pliku.
+- Aby zapisać, musisz potwierdzić, że rozumiesz, iż dane na urządzeniu docelowym zostaną zniszczone. Okno pokazuje, co jest teraz na urządzeniu.
+## Obrazy w chmurze
+- Po utworzeniu obrazu kliknij „Wyślij obraz do chmury…”; w trybie „Przywróć obraz” przycisk „Z chmury…” pobiera obraz z powrotem.
+- Obrazy są duże: wysyłanie i pobieranie może trwać godzinami. Pasek postępu pokazuje pozostały czas i prędkość.
+- Hasło obrazu nie jest zapisywane — zapisz je. Istniejące pliki nie są nadpisywane przy pobieraniu.
+TIP: Dla dysku, który już się psuje, użyj nie tego narzędzia, lecz „Kopii ratunkowej” w sekcji „Odzyskiwanie”: pomija nieczytelne miejsca.
+GO: win:img_create | Utwórz obraz
+GO: win:img_restore | Przywróć obraz
+GO: win:img_clone | Klonuj dysk
+
+@@ Odzyskiwanie
+== recovery | Odzyskiwanie: co wybrać | Kosz, usunięte pliki, brakująca partycja, naprawa i ratowanie dysku
+Sekcja „Odzyskiwanie” łączy wszystkie narzędzia ratunkowe. Wybieraj według sytuacji.
+IMG: recovery_flow | Które narzędzie wybrać
+LEG: 1 | Plik został usunięty: zobacz „Kosz”, potem „Usunięte pliki”.
+LEG: 2 | Dysk lub partycja zniknęły albo się nie otwierają: „Brakująca partycja lub dysk”, „Dysk się nie otwiera — napraw go”.
+LEG: 3 | Dysk hałasuje, działa wolno lub się psuje: „Sprawdź dysk pod kątem usterek”, potem „Kopia ratunkowa”.
+LEG: 4 | Masz obraz (.img) i potrzebujesz z niego plików: „Otwórz kopię dysku”.
+## Najważniejsza zasada
+Jeśli Twoje dane są ważne, niczego nie zapisuj na problematycznym dysku. Wszystkie narzędzia wyszukiwania w programie tylko odczytują dysk, a znalezione zapisują na innym dysku.
+WARN: Jeśli dysk się psuje (stuka, znika, jest bardzo wolny), zacznij od „Kopii ratunkowej”: każde ponowne odczytanie może dobić dysk.
+GO: tab_rec | Otwórz „Odzyskiwanie”
+
+== trash | Kosz: odzyskiwanie usuniętych plików | Przywrócenie pliku na dawne miejsce lub usunięcie na zawsze
+Pierwsze miejsce, w które warto zajrzeć, gdy plik zniknął. Jest tu wszystko, co wysłałeś do Kosza w folderze domowym (także z innych sekcji programu).
+## Co możesz zrobić
+1. Znajdź plik: wyszukiwanie działa po nazwie i po folderze, z którego plik usunięto.
+2. Naciśnij „Przywróć”: plik wróci na dawne miejsce.
+3. Albo naciśnij „Usuń na zawsze” lub „Opróżnij Kosz”. Takich plików nie da się odzyskać.
+## Co warto wiedzieć
+- Przywrócić można tylko to, co jeszcze jest w Koszu.
+- Jeśli plik wcześniej leżał w folderze systemowym, program sam go tam nie odłoży: otwórz Kosz i przenieś go ręcznie.
+- Jeśli pliku nie ma już w Koszu, odśwież listę.
+GO: tab_rec#trash | Otwórz Kosz
+
+== deleted | Usunięte pliki | Wyszukiwanie plików usuniętych z pominięciem Kosza lub utraconych po formatowaniu
+Jeśli plik usunięto z pominięciem Kosza (albo dysk sformatowano), jego resztki mogą pozostać na dysku, dopóki nie zapisze się na nich czegoś nowego.
+## Jak szukać
+1. Naciśnij „Usunięte pliki”. Wybierz, co sprawdzić: partycję dysku, cały dysk lub plik obrazu.
+2. Zaznacz typy plików: zdjęcia, wideo, muzyka, dokumenty, archiwa, inne.
+3. Wybierz metodę: „Tylko usunięte (szybko)” szuka w miejscu, które system uważa za wolne, „Cała partycja (wolno)” sprawdza wszystko, także obszary pod istniejącymi plikami, i może trwać wiele godzin. Dla dysków NTFS jest tryb „Usunięte pliki NTFS — z nazwami”: pliki wracają ze starymi nazwami i datami.
+4. Wybierz folder na wyniki. Musi być na innym dysku: jeśli folder jest na sprawdzanej partycji, znalezione nadpisze to, co jeszcze można uratować. Program nie pozwala wybrać takiego folderu.
+5. Naciśnij „Rozpocznij wyszukiwanie”. Postęp widać w oknie: znalezione pliki pojawiają się w folderze w miarę znajdowania, a wyszukiwanie można zatrzymać.
+## Przeglądanie wyników
+W oknie „Znalezione pliki” zaznacz potrzebne i naciśnij „Przywróć zaznaczone”. Zdjęcia można obejrzeć w podglądzie po prawej. Wyniki można filtrować według typu i nazwy; uszkodzone pliki są domyślnie ukryte i można je pokazać. Wybrane pliki trafiają do folderu „Przywrócone”. Resztę można usunąć przyciskiem „Usuń pozostałości”.
+TIP: Nie przywracaj plików na tę samą partycję, którą przeszukujesz, i nie instaluj nowych programów na tym dysku, dopóki odzyskiwanie nie zostanie zakończone.
+GO: tab_rec#disk | Otwórz „Ratowanie plików i dysków”
+
+== parts | Brakująca partycja lub dysk | Wyszukiwanie utraconych partycji i przywracanie ich do tablicy
+Czasem partycja „znika”, staje się „nieprzydzielona” albo dysk przestaje się otwierać po awarii tablicy partycji. Dane w środku są często nietknięte.
+## Jak szukać
+1. Wybierz dysk.
+2. Wybierz metodę: zwykłe wyszukiwanie jest szybkie, „Dokładne wyszukiwanie na całym dysku” sprawdza każdy megabajt i na dużym dysku może trwać nawet godzinę.
+3. Naciśnij „Szukaj partycji”. Program szuka początków systemów plików (NTFS, FAT, exFAT, ext, XFS, btrfs, APFS, HFS+) i na tej podstawie ustala dokładny rozmiar partycji.
+## Wyniki
+- „Utracona”: partycji nie ma w tablicy i można ją przywrócić.
+- „Już w tablicy”: wszystko na miejscu, nie ma czego przywracać.
+- „Konflikt”: nakłada się na istniejącą partycję; najprawdopodobniej to pozostałość po starej.
+- Kliknij znalezioną partycję, aby zobaczyć, co jest w środku. W tym celu partycja jest montowana tylko do odczytu i zaraz odmontowywana.
+- Zaznacz potrzebne i naciśnij „Przywróć partycje”. Program pokaże porównanie „przed / po” i zapisze kopię tablicy. Zawartość partycji się nie zmienia i nic nie jest formatowane.
+GO: tab_rec#disk | Otwórz „Ratowanie plików i dysków”
+
+== fix | Naprawa dysku | Sprawdzanie i naprawa tablicy partycji GPT, sektora rozruchowego NTFS i superbloku ext
+Jeśli dysk się nie otwiera lub system plików jest uszkodzony, zacznij tutaj. Sprawdzanie niczego nie zapisuje na dysku.
+## Co jest sprawdzane
+- Tablica partycji GPT: kopia główna i zapasowa tablicy. Jeśli jedna jest uszkodzona, można ją odtworzyć z drugiej.
+- NTFS: czy system jest oznaczony jako „brudny” (Windows nie został poprawnie wyłączony), czy włączony jest szybki start lub hibernacja, czy sektor rozruchowy jest nienaruszony.
+- ext2/3/4: czy główny superblok jest nienaruszony i czy w systemie plików są błędy.
+## Jak używać
+1. Wybierz dysk i naciśnij „Sprawdź dysk”.
+2. Przy każdym problemie jest oznaczenie „OK”, „Problem” lub „Uwaga” i wyjaśnienie.
+3. Naciśnij „Napraw” przy problemie i potwierdź. Przed naprawą program zapisuje kopię danych usługowych w /var/backups/linux-system-suite/. Po naprawie sprawdzanie uruchamia się ponownie.
+## Ograniczenia
+- Zamontowanej partycji nie można sprawdzić: najpierw odmontuj ją w Menedżerze dysków.
+- Jeśli dysk się psuje, najpierw zrób kopię ratunkową.
+- Jeśli Windows jest zahibernowany lub w szybkim starcie, zapis na taki dysk jest niebezpieczny. Wyłącz szybki start i całkowicie zamknij Windows.
+GO: tab_rec#disk | Otwórz „Ratowanie plików i dysków”
+
+== rescue | Kopia ratunkowa psującego się dysku | Kopia dysku w pliku z pominięciem nieczytelnych miejsc i sprawdzenie stanu
+Dysk zaczął się psuć? Najpierw zrób jego kopię w pliku: unikniesz zbędnych odczytów, a potem będziesz mógł szukać plików w kopii.
+## Jak to zrobić
+1. Wybierz dysk. Program pokazuje jego stan SMART: „zdrowy”, „oznaki ostrzegawcze” lub „zły stan”, a także liczbę przemapowanych i oczekujących sektorów, temperaturę i czas pracy w godzinach.
+2. Wybierz, gdzie zapisać kopię. Potrzebny jest inny dysk z wolnym miejscem co najmniej tyle, ile ma kopiowany. Program sprawdza to z góry i proponuje odpowiednie miejsca.
+3. Jeśli chcesz, włącz „Ponów próby na złych miejscach (wolniej)”: najpierw kopiowane jest wszystko, co łatwo odczytać, potem problematyczne obszary są odczytywane jeszcze kilka razy.
+4. Naciśnij „Utwórz kopię”. Nieczytelne miejsca są pomijane i zapamiętywane. Jeśli kopiowanie przerwano, uruchom ponownie: będzie kontynuowane od tego samego miejsca.
+5. Gotową kopię można otworzyć przyciskiem „Szukaj plików w kopii”.
+TIP: Stan SMART nie jest dostępny dla każdego dysku: pendrive’y i niektóre dyski USB go nie mają. To normalne.
+GO: win:img_create | Otwórz okno kopii
+
+== surface | Sprawdzanie dysku pod kątem usterek | Mapa szybkości odczytu i SMART: dowiedz się o problemie, zanim wystąpi
+Sprawdzanie odczytuje cały dysk i mierzy szybkość każdego obszaru. Wolne i nieczytelne miejsca to pierwszy znak zbliżającej się awarii. Domyślnie niczego się nie zapisuje.
+IMG: surface_map | Mapa powierzchni dysku
+LEG: 1 | Mapa dysku: każdy kwadrat to obszar. Kolor oznacza szybkość: zielony to szybko, żółty i pomarańczowy to wolno, czerwony to błędy odczytu.
+LEG: 2 | Wykres szybkości odczytu wzdłuż dysku: początek po lewej, koniec po prawej. Spadki pokazują złe miejsca.
+## Okno „Sprawdzanie dysku”
+U góry wybierz urządzenie. Okno ma trzy karty:
+- „Standardowe”: informacje o dysku (model, numer seryjny, pojemność, typ HDD/SSD/NVMe/USB, tablica partycji).
+- SMART: przycisk „Odczytaj SMART” pyta dysk o samodiagnozę (potrzebne hasło administratora). Atrybuty dostają stan „GOOD”, „WARNING” lub „BAD”.
+- „Testy”: mapa, wykres szybkości, zakres do sprawdzenia (początkowy i końcowy LBA), rozmiar bloku oraz przyciski „Start” i „Stop”.
+## Kolory na mapie
+Szybko, normalnie, wolno, bardzo wolno, prawie zawieszone, krytycznie, błędy odczytu. Liczniki pokazują, ile bloków odczytano w danym czasie (ms na 1 MB); pola wyboru włączają zapisywanie takich bloków w dzienniku.
+## Jak używać
+1. Wybierz dysk.
+2. Zostaw tryb „Tylko odczyt” i naciśnij „Start”. Sprawdzanie można zatrzymać w dowolnej chwili przyciskiem „Stop”.
+3. Na końcu program powie: „Powierzchnia jest w porządku”, „Są wolne obszary — dysk się starzeje” lub „Znaleziono nieczytelne obszary”. W drugim i trzecim przypadku zrób kopię ważnych danych.
+## Tryby postępowania z problematycznymi miejscami
+- Tylko odczyt: nic nie jest zapisywane. Nadaje się do każdego dysku.
+- Naprawa (Remap): nieczytelne sektory są wypełniane zerami, aby napęd zastąpił je zapasowymi. Dane w nich są już utracone; reszta nie jest ruszana.
+- Odświeżanie: wolne i złe obszary są odczytywane i zapisywane ponownie: to, co czytelne, zostaje zachowane, a nieczytelne zamienia się w zera.
+- Wymazywanie: takie obszary są wypełniane zerami, a ich dane niszczone. Tylko dla dysków, których dane nie są potrzebne.
+WARN: Tryby z zapisem zmieniają dysk. Program wymaga, aby wszystkie partycje dysku były odmontowane, pokazuje ostrzeżenie i prosi o zaznaczenie „Nie potrzebuję danych z tego dysku lub mam kopię”. Utrata zasilania podczas zapisu może spowodować utratę danych przetwarzanego obszaru.
+GO: win:surface | Sprawdź dysk pod kątem usterek
+
+== mount | Otwórz kopię dysku | Podłącz plik obrazu jako zwykły dysk i weź potrzebne pliki
+Plik kopii (.img, .raw, .dd, .iso) można podłączyć jako zwykły dysk, aby go po prostu obejrzeć lub skopiować potrzebne pliki. Tylko do odczytu: ani kopia, ani jej pliki się nie zmienią.
+## Jak to zrobić
+1. Naciśnij „Otwórz kopię dysku” i wybierz plik. Program proponuje też kopie, które znalazł na komputerze.
+2. Naciśnij „Otwórz kopię”. Partycje są podłączane tylko do odczytu.
+3. Naciśnij „Otwórz folder” i skopiuj, co trzeba.
+4. Gdy skończysz, naciśnij „Odłącz kopię”.
+TIP: Dopóki kopia jest podłączona, pozostaje podłączona, nawet jeśli zamkniesz okno. Odłącz ją przyciskiem „Odłącz kopię” w tym samym oknie.
+GO: win:mount | Otwórz kopię dysku
+
+@@ System
+== cleaner | Czyszczenie systemu | Bezpiecznie zwalniamy miejsce: pliki tymczasowe i niepotrzebne
+Czyszczenie usuwa tylko to, co tymczasowe i zbędne. Pliki osobiste, dokumenty i ustawienia aplikacji nie są ruszane.
+IMG: cleaner | Czyszczenie systemu
+LEG: 1 | Ile miejsca można zwolnić i przycisk „Wyczyść wszystko”.
+LEG: 2 | Oznaczenie przy każdej kategorii: „Bezpieczne” lub „Nie można cofnąć”, i uwaga, czy potrzebne jest hasło administratora.
+LEG: 3 | Przycisk, który czyści jedną konkretną kategorię.
+## Kategorie
+- Nieużywane pakiety: biblioteki i komponenty pozostałe po usunięciu programów.
+- Pobrane pliki instalatorów: kopie użytych już instalatorów (.deb). W razie potrzeby zostaną pobrane ponownie.
+- Pamięć podręczna miniatur: małe obrazki podglądu z menedżerów plików; są tworzone od nowa.
+- Kosz: tylko Kosz Twojego folderu domowego. Po wyczyszczeniu plików nie da się przywrócić.
+- Stare wersje aplikacji Snap: poprzednie wersje po aktualizacji. Aktualne nie są ruszane.
+- Dzienniki systemowe: stare zapisy pracy systemu; ostatnie 2 tygodnie są zachowywane.
+## Jak czyścić
+1. Naciśnij „Sprawdź ponownie” i spójrz na rozmiary.
+2. Naciśnij „Wyczyść” przy kategorii lub „Wyczyść wszystko”.
+3. Okno potwierdzenia wymienia, co zostanie usunięte, z uwagami „nie można cofnąć” i „będzie potrzebne hasło administratora”.
+4. Potwierdź. Po zakończeniu program pokaże, ile miejsca zwolniono.
+TIP: Trzeba przywrócić coś usuniętego? Zajrzyj do „Odzyskiwanie”.
+GO: tab_clean | Otwórz „Czyszczenie systemu”
+
+== apps | Programy: odinstalowywanie | Lista wszystkich programów i staranne usuwanie wraz z pozostałościami
+Sekcja „Deinstalator” ma dwie karty: „Programy” (deinstalator) i „Jądra i źródła”.
+IMG: uninstaller | Deinstalator
+LEG: 1 | Wyszukiwanie po nazwie lub pakiecie, sortowanie według nazwy lub rozmiaru, filtr według źródła (w tym programy „Przenośne”) i przełącznik „Pokaż pakiety systemowe”.
+LEG: 2 | Pola wyboru: zaznacz programy, które chcesz usunąć. Widać, ile miejsca zajmują.
+LEG: 3 | Przyciski „Usuń” i „Usuń z ustawieniami”.
+## Dwa sposoby usuwania
+- „Usuń”: program jest usuwany, a jego ustawienia zostają. Jeśli zainstalujesz go ponownie, wszystko będzie jak wcześniej.
+- „Usuń z ustawieniami”: program jest usuwany razem z ustawieniami z folderów systemowych. Pliki osobiste nie są ruszane.
+## Ochrona przed błędami
+- Przed usunięciem program sprawdza, co system usunie wraz z wybranymi programami, i pokazuje dodatkowe pakiety.
+- Jeśli usunięcie dotknęłoby pakietów systemowych, bez których Linux nie działa, jest anulowane.
+- Jeśli sprawdzenia nie udało się wykonać, usunięcie także jest anulowane dla bezpieczeństwa.
+- Pakiety systemowe są domyślnie ukryte; jeśli je pokażesz, są oznaczone „System” i nie można ich usunąć.
+## Pozostałości po usunięciu
+Po usunięciu program znajduje dane w Twoim folderze (ustawienia, pamięć podręczna) i proponuje zaznaczyć zbędne i usunąć. Tego, co tu usunięto, nie można przywrócić; „Zachowaj” niczego nie rusza.
+## Programy przenośne
+Programy przenośne, które po prostu leżą w folderze (na przykład AppImage), są usuwane razem ze swoimi plikami i skrótem. Nie można ich przywrócić: pełna lista jest pokazywana przed potwierdzeniem.
+GO: tab_uninst | Otwórz „Deinstalator”
+
+== kernels | Stare jądra i źródła aktualizacji | Zwalniamy gigabajty i usuwamy zbędne źródła zewnętrzne
+Jądro to serce systemu. Po aktualizacjach stare jądra zostają i zajmują gigabajty.
+## Jądra
+- Bezpiecznie można usunąć wszystkie oprócz bieżącego (z którego system się uruchomił) i najnowszego: te są zawsze zachowywane.
+- Naciśnij „Usuń wszystkie stare” (lub „Usuń” przy jednym jądrze) i potwierdź. Potrzebne hasło administratora. Jądra są oznaczone: „Działa teraz”, „Najnowsze”, „Stare”.
+- Jeśli do usunięcia apt chce usunąć też inne pakiety, program dla bezpieczeństwa niczego nie usuwa.
+## Źródła oprogramowania
+Źródła to miejsca, skąd system bierze aktualizacje. Oficjalne źródła systemu są chronione. Źródła zewnętrzne (PPA) można usunąć, jeśli nie są już potrzebne: programy z nich przestaną dostawać aktualizacje. Kopia pliku źródła jest zachowywana, więc źródło można przywrócić.
+GO: tab_kern | Otwórz „Stare jądra i źródła”
+
+== autostart | Autostart | Które programy uruchamiają się przy logowaniu
+Dodatkowe programy przy logowaniu spowalniają start komputera. Tutaj nimi zarządzasz: nic nie jest usuwane, a to, co wyłączyłeś, można włączyć z powrotem.
+IMG: autostart | Lista autostartu
+LEG: 1 | Przełącznik: włącza lub wyłącza uruchamianie programu przy logowaniu.
+LEG: 2 | Przycisk „Usuń z autostartu”. Sam program pozostaje zainstalowany.
+## Co możesz zrobić
+- Wyłączyć program, aby nie uruchamiał się przy logowaniu.
+- Dodać program przyciskiem „Dodaj program”.
+- Usunąć wpis. Dla wpisów systemowych poprzednie zachowanie przy uruchamianiu pozostaje.
+- Wpisy usługowe są oznaczone: lepiej ich nie ruszać.
+Zmiany zaczynają działać przy następnym logowaniu.
+GO: tab_auto | Otwórz „Autostart”
+
+== ram | RAM i procesy | Co zużywa pamięć i procesor i jak zamknąć zbędne
+Jeśli komputer działa wolno, otwórz tę sekcję: pokazuje, które programy zużywają pamięć i procesor.
+IMG: ram | Pamięć i procesy
+LEG: 1 | Pasek pamięci: ile RAM (i swap) jest zajęte. Kolor i podpowiedź ostrzegają, gdy pamięci jest mało.
+LEG: 2 | Lista programów: najcięższe pierwsze. Można sortować według pamięci lub procesora i szukać po nazwie.
+LEG: 3 | Wskaźnik obciążenia każdego procesu.
+## Jak zwolnić pamięć
+1. Naciśnij „Zwolnij pamięć…”: program pokaże najcięższe z Twoich programów.
+2. Zaznacz niepotrzebne i naciśnij „Zamknij zaznaczone”. Najpierw zapisz pracę: niezapisane dane mogą zostać utracone.
+3. Potwierdź. Jeśli program nie odpowiada, proponowane jest wymuszone zamknięcie („Wymuś zamknięcie”).
+
+Pojedynczy program można też zamknąć przyciskiem „Zamknij” na liście. Pole wyszukiwania i filtry „Moje programy” oraz „Wszystkie procesy (z systemowymi)” pomagają znaleźć, co trzeba; przycisk „Pokaż procesy” rozwija wszystkie części programu.
+## Ochrona
+- Procesów systemowych i procesów innych użytkowników nie można zamknąć.
+- Samego programu i tego, co go uruchomiło, nie można zamknąć.
+- Ilość pamięci jest przybliżona: pamięć współdzielona między procesami nie jest liczona dwa razy.
+GO: tab_ram | Otwórz „RAM i procesy”
+
+@@ Inne
+== history | Dziennik działań | Co zrobił program i jak się to skończyło
+Dziennik pomaga zrozumieć, co się stało: usunięcia, czyszczenia, kopie zapasowe, operacje na dyskach. Kopie zapasowe według harmonogramu, które wykonały się przy zamkniętym programie, również pojawiają się tutaj.
+IMG: history | Dziennik działań
+LEG: 1 | Udane działanie.
+LEG: 2 | Błąd: kliknij wiersz, aby zobaczyć szczegóły.
+## Co możesz zrobić
+- Przeglądać wpisy i przełączać się między „Wszystkie zdarzenia” a „Tylko błędy”.
+- Wyczyścić dziennik: usuwana jest tylko historia zdarzeń, Twoje pliki i kopie nie są ruszane.
+Szczegółowy techniczny dziennik zadań znajduje się w ~/.local/state/linux-system-suite/jobs.log: możesz zostać poproszony o jego dołączenie, jeśli problem trzeba zbadać.
+GO: tab_history | Otwórz „Dziennik działań”
+
+== settings | Komponenty i ustawienia okna | Przyciski w nagłówku, instalacja brakujących narzędzi, język i widok okna
+Po prawej stronie nagłówka okna jest kilka przycisków.
+## Kolejka operacji
+Przycisk z listą pokazuje, które zadania działają teraz, i pozwala je zatrzymać. Gdy zadań nie ma, jest o tym napisane.
+## Komponenty (zębatka)
+Do pełnego działania potrzebne są małe narzędzia systemowe: parted i e2fsprogs (partycje i ext4), ntfs-3g (Windows), dosfstools i exfatprogs (pendrive’y), smartmontools (stan dysków), ddrescue i testdisk (ratowanie danych) i inne. Okno pokazuje, co jest już zainstalowane, jak bardzo komponent jest potrzebny („Wymagane”, „Zalecane”, „Opcjonalne”) i do czego służy. Brakujące instaluje się jednym przyciskiem „Zainstaluj brakujące”: potrzebne będzie hasło administratora i internet.
+## Widok okna
+- „Margines dolny”: przesuń suwak, jeśli dok lub panel zasłania dół okna. Wybierz wartość, przy której widać pasek stanu.
+- „Zresetuj rozmiar okna” przywraca domyślny rozmiar.
+## Język
+Lista języków w nagłówku. Program sam wybiera język systemu; jeśli go nie ma na liście, używany jest angielski.
+GO: tab_health | Otwórz „Kondycja systemu”
+
+== widget | Widżet na górnym pasku | Dyski, obciążenie i operacje bez otwierania programu
+Widżet to ikona na górnym pasku GNOME lub na panelu Cinnamon (Linux Mint). Działa nawet przy zamkniętym oknie programu i niczego nie zmienia w systemie: tylko pokazuje informacje. Włącza się go przełącznikiem w oknie „Komponenty” (koło zębate w nagłówku); obok jest przycisk ustawień.
+## Co pokazuje
+- Ogólną ocenę na górze: „Wszystko w porządku” albo co wymaga uwagi.
+- Okrągłe wskaźniki: procesor, pamięć, temperatura i bateria.
+- Wykres obciążenia procesora i pamięci z ostatnich minut.
+- Dyski: nazwa, zajęte miejsce, temperatura, czas pracy i stan SMART („Zdrowy”, „Są uwagi”, „Niebezpiecznie”). Gdy brak danych, widać „Stan jeszcze nieznany”.
+- Kopie zapasowe: kiedy wykonano ostatnią (także w chmurze). „Jeszcze nie było kopii” oznacza, że żadne zadanie nie zostało jeszcze wykonane.
+## Operacje
+- Gdy trwa kopiowanie, tworzenie obrazów lub wysyłanie do chmury, u góry pojawia się blok „Operacje”: ile ich jest, która trwa i ile procent gotowe.
+- Przy kopiach w chmurze widać też, ile plików zostało i mniej więcej ile czekać.
+- Gdy wszystko się skończy, blok znika sam.
+## Powiadomienia o dyskach
+- Program informuje, gdy dysk się przegrzeje lub jego stan się pogorszy. Raz, bez powtórzeń pod rząd: kolejne przypomnienie o tym samym dysku przychodzi najwcześniej po sześciu godzinach.
+- Jeśli dysk może ulec awarii, powiadomienie radzi zrobić kopię zapasową.
+- Wyłącza się je w ustawieniach widżetu, opcja „Powiadamiaj, gdy dysk się przegrzeje lub jego stan się pogorszy”.
+TIP: Jeśli dysk często się przegrzewa, sprawdź wentylację i kurz, a ważne dane skopiuj na inny dysk.
+
+== bugreport | Zgłoś problem | Jak wysłać deweloperowi raport, nie ujawniając nic osobistego
+Przycisk z trójkątem ostrzegawczym w nagłówku okna przygotowuje raport o problemie. Program niczego nie wysyła sam: otwiera się strona GitHuba z przygotowanym tekstem, a wysyłasz go Ty, klikając przycisk na stronie.
+IMG: bugreport | Okno raportu
+LEG: 1 | Cały raport: możesz go przeczytać i usunąć dowolną linię.
+LEG: 2 | Pole „Co się stało?”: własnymi słowami, bez danych osobowych.
+LEG: 3 | Kopiowanie raportu i zapis do pliku.
+LEG: 4 | Zgłoszenie na GitHubie: otwiera się w przeglądarce, wysyłasz je sam.
+## Jak to działa
+1. Kliknij „Zgłoś problem” w nagłówku okna.
+2. Poczekaj chwilę: program zbierze raport i pokaże go w całości.
+3. Przeczytaj tekst. Dowolną linię można usunąć, a w polu „Co się stało?” możesz opisać problem własnymi słowami.
+4. Kliknij „Otwórz na GitHubie”: w przeglądarce otworzy się strona nowego zgłoszenia z przygotowanym tekstem. Potrzebne jest konto GitHub.
+5. Sprawdź tekst i kliknij „Submit new issue”. Jeśli nie chcesz wysyłać, po prostu zamknij stronę: nic nie zostanie wysłane.
+## Co zawiera raport
+- Wersja programu, nazwa i wersja systemu, pulpit, język interfejsu.
+- Wersje bibliotek i lista brakujących składników.
+- Techniczne komunikaty o błędach: co się zepsuło i w którym miejscu programu.
+- Dla nieudanych operacji tylko czas i kod błędu, bez nazw dysków, folderów i zadań.
+## Czego nie ma w raporcie
+- Twoich plików, ich nazw, folderów i nazw zadań kopii.
+- Nazwy użytkownika i nazwy komputera.
+- Haseł, kluczy, adresów e-mail, adresów IP i MAC, numerów seryjnych dysków.
+- Adresów stron i kont w chmurze.
+WARN: Zgłoszenia na GitHubie widzą wszyscy. Przed wysłaniem przeczytaj tekst i usuń wszystko, czym nie chcesz się dzielić.
+TIP: Przed pokazaniem program zamienia dane osobowe na znacznik w rodzaju „<…>”. Bez konta GitHub kliknij „Skopiuj” lub „Zapisz do pliku” i przekaż raport w dowolny sposób.
+
+== about | O programie i aktualizacje | Wersja, link do GitHuba i bezpieczna aktualizacja
+Sekcja „O programie” (na dole listy po lewej) pokazuje wersję i wykres tego, co program robił na Twoim komputerze przez 14 dni, i prowadzi do strony autora na GitHubie. Tam też sprawdza się aktualizacje.
+IMG: about | Sekcja „O programie”
+LEG: 1 | Wersja programu i przycisk z linkiem do GitHuba.
+LEG: 2 | Wykres: co program robił przez 14 dni. Zielone: udane, czerwone: z błędem.
+LEG: 3 | Sprawdzanie i instalowanie aktualizacji.
+LEG: 4 | Przywrócenie programu do stanu po instalacji.
+## Jak zaktualizować
+1. Otwórz „O programie” i kliknij „Sprawdź aktualizacje”.
+2. Jeśli jest nowa wersja, przeczytaj, co nowego, i kliknij „Pobierz i zainstaluj”.
+3. Program pobierze plik i sprawdzi sumę kontrolną: uszkodzony lub podmieniony plik zostanie odrzucony.
+4. Potwierdź instalację, wpisz hasło administratora i uruchom program ponownie.
+## Co jest wysyłane
+- Sprawdzanie odbywa się tylko po kliknięciu przycisku; program sam nie łączy się z siecią.
+- Zapytanie trafia tylko do GitHuba i nie zawiera niczego o Tobie ani komputerze.
+- Ustawienia, zadania kopii i logowanie do chmury są zachowywane podczas aktualizacji.
+## Reset programu
+- Przycisk „Zresetuj program…” usuwa ustawienia, zadania kopii, harmonogramy, zapamiętane hasła, logowanie do chmury i dzienniki.
+- Program prosi o potwierdzenie i wylicza, co zostanie usunięte.
+- Same kopie, obrazy i Twoje pliki nie są ruszane; po resecie program się zamyka.
+WARN: Jeśli kopie są szyfrowane, a hasła nigdzie nie zapisałeś, po resecie nie da się ich odszyfrować. Zapisz hasła wcześniej.
+TIP: Jeśli wydanie nie ma sumy kontrolnej, instalacja automatyczna jest wyłączona: otwórz stronę wydania i pobierz plik samodzielnie.
+
+== faq | Najczęstsze pytania | Krótkie odpowiedzi na najpopularniejsze pytania
+## Program poprosił o hasło. Czy to normalne?
+Tak. Operacje na dyskach, czyszczenie plików systemowych i instalacja pakietów odbywają się jako administrator, a system prosi o hasło w standardowym oknie. Program nigdy nie widzi ani nie przechowuje hasła.
+## Plik został usunięty i nie ma go w Koszu. Co teraz?
+Otwórz „Odzyskiwanie” → „Usunięte pliki”. Nie zapisuj nowych danych na ten dysk i zapisuj znalezione na innym dysku.
+## Partycja lub dysk się nie otwiera
+Otwórz „Co się stało?” → „Dysk lub partycja zniknęły albo się nie otwierają”. Najpierw „Naprawa dysku” (bez Twojego potwierdzenia niczego nie zapisuje), potem „Brakująca partycja”.
+## Kopia dysku lub partycji
+Dla zdrowego dysku użyj „Obrazy dysków”; dla dysków, które już się psują, „Kopii ratunkowej”.
+## Czy mogę używać komputera, gdy program pracuje?
+Tak. Ciężkie operacje działają w tle; postęp widać na pasku stanu i w panelu kolejki. Nie odłączaj dysków, z którymi program pracuje.
+## Program się zawiesił lub coś nie zadziałało
+Szczegóły zapisują się w dzienniku zadań: ~/.local/state/linux-system-suite/jobs.log, a jeśli okno się zawiesiło, w hang.log obok.
+## Dyski macOS
+Dyski APFS i HFS+ otwierają się tylko do odczytu: tak jest pewniej. Zmieniaj ich pliki w samym macOS.
+GO: tab_wizard | Otwórz „Co się stało?”

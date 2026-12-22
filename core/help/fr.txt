@@ -1,0 +1,529 @@
+@@ Pour commencer
+== start | Pour commencer | Comment la fenêtre du programme est organisée et où trouver quoi
+Ce programme vous aide à prendre soin d’un ordinateur sous Linux : voir où est passé l’espace, nettoyer, faire des sauvegardes, récupérer des fichiers supprimés et travailler prudemment avec les disques. Tout est expliqué avec des mots simples, et les actions dangereuses demandent toujours votre confirmation.
+IMG: overview | La fenêtre principale
+LEG: 1 | La barre latérale. Toutes les sections du programme y sont, regroupées par thème : « APERÇU », « DISQUES ET DONNÉES », « SYSTÈME ». Cliquez sur une ligne pour ouvrir la section.
+LEG: 2 | Boutons de l’en-tête de la fenêtre : la file d’opérations, « Composants » (l’engrenage) et « Affichage de la fenêtre ». Plus de détails dans l’article « Composants et réglages de la fenêtre ».
+LEG: 3 | Le sélecteur de langue de l’interface. Au premier lancement, la langue suit celle du système ; si elle n’est pas dans la liste, l’anglais est utilisé.
+LEG: 4 | La zone de travail de la section choisie.
+LEG: 5 | La barre d’état en bas : indique brièvement ce qui se passe ou comment s’est terminée la dernière action.
+## Si vous ne savez pas par où commencer
+- Ouvrez « Santé du système » : le programme vérifie votre ordinateur et montre ce qui mérite d’être corrigé.
+- Si quelque chose a mal tourné (fichiers disparus, un disque ne s’ouvre pas, plus de place), ouvrez « Que s’est-il passé ? » et choisissez votre situation. Le programme propose quoi faire et dans quel ordre.
+- Si vous voulez simplement faire du rangement, regardez « Nettoyage du système » et « Espace disque ».
+## Comment les actions dangereuses sont traitées
+Tout ce qui peut modifier ou supprimer des données se fait en trois étapes : vous choisissez l’action, le programme montre exactement ce qui va se passer, et ce n’est qu’après votre confirmation (parfois il faut saisir le nom du disque) qu’il commence. Plus de détails dans l’article « Comment le programme protège vos données ».
+TIP: Sous chaque article de cette aide, il y a des boutons « Ouvrir » : ils basculent vers la section concernée.
+GO: tab_health | Ouvrir « Santé du système »
+GO: tab_wizard | Ouvrir « Que s’est-il passé ? »
+
+== basics | Disques, partitions et fichiers en mots simples | Ce que sont un disque, une partition, un système de fichiers et une image
+Pour utiliser le programme en confiance, il suffit de comprendre quatre mots.
+IMG: concept_disk | Du disque physique à vos fichiers
+LEG: 1 | Un disque est un appareil physique : un disque dur (HDD), un disque SSD (SSD, NVMe), une clé USB ou un disque externe.
+LEG: 2 | Une partition est un « compartiment » du disque. Un disque peut être divisé en plusieurs parties : par exemple une pour Windows, une autre pour Linux, une troisième pour les données. La liste des parties est conservée dans la table de partitions (GPT ou MBR).
+LEG: 3 | Un système de fichiers est la façon dont une partition stocke les fichiers : NTFS (Windows), ext4 (Linux), FAT32 et exFAT (clés USB), APFS et HFS+ (macOS). Une partition sans système de fichiers est considérée comme vide.
+LEG: 4 | Les dossiers et fichiers sont ce que vous voyez dans le gestionnaire de fichiers.
+## Mots utiles
+- Monter une partition, c’est rendre son contenu accessible sous forme de dossier. Démonter, c’est « libérer » le disque en toute sécurité pour pouvoir le retirer ou le modifier.
+- Une image de disque est une copie exacte d’un disque ou d’une partition dans un seul fichier (.img). Plus tard, tout peut être restauré depuis l’image.
+- Une sauvegarde est une copie de vos dossiers sur un autre disque, avec l’historique des versions.
+- SMART est l’autosurveillance intégrée d’un disque : elle signale l’usure et les défauts.
+- Le disque système est celui sur lequel Linux est installé. Le programme le protège des opérations dangereuses.
+## Règles à retenir
+- Une copie sur le même disque ne sert à rien si le disque tombe en panne. Gardez les copies sur un autre disque ou sur une clé USB.
+- Si un fichier a été supprimé, n’écrivez pas de nouvelles données sur ce disque : les restes des données supprimées peuvent être écrasés.
+- Linux ouvre les disques macOS (APFS, HFS+) en lecture seule : il n’est sûr de les modifier que dans macOS même.
+
+== safety | Comment le programme protège vos données | Confirmations, Corbeille, copies des données de service et protection du système
+Le programme est conçu pour qu’il soit difficile de se tromper.
+IMG: safety | Quatre protections
+LEG: 1 | Confirmation avant chaque action dangereuse. La fenêtre dit ce qui va se passer et ce qui sera perdu. Pour les actions les plus dangereuses (formatage, suppression d’une partition), vous devez saisir le nom de la partition ou cocher « Je comprends… ».
+LEG: 2 | La Corbeille plutôt que la suppression. Les fichiers que vous retirez dans « Gros fichiers », « Recherche de doublons » et l’analyseur vont dans la Corbeille et peuvent être récupérés. Les fichiers ne sont supprimés définitivement que lorsque vous videz vous-même la Corbeille.
+LEG: 3 | Copies avant les changements. Avant de modifier la table de partitions, le programme en enregistre une copie dans ~/partition_backups, et avant de réparer un disque, une copie des données de service dans /var/backups/linux-system-suite/. Toute modification de partitions peut être annulée.
+LEG: 4 | Protection de l’essentiel. Les dossiers système, le disque système et les partitions montées sont protégés : le programme refuse de les supprimer ou de les modifier et explique pourquoi.
+## Aussi
+- Les opérations sur les disques sont d’abord mises en file d’attente et vous voyez comment la carte du disque va changer. Tant que vous n’appuyez pas sur « Appliquer », rien ne change sur le disque.
+- Quand le programme ne fait que lire un disque (recherche de fichiers supprimés, vérification de la surface, copie du disque), il n’y écrit rien.
+- Tout ce que le programme fait en tant qu’administrateur demande votre mot de passe via la fenêtre système standard.
+- Chaque action est inscrite dans le journal : voir « Journal d’activité ».
+WARN: Aucun programme ne peut garantir que les données reviendront. Gardez toujours les données importantes dans une sauvegarde sur un autre disque.
+GO: tab_backup | Ouvrir « Sauvegardes »
+GO: tab_history | Ouvrir « Journal d’activité »
+
+@@ Aperçu
+== health | Santé du système | Une vérification rapide de l’ordinateur : espace, mémoire, déchets, noyaux, démarrage auto
+Cette section s’ouvre en premier. Elle n’a pas besoin du mot de passe administrateur et ne change rien : elle regarde et conseille.
+IMG: health | La section « Santé du système »
+LEG: 1 | La note générale : « Excellent », « Bien », « Peut mieux faire » ou « Demande de l’attention », et un bref résumé de la vérification.
+LEG: 2 | Les tuiles : charge du processeur, mémoire utilisée et espace libre sur le disque système, ainsi que la durée de fonctionnement de l’ordinateur.
+LEG: 3 | Le moniteur en direct : un graphique de la charge du processeur et de la mémoire sur la dernière minute et demie. Il se met à jour tout seul.
+LEG: 4 | Les vérifications : espace libre, mémoire, déchets, anciens noyaux, démarrage auto, nécessité de redémarrer. Chacune a sa marque : « OK », « Pour information », « Attention » ou « Problème », et un bouton « Ouvrir » qui mène à la bonne section.
+## Ce qui est vérifié
+- L’espace libre sur le disque système : si le disque est presque plein, le système peut devenir instable.
+- La mémoire : s’il en reste assez de libre.
+- Les déchets : combien d’espace un nettoyage peut libérer.
+- Les anciens noyaux Linux : des versions en trop qui prennent des gigaoctets.
+- Le démarrage auto : trop de programmes à l’ouverture de session ralentissent le démarrage.
+- Le redémarrage : parfois nécessaire après des mises à jour.
+- L’état du disque : SMART et la vérification de surface demandent un mot de passe, ils se lancent donc séparément (section « Récupération »).
+TIP: Appuyez sur « Revérifier » après avoir nettoyé ou fermé quelque chose, et la note sera mise à jour.
+GO: tab_health | Ouvrir « Santé du système »
+
+== wizard | Que s’est-il passé ? | Un assistant : choisissez votre situation avec des mots simples
+Si vous ne savez pas quel outil il vous faut, décrivez le problème avec vos propres mots. L’assistant propose un plan pas à pas et des boutons pour aller au bon endroit.
+IMG: wizard | L’assistant « Que s’est-il passé ? »
+LEG: 1 | Le champ de recherche : saisissez, par exemple, « photo supprimée » ou « lent ». Les situations correspondantes remontent en tête.
+LEG: 2 | Les cartes de situation : « Je manque d’espace disque », « J’ai supprimé des fichiers par erreur », « L’ordinateur est lent », « Je m’inquiète pour mon disque », « Je veux protéger mes fichiers », « Je remplace mon disque ou je passe à un nouveau », « Un disque ou une partition a disparu ou ne s’ouvre pas », « Quelque chose s’est cassé après une mise à jour », « J’ai une image de disque et je veux regarder dedans », « Juste vérifier que tout va bien ».
+## Comment l’utiliser
+1. Choisissez une carte ou trouvez-la avec la recherche.
+2. Lisez l’avertissement (s’il y en a un) et l’ordre des étapes.
+3. Appuyez sur « Ouvrir » à côté de chaque étape : le programme va tout seul à la bonne section.
+TIP: Suivez les étapes dans l’ordre et arrêtez-vous dès que le problème est résolu.
+GO: tab_wizard | Ouvrir « Que s’est-il passé ? »
+
+@@ Disques et données
+== space | Où est passé l’espace | L’analyseur : dossiers et disques, les plus lourds en haut
+La section « Espace disque » a trois onglets : « Dossiers et disques », « Gros fichiers » et « Doublons ». Le premier montre ce qui prend de la place ; les deux autres aident à la libérer.
+IMG: space_folders | L’analyseur de disques
+LEG: 1 | Le choix d’un disque ou d’un dossier. Votre dossier personnel, le disque système et les autres disques connectés sont affichés (avec la mention « lecture seule » pour les disques macOS). Appuyez sur « Explorer ».
+LEG: 2 | La liste des dossiers avec des barres colorées : les plus lourds en haut. Cliquez sur un dossier pour y entrer, sur « Remonter » pour revenir.
+## Ce que vous pouvez faire
+- Entrer dans les dossiers et voir ce qui y prend de la place. L’analyse ne change rien.
+- Ouvrir un dossier ou l’afficher dans le gestionnaire de fichiers.
+- Envoyer à la Corbeille un dossier ou un fichier inutile : le programme montre d’abord la taille et demande confirmation.
+- Trouver de gros fichiers directement dans le dossier choisi (le bouton « Trouver les gros fichiers ici »).
+- Ouvrir les résultats dans une fenêtre séparée pour comparer avec un autre disque.
+- Cliquer sur une partition non montée pour la monter en lecture seule et voir ce qu’elle contient.
+## Ce qui est protégé
+Le programme ne permet pas de supprimer les dossiers système, tout votre dossier personnel, les points de montage des disques ni les disques en lecture seule. Des mentions aident à comprendre ce qui est où : « Système — ne pas supprimer », « Réglages des applications », « Cache — nettoyage sans risque ».
+GO: tab_disk | Ouvrir « Dossiers et disques »
+
+== large | Gros fichiers et doublons | Nous trouvons les fichiers lourds et identiques et envoyons le superflu à la Corbeille
+Les deux onglets fonctionnent de la même façon : choisissez un endroit, lancez la recherche, cochez le superflu et envoyez-le à la Corbeille.
+IMG: file_lists | Une liste de fichiers trouvés
+LEG: 1 | Cases à gauche : cochez les fichiers que vous voulez retirer.
+LEG: 2 | Le total : combien de fichiers sont cochés et combien d’espace sera libéré.
+LEG: 3 | Boutons d’action : « Déplacer… » (pour les gros fichiers uniquement) et « À la Corbeille ».
+## Gros fichiers
+1. Choisissez où chercher : le dossier personnel ou n’importe quel disque ou dossier.
+2. Indiquez la taille « à partir de » et appuyez sur « Analyser ». Une recherche en cours peut être arrêtée.
+3. Le résultat peut être filtré par catégorie : images de machines virtuelles, ISO, archives, paquets, fichiers de plus de 6 mois.
+4. Cochez ce qu’il faut et appuyez sur « À la Corbeille » ou « Déplacer… » : les fichiers passent sur un autre disque et disparaissent de l’ancien emplacement.
+## Doublons
+Le programme compare les fichiers par leur contenu, pas par leur nom. Les fichiers identiques sont réunis en groupes.
+1. Choisissez un endroit et un type de fichier : tous, photos, vidéo, musique, documents ou archives.
+2. Appuyez sur « Rechercher ». La recherche se fait en trois étapes : parcours des fichiers, comparaison et vérification de la correspondance exacte.
+3. Appuyez sur « Cocher le superflu » en choisissant quelles copies garder : les plus anciennes ou les plus récentes. Ou cochez à la main.
+4. Appuyez sur « À la Corbeille ».
+WARN: Dans chaque groupe, il reste toujours au moins une copie : le programme ne permet pas de toutes les cocher. Les dossiers et fichiers cachés (avec un point au début du nom) ne sont pas vérifiés.
+TIP: Les fichiers peuvent toujours être récupérés dans la Corbeille tant que vous ne l’avez pas vidée (section « Récupération »).
+GO: tab_large | Ouvrir « Gros fichiers »
+GO: tab_dups | Ouvrir « Doublons »
+
+== diskmgr | Gestion des disques | La carte des disques et les opérations sur les partitions
+La Gestion des disques montre tous les disques et partitions et permet de les redimensionner, les créer, les formater et les supprimer. Elle est conçue pour qu’il soit difficile de causer des dégâts par accident.
+IMG: disk_map | Gestion des disques
+LEG: 1 | La carte du disque : chaque bloc coloré est une partition, un cadre en pointillés est de l’espace libre. La partition sélectionnée a un contour blanc. La couleur indique le type (système/EFI, données, macOS), et le filtre au-dessus de la carte peut n’afficher que Linux, que Windows ou que macOS.
+LEG: 2 | Détails de la partition sélectionnée : nom, système de fichiers, taille, espace utilisé, point de montage.
+LEG: 3 | Boutons d’opérations. Ceux qui ne sont pas disponibles pour cette partition sont grisés.
+LEG: 4 | La barre de file : combien d’opérations attendent, les boutons « Appliquer », « Annuler la file » et « Sauvegarde / Restauration ».
+## Ce que vous pouvez faire
+- Redimensionner : réduire ou agrandir une partition avec ses données (ext4, NTFS).
+- Fusionner deux partitions voisines en une seule (la deuxième partition est supprimée).
+- Scinder une partition en deux. La première garde les données.
+- Déplacer une partition vers un autre espace libre.
+- Cloner une partition vers une autre partition.
+- Créer une nouvelle partition dans l’espace libre et choisir un système de fichiers et une étiquette.
+- Formater une partition. Toutes les données qu’elle contient seront détruites.
+- Supprimer une partition ou l’effacer (« Effacer » : les signatures du système de fichiers et les 64 premiers Mio sont remplis de zéros).
+- Modifier l’étiquette (le nom) d’une partition.
+- Monter une partition dans un dossier choisi (jusqu’au redémarrage) et parcourir les fichiers. Les disques macOS s’ouvrent en consultation seulement.
+- Vérifier les erreurs du système de fichiers et optimiser un SSD (TRIM).
+- Masquer ou afficher une partition, rendre une partition active (tables MBR seulement), convertir la table GPT ↔ MBR.
+## Ce qui est protégé
+- Les partitions système et le disque contenant le système en cours d’exécution sont marqués « système (opérations bloquées) ».
+- Une partition montée ne peut pas être modifiée : appuyez d’abord sur « Démonter ».
+- Le formatage, la suppression et l’effacement exigent de saisir le nom de la partition.
+- Si la liste des disques change (par exemple une clé USB est insérée), le programme propose d’actualiser la carte et supprime les opérations non appliquées, afin de ne jamais travailler avec des données périmées.
+WARN: Après le redimensionnement de NTFS, Windows peut vérifier le disque au premier démarrage. C’est normal. Avant des opérations sérieuses, faites une sauvegarde des données importantes.
+GO: tab_diskmgr | Ouvrir « Gestion des disques »
+
+== queue | File d’opérations et restauration | Comment les changements sont appliqués et comment récupérer la table de partitions
+Les opérations sur les partitions ne s’exécutent pas tout de suite : elles se mettent en file d’attente et vous voyez le résultat à l’avance.
+IMG: op_queue | La file d’opérations
+LEG: 1 | Une comparaison entre « comment c’est maintenant » et « comment ce sera après l’application ». On voit ainsi comment la carte du disque va changer.
+LEG: 2 | Les étapes de la file dans l’ordre. Elles s’exécutent de haut en bas ; à la première erreur, la file s’arrête et les étapes suivantes ne s’exécutent pas.
+LEG: 3 | « Annuler la file » efface tout, « Appliquer » la lance. Jusque-là, le disque n’est pas touché.
+## Comment ça marche
+1. Choisissez une partition et une opération, remplissez les paramètres. L’opération entre dans la file (« En file : N »).
+2. Ajoutez d’autres opérations si besoin. Le bouton « Annuler la dernière opération » retire la dernière.
+3. Appuyez sur « Appliquer ». Le programme montre la liste des étapes et enregistre une copie de la table de partitions.
+4. Attendez la fin. La progression est visible dans la barre d’état et dans le panneau de la file dans l’en-tête de la fenêtre ; une tâche peut être arrêtée.
+## Restauration
+Le bouton « Sauvegarde / Restauration » montre les instantanés des tables de partitions : ils sont créés automatiquement à chaque « Appliquer » et avant la création et la suppression de partitions, et à la main avec le bouton « Créer un instantané ».
+- La restauration ne remet que la table de partitions, pas le contenu des systèmes de fichiers. Si une partition a été redimensionnée après l’instantané, la limite de la partition et la taille du système de fichiers peuvent ne plus correspondre.
+- Avant la restauration, le programme enregistre la table actuelle.
+- Pour confirmer une restauration, il faut saisir le mot RESTAURER.
+- Une restauration ne s’exécute pas tant que le disque a des partitions montées : démontez-les d’abord. Si le disque s’avère être un autre, la restauration est annulée.
+GO: tab_diskmgr | Ouvrir « Gestion des disques »
+
+== backup | Sauvegardes | Copies de dossiers vers un autre disque avec historique des versions et planification
+Une sauvegarde est la meilleure protection contre la perte de fichiers. Le programme conserve plusieurs versions, et chaque nouvelle ne copie que ce qui a changé, il faut donc peu d’espace.
+IMG: backup | Tâches de sauvegarde
+LEG: 1 | Une tâche : nom, ce qui est copié et où. Le bouton « Créer une tâche… » en ajoute une nouvelle.
+LEG: 2 | Boutons de la tâche : « Sauvegarder maintenant », « Versions et restauration », « Modifier », « Supprimer la tâche ». Seule la tâche est supprimée ; les copies déjà faites restent sur le disque.
+LEG: 3 | Versions : chaque ligne est l’état de vos dossiers à un moment donné.
+LEG: 4 | Restauration : vous pouvez ouvrir une version et récupérer un fichier ou un dossier, ou récupérer toute la version.
+## Comment créer une tâche
+1. Appuyez sur « Créer une tâche… » et donnez-lui un nom.
+2. Ajoutez les dossiers à sauvegarder.
+3. Choisissez un dossier sur un autre disque ou une clé USB pour y mettre les copies.
+4. Indiquez combien de versions garder. Quand il y en a plus, les plus anciennes sont supprimées ; la dernière version n’est jamais supprimée.
+5. Si besoin, indiquez ce qu’il ne faut pas copier : par exemple *.tmp, cache, Corbeille.
+6. Choisissez une planification : désactivée, tous les jours, toutes les semaines ou personnalisée (une fois, tous les N jours, mensuelle).
+## Comment fonctionne la planification
+La sauvegarde se lance toute seule même quand le programme est fermé (via un minuteur utilisateur systemd). Si l’ordinateur était éteint à ce moment, la sauvegarde est faite au prochain allumage. À la fin, vous recevez une notification, et l’entrée va dans le « Journal d’activité ».
+WARN: Si le chemin du programme change (par exemple vous déplacez son dossier), recréez la planification : les minuteurs mémorisent l’emplacement du programme.
+## Versions et restauration
+- Ouvrez « Versions et restauration », choisissez une version et trouvez le fichier voulu.
+- Appuyez sur « Restaurer… » à côté d’un fichier ou d’un dossier, ou récupérez toute la version à l’endroit de votre choix. Les fichiers qui existent déjà ne sont pas écrasés.
+- « Vérifier » compare la copie à sa description et indique si elle est endommagée.
+- Une ancienne version peut être supprimée : les fichiers dont d’autres versions ont besoin sont conservés.
+WARN: Les copies sur le même disque que les dossiers sources ne servent à rien si le disque casse. Le programme prévient et propose de choisir un autre disque.
+## Compression et mot de passe
+Une tâche peut utiliser la compression (les documents prennent moins de place) et la protection par mot de passe : ni le contenu des fichiers ni leur liste ne sont alors lisibles sans le mot de passe (AES-256). Les noms de dossiers et de fichiers restent visibles. Les sauvegardes compressées et chiffrées ne s’ouvrent qu’avec ce programme, pas dans le gestionnaire de fichiers. Pour les sauvegardes planifiées, activez « Mémoriser le mot de passe » : il est conservé dans un fichier que seul votre compte peut lire.
+WARN: Un mot de passe oublié est irrécupérable et les sauvegardes sont alors illisibles. Conservez-le en lieu sûr. Si vous changez la compression ou le mode de mot de passe, la prochaine sauvegarde est enregistrée en entier.
+## Copie dans le cloud
+- Dans la tâche, activez « Envoyer aussi la copie dans le cloud » et connectez un compte : Google Drive, Yandex Disk, MEGA ou votre propre serveur FTP/SFTP. Le programme rclone est nécessaire : la fenêtre « Composants » l'installe, ou sudo apt install rclone.
+- Le chiffrement est activé par défaut : le cloud ne voit que des fichiers et noms chiffrés. Le mot de passe est conservé sur votre ordinateur dans un fichier que seul votre compte peut lire, pour que les copies planifiées se fassent seules.
+- L'interrupteur « Cloud uniquement » ne copie pas sur un disque local : la copie part directement dans le cloud.
+- Seuls les fichiers nouveaux ou modifiés sont envoyés ; les anciennes versions des fichiers modifiés vont dans le dossier versions. Le premier envoi est toujours long car tout est envoyé. Google Drive a une limite : il n'accepte que 2 à 3 nouveaux fichiers par seconde, donc beaucoup de petits fichiers, comme des captures d'écran, vont lentement même avec une connexion rapide. Une seule grande vidéo va vite. C'est une limite de Google lui-même.
+- Le bouton « Depuis le cloud… » ramène les fichiers : ils sont téléchargés dans un nouveau dossier et vos fichiers actuels ne sont pas remplacés. La barre de progression montre les fichiers restants, le temps et la vitesse.
+WARN: Un mot de passe oublié de la copie cloud est irrécupérable : sans lui, les fichiers du cloud sont illisibles.
+GO: tab_backup | Ouvrir « Sauvegardes »
+
+== images | Images de disque et clonage | Une copie exacte d’un disque dans un fichier, restauration depuis une image et copie de disque à disque
+Ces outils se trouvent dans la section « Sauvegardes » (le bloc « Images de disque » : les boutons « Créer une image de disque… », « Restaurer une image… », « Cloner un disque… » et « Ouvrir une copie de disque… ») et dans l’assistant « Que s’est-il passé ? ».
+## Trois actions
+- Créer une image : un disque ou une partition est enregistré dans un fichier. Vous pouvez activer la compression (moins d’espace, un peu plus lent). Le disque source est seulement lu.
+- Restaurer une image : l’image est écrite sur le disque ou la partition choisi. Tout ce qui s’y trouvait est remplacé. L’image est vérifiée d’abord, et après l’écriture les données sont relues et comparées.
+- Cloner un disque : copie un disque (par exemple une clé USB) sur un autre octet par octet. Les données du disque cible sont remplacées.
+## Mesures de sécurité
+- On ne peut écrire que sur un périphérique démonté. Le disque avec le système en cours, les partitions montées et « source = cible » sont interdits.
+- Le périphérique cible ne doit pas être plus petit que la source.
+- Les images existantes ne sont jamais écrasées : choisissez un autre nom de fichier.
+- Pour écrire, vous devez confirmer que vous comprenez que les données du périphérique cible seront détruites. La fenêtre montre ce qui s’y trouve actuellement.
+## Images dans le cloud
+- Après avoir créé une image, cliquez sur « Envoyer l'image dans le cloud… » ; en mode « Restaurer une image », « Depuis le cloud… » télécharge une image.
+- Les images sont volumineuses : l'envoi et le téléchargement peuvent prendre des heures. La barre de progression montre le temps restant et la vitesse.
+- Le mot de passe de l'image n'est pas enregistré : notez-le. Les fichiers existants ne sont pas écrasés au téléchargement.
+TIP: Pour un disque qui défaille déjà, n’utilisez pas cet outil mais la « Copie de secours » de la section « Récupération » : elle saute les zones illisibles.
+GO: win:img_create | Créer une image
+GO: win:img_restore | Restaurer une image
+GO: win:img_clone | Cloner un disque
+
+@@ Récupération
+== recovery | Récupération : que choisir | La Corbeille, fichiers supprimés, partition manquante, réparation et sauvetage d’un disque
+La section « Récupération » réunit tous les outils de sauvetage. Choisissez selon la situation.
+IMG: recovery_flow | Quel outil choisir
+LEG: 1 | Un fichier a été supprimé : voir « Corbeille », puis « Fichiers supprimés ».
+LEG: 2 | Un disque ou une partition a disparu ou ne s’ouvre pas : « Une partition ou un disque manquant », « Le disque ne s’ouvre pas — le réparer ».
+LEG: 3 | Le disque fait du bruit, est lent ou défaille : « Vérifier les défauts du disque », puis « Copie de secours ».
+LEG: 4 | Vous avez une image (.img) et besoin de fichiers qu’elle contient : « Ouvrir une copie de disque ».
+## La règle principale
+Si vos données comptent, n’écrivez rien sur le disque problématique. Tous les outils de recherche du programme ne font que lire le disque et enregistrent ce qu’ils trouvent sur un autre disque.
+WARN: Si le disque défaille (cliquetis, disparition, très lent), commencez par la « Copie de secours » : chaque nouvelle lecture peut achever le disque.
+GO: tab_rec | Ouvrir « Récupération »
+
+== trash | Corbeille : récupérer des fichiers supprimés | Remettre un fichier à son ancien emplacement ou le supprimer définitivement
+Le premier endroit où regarder si un fichier a disparu. Vous y trouvez tout ce que vous avez envoyé à la Corbeille depuis votre dossier personnel (y compris depuis d’autres sections du programme).
+## Ce que vous pouvez faire
+1. Trouvez le fichier : la recherche fonctionne sur le nom et sur le dossier d’où le fichier a été supprimé.
+2. Appuyez sur « Restaurer » : le fichier revient à son ancien emplacement.
+3. Ou appuyez sur « Supprimer définitivement » ou « Vider la Corbeille ». Ces fichiers ne peuvent plus être récupérés.
+## Ce qu’il faut savoir
+- On ne peut restaurer que ce qui est encore dans la Corbeille.
+- Si le fichier se trouvait dans un dossier système, le programme ne le remettra pas lui-même : ouvrez la Corbeille et déplacez-le à la main.
+- Si le fichier n’est plus dans la Corbeille, actualisez la liste.
+GO: tab_rec#trash | Ouvrir la Corbeille
+
+== deleted | Fichiers supprimés | Recherche de fichiers supprimés sans passer par la Corbeille ou perdus après un formatage
+Si un fichier a été supprimé sans passer par la Corbeille (ou si le disque a été formaté), ses restes peuvent encore se trouver sur le disque tant que rien de nouveau n’a été écrit par-dessus.
+## Comment chercher
+1. Appuyez sur « Fichiers supprimés ». Choisissez ce qu’il faut vérifier : une partition, un disque entier ou un fichier image.
+2. Cochez les types de fichiers : photos, vidéo, musique, documents, archives, autres.
+3. Choisissez la méthode : « Supprimés seulement (rapide) » cherche dans la zone que le système considère comme libre, « Toute la partition (lent) » vérifie tout, y compris les zones sous les fichiers existants, et peut durer de nombreuses heures. Pour les disques NTFS, il y a le mode « Fichiers NTFS supprimés — avec les noms » : les fichiers reviennent avec leurs anciens noms et dates.
+4. Choisissez un dossier pour les résultats. Il doit être sur un autre disque : si le dossier est sur la partition examinée, ce qui est trouvé écraserait ce qui peut encore être sauvé. Le programme ne permet pas de choisir un tel dossier.
+5. Appuyez sur « Lancer la recherche ». La progression est visible dans la fenêtre : les fichiers trouvés apparaissent dans le dossier au fur et à mesure, et la recherche peut être arrêtée.
+## Consulter les résultats
+Dans la fenêtre « Fichiers trouvés », cochez ce qu’il faut et appuyez sur « Restaurer la sélection ». Les photos peuvent être prévisualisées à droite. Les résultats peuvent être filtrés par type et par nom ; les fichiers endommagés sont masqués par défaut et peuvent être affichés. Les fichiers sélectionnés passent dans le dossier « Restaurés ». Le reste peut être supprimé avec le bouton « Supprimer les restes ».
+TIP: Ne restaurez pas les fichiers sur la partition que vous examinez et n’installez pas de nouveaux programmes sur ce disque avant la fin de la récupération.
+GO: tab_rec#disk | Ouvrir « Sauver fichiers et disques »
+
+== parts | Une partition ou un disque manquant | Rechercher les partitions perdues et les remettre dans la table
+Parfois une partition « disparaît », devient « non allouée », ou un disque ne s’ouvre plus après une défaillance de la table de partitions. Les données à l’intérieur sont souvent intactes.
+## Comment chercher
+1. Choisissez un disque.
+2. Choisissez la méthode : la recherche normale est rapide, « Recherche approfondie sur tout le disque » vérifie chaque mégaoctet et peut durer jusqu’à une heure sur un grand disque.
+3. Appuyez sur « Rechercher des partitions ». Le programme cherche les débuts de systèmes de fichiers (NTFS, FAT, exFAT, ext, XFS, btrfs, APFS, HFS+) et s’en sert pour déterminer la taille exacte de la partition.
+## Résultats
+- « Perdue » : la partition n’est pas dans la table et peut être récupérée.
+- « Déjà dans la table » : tout est en place, rien à restaurer.
+- « Conflit » : chevauche une partition existante ; très probablement un reste d’une ancienne.
+- Cliquez sur une partition trouvée pour voir ce qu’elle contient. Pour cela, la partition est montée en lecture seule et démontée aussitôt.
+- Cochez celles qu’il faut et appuyez sur « Restaurer les partitions ». Le programme montre une comparaison « avant / après » et enregistre une copie de la table. Le contenu des partitions ne change pas et rien n’est formaté.
+GO: tab_rec#disk | Ouvrir « Sauver fichiers et disques »
+
+== fix | Réparation de disque | Vérification et correction de la table de partitions GPT, du secteur de démarrage NTFS et du superbloc ext
+Si un disque ne s’ouvre pas ou si un système de fichiers est endommagé, commencez ici. La vérification n’écrit rien sur le disque.
+## Ce qui est vérifié
+- La table de partitions GPT : la copie principale et la copie de secours de la table. Si l’une est endommagée, elle peut être restaurée depuis l’autre.
+- NTFS : si le système est marqué « sale » (Windows n’a pas été arrêté correctement), si le démarrage rapide ou l’hibernation est activé, si le secteur de démarrage est intact.
+- ext2/3/4 : si le superbloc principal est intact et s’il y a des erreurs dans le système de fichiers.
+## Comment l’utiliser
+1. Choisissez un disque et appuyez sur « Vérifier le disque ».
+2. Pour chaque problème, il y a une marque « OK », « Problème » ou « Remarque » et une explication.
+3. Appuyez sur « Corriger » à côté d’un problème et confirmez. Avant la correction, le programme enregistre une copie des données de service dans /var/backups/linux-system-suite/. Après la correction, la vérification est relancée.
+## Limites
+- Une partition montée ne peut pas être vérifiée : démontez-la d’abord dans la Gestion des disques.
+- Si le disque défaille, faites d’abord une copie de secours.
+- Si Windows est en hibernation ou en démarrage rapide, écrire sur un tel disque est dangereux. Désactivez le démarrage rapide et éteignez complètement Windows.
+GO: tab_rec#disk | Ouvrir « Sauver fichiers et disques »
+
+== rescue | Copie de secours d’un disque défaillant | Une copie du disque dans un fichier, en sautant les zones illisibles, et une vérification de son état
+Le disque a commencé à défaillir ? Faites d’abord une copie dans un fichier : cela évite des lectures supplémentaires et vous pourrez ensuite chercher des fichiers dans la copie.
+## Comment faire
+1. Choisissez le disque. Le programme affiche son état SMART : « sain », « signes d’alerte » ou « mauvais état », ainsi que le nombre de secteurs réalloués et en attente, la température et les heures de fonctionnement.
+2. Choisissez où enregistrer la copie. Il faut un autre disque avec au moins autant d’espace libre que la taille du disque copié. Le programme le vérifie à l’avance et propose des emplacements adaptés.
+3. Si vous voulez, activez « Réessayer les zones défectueuses (plus lent) » : tout ce qui se lit facilement est d’abord copié, puis les zones à problème sont relues plusieurs fois.
+4. Appuyez sur « Créer la copie ». Les zones illisibles sont sautées et mémorisées. Si la copie a été interrompue, relancez : elle reprend au même endroit.
+5. La copie terminée peut être ouverte avec le bouton « Chercher des fichiers dans la copie ».
+TIP: L’état SMART n’est pas disponible pour tous les disques : les clés USB et certains disques USB n’en ont pas. C’est normal.
+GO: win:img_create | Ouvrir la fenêtre de copie
+
+== surface | Vérification des défauts du disque | Une carte de la vitesse de lecture et SMART : apprenez un problème avant qu’il n’arrive
+La vérification lit tout le disque et mesure la vitesse de chaque zone. Les zones lentes et illisibles sont le premier signe d’une panne proche. Par défaut, rien n’est écrit.
+IMG: surface_map | La carte de la surface du disque
+LEG: 1 | La carte du disque : chaque carré est une zone. La couleur indique la vitesse : le vert est rapide, le jaune et l’orange sont lents, le rouge correspond aux erreurs de lecture.
+LEG: 2 | Un graphique de la vitesse de lecture le long du disque : le début à gauche, la fin à droite. Les creux montrent les mauvaises zones.
+## La fenêtre « Vérification du disque »
+Choisissez le périphérique en haut. La fenêtre a trois onglets :
+- « Standard » : informations sur le disque (modèle, numéro de série, capacité, type HDD/SSD/NVMe/USB, table de partitions).
+- SMART : le bouton « Lire SMART » demande au disque son autodiagnostic (un mot de passe administrateur est nécessaire). Les attributs reçoivent l’état « GOOD », « WARNING » ou « BAD ».
+- « Tests » : la carte, le graphique de vitesse, la plage à vérifier (LBA de début et de fin), la taille de bloc et les boutons « Démarrer » et « Arrêter ».
+## Couleurs sur la carte
+Rapide, normal, lent, très lent, presque bloqué, critique, erreurs de lecture. Les compteurs montrent combien de blocs ont été lus dans chaque durée (ms par 1 Mo) ; les cases activent la journalisation de ces blocs.
+## Comment l’utiliser
+1. Choisissez un disque.
+2. Laissez le mode « Lecture seule » et appuyez sur « Démarrer ». Vous pouvez arrêter la vérification à tout moment avec « Arrêter ».
+3. À la fin, le programme annonce : « La surface est en bon état », « Il y a des zones lentes — le disque vieillit » ou « Zones illisibles trouvées ». Dans les deuxième et troisième cas, sauvegardez vos données importantes.
+## Modes pour traiter les zones à problème
+- Lecture seule : rien n’est écrit. Convient à tout disque.
+- Réparer (Remap) : les secteurs illisibles sont remplis de zéros pour que le lecteur les remplace par des secteurs de réserve. Leurs données sont déjà perdues ; le reste n’est pas touché.
+- Rafraîchir : les zones lentes et mauvaises sont relues et réécrites : ce qui est lisible est conservé, ce qui est illisible devient des zéros.
+- Effacer : ces zones sont remplies de zéros et leurs données sont détruites. Uniquement pour les disques dont les données ne sont pas nécessaires.
+WARN: Les modes qui écrivent modifient le disque. Le programme exige que toutes les partitions du disque soient démontées, affiche un avertissement et demande de cocher « Je n’ai pas besoin des données de ce disque ou j’en ai une copie ». Une coupure de courant pendant l’écriture peut faire perdre les données de la zone en cours de traitement.
+GO: win:surface | Vérifier les défauts du disque
+
+== mount | Ouvrir une copie de disque | Connecter un fichier image comme un disque ordinaire et prendre les fichiers voulus
+Un fichier de copie (.img, .raw, .dd, .iso) peut être connecté comme un disque ordinaire pour le consulter ou copier les fichiers voulus. En lecture seule : ni la copie ni ses fichiers ne changeront.
+## Comment faire
+1. Appuyez sur « Ouvrir une copie de disque » et choisissez un fichier. Le programme propose aussi des copies trouvées sur l’ordinateur.
+2. Appuyez sur « Ouvrir la copie ». Les partitions sont connectées en lecture seule.
+3. Appuyez sur « Ouvrir le dossier » et copiez ce qu’il faut.
+4. Quand vous avez fini, appuyez sur « Détacher la copie ».
+TIP: Tant que la copie est connectée, elle le reste même si vous fermez la fenêtre. Détachez-la avec le bouton « Détacher la copie » dans la même fenêtre.
+GO: win:mount | Ouvrir une copie de disque
+
+@@ Système
+== cleaner | Nettoyage du système | Libérer de l’espace en toute sécurité : fichiers temporaires et inutiles
+Le nettoyage ne supprime que le temporaire et l’inutile. Les fichiers personnels, les documents et les réglages des applications ne sont pas touchés.
+IMG: cleaner | Nettoyage du système
+LEG: 1 | Combien d’espace peut être libéré et le bouton « Tout nettoyer ».
+LEG: 2 | Une marque sur chaque catégorie : « Sûr » ou « Irréversible », et une note indiquant si le mot de passe administrateur est nécessaire.
+LEG: 3 | Le bouton qui nettoie une catégorie précise.
+## Catégories
+- Paquets inutilisés : bibliothèques et composants restés après la suppression de programmes.
+- Fichiers d’installation téléchargés : copies d’installateurs (.deb) déjà utilisés. Ils sont retéléchargés si besoin.
+- Cache des miniatures : petites images d’aperçu des gestionnaires de fichiers ; elles sont recréées.
+- Corbeille : seulement la Corbeille de votre dossier personnel. Après le nettoyage, les fichiers ne peuvent pas être récupérés.
+- Anciennes versions des applications Snap : versions précédentes après une mise à jour. Les actuelles ne sont pas touchées.
+- Journaux système : anciens enregistrements du fonctionnement du système ; les 2 dernières semaines sont conservées.
+## Comment nettoyer
+1. Appuyez sur « Revérifier » et regardez les tailles.
+2. Appuyez sur « Nettoyer » à côté d’une catégorie ou sur « Tout nettoyer ».
+3. La fenêtre de confirmation énumère ce qui sera supprimé, avec les notes « irréversible » et « le mot de passe administrateur sera nécessaire ».
+4. Confirmez. Une fois terminé, le programme montre combien d’espace a été libéré.
+TIP: Besoin de récupérer quelque chose de supprimé ? Regardez « Récupération ».
+GO: tab_clean | Ouvrir « Nettoyage du système »
+
+== apps | Programmes : désinstallation | Une liste de tous les programmes et une suppression propre, restes compris
+La section « Désinstallation » a deux onglets : « Programmes » (le désinstallateur) et « Noyaux et sources ».
+IMG: uninstaller | Le désinstallateur
+LEG: 1 | Recherche par nom ou paquet, tri par nom ou taille, un filtre par source (y compris les programmes « Portables ») et l’interrupteur « Afficher les paquets système ».
+LEG: 2 | Cases : cochez les programmes que vous voulez supprimer. On voit l’espace qu’ils occupent.
+LEG: 3 | Les boutons « Supprimer » et « Supprimer avec les réglages ».
+## Deux façons de supprimer
+- « Supprimer » : le programme est retiré, ses réglages restent. Si vous le réinstallez, tout sera comme avant.
+- « Supprimer avec les réglages » : le programme est retiré avec ses réglages des dossiers système. Les fichiers personnels ne sont pas touchés.
+## Protection contre les erreurs
+- Avant la suppression, le programme vérifie ce que le système retirera avec les programmes choisis et montre les paquets supplémentaires.
+- Si la suppression touchait des paquets système sans lesquels Linux ne peut pas fonctionner, elle est annulée.
+- Si la vérification n’a pas pu être faite, la suppression est aussi annulée par sécurité.
+- Les paquets système sont masqués par défaut ; si vous les affichez, ils sont marqués « Système » et ne peuvent pas être supprimés.
+## Restes après la suppression
+Après la suppression, le programme trouve des données dans votre dossier (réglages, cache) et propose de cocher ce qui est inutile et de le supprimer. Ce qui est supprimé ici ne peut pas être restauré ; « Conserver » ne touche à rien.
+## Programmes portables
+Les programmes portables qui se trouvent simplement dans un dossier (par exemple un AppImage) sont supprimés avec leurs fichiers et leur raccourci. Ils ne peuvent pas être restaurés : la liste complète est montrée avant la confirmation.
+GO: tab_uninst | Ouvrir « Désinstallation »
+
+== kernels | Anciens noyaux et sources de mise à jour | Libérer des gigaoctets et retirer les sources tierces inutiles
+Le noyau est le cœur du système. Après les mises à jour, les anciens noyaux restent et prennent des gigaoctets.
+## Noyaux
+- Il est sûr de supprimer tous ceux sauf l’actuel (celui sur lequel le système a démarré) et le plus récent : ils sont toujours conservés.
+- Appuyez sur « Supprimer tous les anciens » (ou « Supprimer » sur un seul noyau) et confirmez. Un mot de passe administrateur est nécessaire. Les noyaux sont marqués : « En cours d’utilisation », « Le plus récent », « Ancien ».
+- Si, pour supprimer, apt veut aussi retirer d’autres paquets, le programme ne supprime rien, par sécurité.
+## Sources de logiciels
+Les sources sont les endroits d’où le système tire ses mises à jour. Les sources officielles du système sont protégées. Les sources tierces (PPA) peuvent être retirées si elles ne servent plus : les programmes qui en viennent ne recevront plus de mises à jour. Une copie du fichier de la source est conservée, la source peut donc être récupérée.
+GO: tab_kern | Ouvrir « Anciens noyaux et sources »
+
+== autostart | Démarrage auto | Quels programmes se lancent à l’ouverture de session
+Les programmes en trop à l’ouverture de session ralentissent le démarrage de l’ordinateur. Ici, vous les gérez : rien n’est supprimé, et ce que vous avez désactivé peut être réactivé.
+IMG: autostart | La liste du démarrage
+LEG: 1 | L’interrupteur : active ou désactive le lancement d’un programme à l’ouverture de session.
+LEG: 2 | Le bouton « Retirer du démarrage ». Le programme lui-même reste installé.
+## Ce que vous pouvez faire
+- Désactiver un programme pour qu’il ne se lance pas à l’ouverture de session.
+- Ajouter un programme avec le bouton « Ajouter un programme ».
+- Retirer une entrée. Pour les entrées système, le comportement de lancement précédent est conservé.
+- Les entrées de service sont marquées : mieux vaut ne pas y toucher.
+Les changements prennent effet à la prochaine ouverture de session.
+GO: tab_auto | Ouvrir « Démarrage auto »
+
+== ram | RAM et processus | Ce qui utilise la mémoire et le processeur et comment fermer le superflu
+Si l’ordinateur est lent, ouvrez cette section : elle montre quels programmes utilisent la mémoire et le processeur.
+IMG: ram | Mémoire et processus
+LEG: 1 | La barre de mémoire : combien de RAM (et de swap) est utilisée. La couleur et l’indication préviennent si la mémoire manque.
+LEG: 2 | La liste des programmes : les plus lourds d’abord. Vous pouvez trier par mémoire ou par processeur et chercher par nom.
+LEG: 3 | L’indicateur de charge de chaque processus.
+## Comment libérer de la mémoire
+1. Appuyez sur « Libérer de la mémoire… » : le programme montre les plus lourds de vos programmes.
+2. Cochez les inutiles et appuyez sur « Fermer la sélection ». Enregistrez d’abord votre travail : les données non enregistrées peuvent être perdues.
+3. Confirmez. Si un programme ne répond pas, la fermeture forcée (« Forcer la fermeture ») est proposée.
+
+Vous pouvez aussi fermer un seul programme avec le bouton « Fermer » de la liste. Le champ de recherche et les filtres « Mes programmes » et « Tous les processus (système compris) » aident à trouver ce qu’il faut ; le bouton « Afficher les processus » déplie toutes les parties d’un programme.
+## Protection
+- Les processus système et ceux des autres utilisateurs ne peuvent pas être fermés.
+- Le programme lui-même et ce qui l’a lancé ne peuvent pas être fermés.
+- La quantité de mémoire est approximative : la mémoire partagée entre processus n’est pas comptée deux fois.
+GO: tab_ram | Ouvrir « RAM et processus »
+
+@@ Divers
+== history | Journal d’activité | Ce que le programme a fait et comment cela s’est terminé
+Le journal aide à comprendre ce qui s’est passé : suppressions, nettoyages, sauvegardes, opérations sur les disques. Les sauvegardes planifiées qui se sont exécutées pendant que le programme était fermé apparaissent aussi ici.
+IMG: history | Le journal d’activité
+LEG: 1 | Une action réussie.
+LEG: 2 | Une erreur : cliquez sur la ligne pour voir les détails.
+## Ce que vous pouvez faire
+- Consulter les entrées et basculer entre « Tous les événements » et « Erreurs seulement ».
+- Vider le journal : seul l’historique des événements est supprimé, vos fichiers et copies ne sont pas touchés.
+Le journal technique détaillé des tâches se trouve dans ~/.local/state/linux-system-suite/jobs.log : on peut vous demander de le joindre si un problème doit être examiné.
+GO: tab_history | Ouvrir « Journal d’activité »
+
+== settings | Composants et réglages de la fenêtre | Boutons de l’en-tête, installation des utilitaires manquants, langue et affichage de la fenêtre
+Il y a plusieurs boutons à droite de l’en-tête de la fenêtre.
+## File d’opérations
+Le bouton avec une liste montre quelles tâches s’exécutent actuellement et permet de les arrêter. Quand il n’y a pas de tâches, il l’indique.
+## Composants (l’engrenage)
+Pour un fonctionnement complet, de petits utilitaires système sont nécessaires : parted et e2fsprogs (partitions et ext4), ntfs-3g (Windows), dosfstools et exfatprogs (clés USB), smartmontools (état des disques), ddrescue et testdisk (sauvetage de données) et d’autres. La fenêtre montre ce qui est déjà installé, l’importance d’un composant (« Obligatoire », « Recommandé », « Facultatif ») et son usage. Les composants manquants s’installent avec un seul bouton, « Installer les manquants » : il faut le mot de passe administrateur et internet.
+## Affichage de la fenêtre
+- « Marge en bas » : déplacez le curseur si un dock ou un panneau cache le bas de la fenêtre. Choisissez une valeur pour laquelle la barre d’état est visible.
+- « Réinitialiser la taille de la fenêtre » rétablit la taille par défaut.
+## Langue
+La liste des langues dans l’en-tête. Le programme choisit lui-même la langue du système ; si elle n’est pas dans la liste, l’anglais est utilisé.
+GO: tab_health | Ouvrir « Santé du système »
+
+== widget | Widget de la barre supérieure | Disques, charge et opérations sans ouvrir le programme
+Le widget est une icône dans la barre supérieure de GNOME ou dans le tableau de bord Cinnamon (Linux Mint). Il fonctionne même quand la fenêtre du programme est fermée et ne modifie rien dans le système : il ne fait qu’afficher. On l’active avec l’interrupteur de la fenêtre « Composants » (l’engrenage de l’en-tête) ; le bouton des réglages est à côté.
+## Ce qu’il affiche
+- Une évaluation générale en haut : « Tout va bien » ou ce qui demande de l’attention.
+- Des jauges rondes : processeur, mémoire, température et batterie.
+- Un graphique de la charge du processeur et de la mémoire sur les dernières minutes.
+- Disques : nom, espace utilisé, température, durée de fonctionnement et état SMART (« En bonne santé », « Avertissements », « Danger »). Sans données, il indique « État encore inconnu ».
+- Sauvegardes : date de la dernière (cloud compris). « Aucune sauvegarde pour l’instant » signifie qu’aucune tâche n’a encore été exécutée.
+## Opérations
+- Pendant une copie, des images ou un envoi vers le cloud, un bloc « Opérations » apparaît en haut : combien d’opérations, laquelle est en cours et quel pourcentage est fait.
+- Pour les sauvegardes dans le cloud, on voit aussi combien de fichiers restent et le temps d’attente approximatif.
+- Quand tout est terminé, le bloc disparaît tout seul.
+## Notifications sur les disques
+- Le programme vous prévient si un disque surchauffe ou si son état se dégrade. Une seule fois, sans répétition : le rappel suivant pour le même disque n’arrive pas avant six heures.
+- Si un disque risque de tomber en panne, la notification conseille de faire une sauvegarde.
+- On les désactive dans les réglages du widget, à l’option « Prévenir si un disque surchauffe ou si son état se dégrade ».
+TIP: Si un disque surchauffe souvent, vérifiez la ventilation et la poussière, et copiez les données importantes sur un autre disque.
+
+== bugreport | Signaler un problème | Comment envoyer un rapport au développeur sans rien révéler de personnel
+Le bouton avec un triangle d’avertissement dans l’en-tête de la fenêtre prépare un rapport de problème. Le programme n’envoie rien tout seul : une page GitHub s’ouvre avec le texte préparé et vous l’envoyez en cliquant sur le bouton du site.
+IMG: bugreport | La fenêtre du rapport
+LEG: 1 | Le rapport complet : vous pouvez le lire et effacer n’importe quelle ligne.
+LEG: 2 | Le champ « Que s’est-il passé ? » : avec vos mots, sans données personnelles.
+LEG: 3 | Copier et l’enregistrer dans un fichier.
+LEG: 4 | Le ticket GitHub : il s’ouvre dans le navigateur et vous l’envoyez vous-même.
+## Comment ça marche
+1. Cliquez sur « Signaler un problème » dans l’en-tête de la fenêtre.
+2. Patientez une seconde : le programme collecte le rapport et l’affiche en entier.
+3. Lisez le texte. N’importe quelle ligne peut être effacée, et dans le champ « Que s’est-il passé ? » vous pouvez décrire le problème avec vos mots.
+4. Cliquez sur « Ouvrir sur GitHub » : la page d’un nouveau ticket avec le texte préparé s’ouvre dans le navigateur. Un compte GitHub est nécessaire.
+5. Vérifiez le texte et cliquez sur « Submit new issue ». Si vous ne voulez pas l’envoyer, fermez simplement la page : rien ne part.
+## Ce que contient le rapport
+- Version du programme, nom et version du système, bureau, langue de l’interface.
+- Versions des bibliothèques et liste des composants manquants.
+- Messages d’erreur techniques : ce qui a cassé et à quel endroit du programme.
+- Pour les opérations échouées, seulement l’heure et le code d’erreur, sans noms de disques, dossiers ou tâches.
+## Ce que le rapport ne contient pas
+- Vos fichiers, leurs noms, vos dossiers et noms de tâches de sauvegarde.
+- Votre nom d’utilisateur et le nom de l’ordinateur.
+- Mots de passe, clés, adresses e-mail, adresses IP et MAC, numéros de série des disques.
+- Adresses de sites web et comptes cloud.
+WARN: Les tickets GitHub sont visibles par tous. Avant l’envoi, lisez le texte et effacez ce que vous ne voulez pas partager.
+TIP: Avant l’affichage, le programme remplace les données personnelles par un repère comme « <…> ». Sans compte GitHub, cliquez sur « Copier » ou « Enregistrer dans un fichier » et transmettez le rapport comme vous voulez.
+
+== about | À propos et mises à jour | Version, lien GitHub et mise à jour sûre
+La section « À propos » (en bas de la liste à gauche) affiche la version et montre un graphique de ce que le programme a fait sur votre ordinateur ces 14 derniers jours et renvoie vers la page GitHub de l’auteur. Les mises à jour y sont aussi vérifiées.
+IMG: about | La section « À propos »
+LEG: 1 | Version du programme et bouton menant à GitHub.
+LEG: 2 | Graphique : ce que le programme a fait en 14 jours. Vert : réussi, rouge : en échec.
+LEG: 3 | Recherche et installation des mises à jour.
+LEG: 4 | Retour du programme à l’état après installation.
+## Comment mettre à jour
+1. Ouvrez « À propos » et cliquez sur « Rechercher des mises à jour ».
+2. S’il existe une nouvelle version, lisez les nouveautés et cliquez sur « Télécharger et installer ».
+3. Le programme télécharge le fichier et vérifie sa somme de contrôle : un fichier abîmé ou falsifié est rejeté.
+4. Confirmez l’installation, saisissez le mot de passe administrateur, puis redémarrez le programme.
+## Ce qui est envoyé
+- La vérification n’a lieu qu’en cliquant sur le bouton ; le programme ne se connecte pas seul.
+- La requête va seulement à GitHub et ne contient rien sur vous ni votre ordinateur.
+- Réglages, tâches de sauvegarde et connexion cloud sont conservés lors de la mise à jour.
+## Réinitialiser le programme
+- Le bouton « Réinitialiser le programme… » supprime réglages, tâches de sauvegarde, planifications, mots de passe mémorisés, connexion cloud et journaux.
+- Le programme demande confirmation et liste ce qui sera supprimé.
+- Les sauvegardes, images et vos fichiers ne sont pas touchés ; le programme se ferme ensuite.
+WARN: Si les sauvegardes sont chiffrées et que le mot de passe n’est noté nulle part, elles ne pourront plus être déchiffrées. Notez les mots de passe avant.
+TIP: Si une version n’a pas de somme de contrôle, l’installation automatique est désactivée : ouvrez la page de la version et téléchargez le fichier vous-même.
+
+== faq | Questions fréquentes | Réponses courtes aux questions les plus courantes
+## Le programme a demandé un mot de passe. Est-ce normal ?
+Oui. Les opérations sur les disques, le nettoyage de fichiers système et l’installation de paquets se font en tant qu’administrateur, et le système demande votre mot de passe dans la fenêtre standard. Le programme ne voit ni ne conserve jamais le mot de passe.
+## Un fichier a été supprimé et n’est pas dans la Corbeille. Que faire ?
+Ouvrez « Récupération » → « Fichiers supprimés ». N’écrivez pas de nouvelles données sur ce disque et enregistrez ce qui est trouvé sur un autre disque.
+## Une partition ou un disque ne s’ouvre pas
+Ouvrez « Que s’est-il passé ? » → « Un disque ou une partition a disparu ou ne s’ouvre pas ». D’abord « Réparation de disque » (elle n’écrit rien sans votre confirmation), puis « Une partition manquante ».
+## Une copie d’un disque ou d’une partition
+Pour un disque sain, utilisez « Images de disque » ; pour les disques qui défaillent déjà, la « Copie de secours ».
+## Puis-je utiliser l’ordinateur pendant que le programme travaille ?
+Oui. Les opérations lourdes s’exécutent en arrière-plan ; la progression est visible dans la barre d’état et dans le panneau de la file. Ne débranchez pas les disques avec lesquels le programme travaille.
+## Le programme s’est figé ou quelque chose n’a pas fonctionné
+Les détails sont écrits dans le journal des tâches : ~/.local/state/linux-system-suite/jobs.log, et si la fenêtre s’est figée, dans hang.log à côté.
+## Disques macOS
+Les disques APFS et HFS+ s’ouvrent en lecture seule : c’est plus fiable. Modifiez leurs fichiers dans macOS même.
+GO: tab_wizard | Ouvrir « Que s’est-il passé ? »

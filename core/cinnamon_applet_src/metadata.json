@@ -1,0 +1,7 @@
+{
+ "uuid": "suite-widget@linux-system-suite",
+ "name": "Linux System Suite",
+ "description": "Disk health and usage, CPU, memory, battery, running operations and backups in the panel. Part of Linux System Suite.",
+ "max-instances": 1,
+ "version": "1.0"
+}

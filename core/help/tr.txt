@@ -1,0 +1,529 @@
+@@ Başlarken
+== start | Başlarken | Program penceresi nasıl düzenlenmiş ve neyi nerede bulursunuz
+Bu program, Linux çalıştıran bir bilgisayara bakmanıza yardım eder: yerin nereye gittiğini görmek, temizlik yapmak, yedek almak, silinmiş dosyaları kurtarmak ve disklerle dikkatli çalışmak. Her şey sade sözlerle anlatılmıştır ve tehlikeli işlemler her zaman onayınızı ister.
+IMG: overview | Ana pencere
+LEG: 1 | Kenar çubuğu. Programın tüm bölümleri burada, konulara göre gruplanmış durumda: “GENEL BAKIŞ”, “DİSKLER VE VERİLER”, “SİSTEM”. Bir bölümü açmak için satıra tıklayın.
+LEG: 2 | Pencere başlığındaki düğmeler: işlem kuyruğu, “Bileşenler” (dişli) ve “Pencere görünümü”. Ayrıntılar “Bileşenler ve pencere ayarları” makalesinde.
+LEG: 3 | Arayüz dili seçimi. İlk açılışta dil sistemin diline uyar; listede yoksa İngilizce kullanılır.
+LEG: 4 | Seçilen bölümün çalışma alanı.
+LEG: 5 | Alttaki durum çubuğu: şu anda ne olduğunu veya son işlemin nasıl bittiğini kısaca söyler.
+## Nereden başlayacağınızı bilmiyorsanız
+- “Sistem sağlığı”nı açın: program bilgisayarınızı denetler ve neyin düzeltilmeye değer olduğunu gösterir.
+- Bir şeyler ters gittiyse (dosyalar kayboldu, bir disk açılmıyor, yer bitti), “Ne oldu?”yu açın ve durumunuzu seçin. Program ne yapılacağını ve hangi sırayla yapılacağını önerir.
+- Sadece toparlamak istiyorsanız “Sistem temizliği” ve “Disk alanı”na bakın.
+## Tehlikeli işlemler nasıl ele alınır
+Verileri değiştirebilecek veya silebilecek her şey üç adımda yapılır: işlemi siz seçersiniz, program tam olarak ne olacağını gösterir ve ancak sizin onayınızdan sonra (bazen disk adını yazmanız gerekir) başlar. Ayrıntılar “Program verilerinizi nasıl korur” makalesinde.
+TIP: Bu yardımın her makalesinin altında “Aç” düğmeleri vardır: sizi ilgili bölüme götürürler.
+GO: tab_health | “Sistem sağlığı”nı aç
+GO: tab_wizard | “Ne oldu?”yu aç
+
+== basics | Diskler, bölümler ve dosyalar sade sözlerle | Disk, bölüm, dosya sistemi ve imaj nedir
+Programı güvenle kullanmak için dört sözcüğü anlamak yeter.
+IMG: concept_disk | Fiziksel diskten dosyalarınıza
+LEG: 1 | Disk fiziksel bir aygıttır: sabit disk (HDD), katı hal sürücüsü (SSD, NVMe), USB bellek veya harici disk.
+LEG: 2 | Bölüm, diskin bir “gözü”dür. Bir disk birkaç parçaya bölünebilir: örneğin biri Windows, biri Linux, biri veri için. Parçaların listesi bölüm tablosunda (GPT veya MBR) tutulur.
+LEG: 3 | Dosya sistemi, bir bölümün dosyaları saklama biçimidir: NTFS (Windows), ext4 (Linux), FAT32 ve exFAT (USB bellekler), APFS ve HFS+ (macOS). Dosya sistemi olmayan bölüm boş sayılır.
+LEG: 4 | Klasörler ve dosyalar, dosya yöneticisinde gördüğünüz şeylerdir.
+## Yararlı sözcükler
+- Bir bölümü bağlamak (mount), içeriğini klasör olarak erişilebilir kılmaktır. Ayırmak (unmount), diski çıkarılabilsin veya değiştirilebilsin diye güvenle “serbest bırakmaktır”.
+- Disk imajı, bir diskin veya bölümün tek bir dosyadaki (.img) birebir kopyasıdır. Sonradan her şey imajdan geri getirilebilir.
+- Yedek, klasörlerinizin başka bir diskteki, sürüm geçmişli kopyasıdır.
+- SMART, diskin yerleşik öz denetimidir: aşınmayı ve arızaları bildirir.
+- Sistem diski, Linux’un kurulu olduğu disktir. Program onu tehlikeli işlemlerden korur.
+## Akılda tutmaya değer kurallar
+- Aynı diskteki kopya, disk bozulursa işe yaramaz. Kopyaları başka bir diskte veya USB bellekte tutun.
+- Bir dosya silindiyse bu diske yeni veri yazmayın: silinen verinin kalıntıları üzerine yazılabilir.
+- Linux, macOS disklerini (APFS, HFS+) yalnızca okuma kipinde açar: onları değiştirmek yalnızca macOS’un kendisinde güvenlidir.
+
+== safety | Program verilerinizi nasıl korur | Onaylar, Çöp Kutusu, hizmet verilerinin kopyaları ve sistem koruması
+Program, hata yapmayı zorlaştıracak biçimde tasarlanmıştır.
+IMG: safety | Dört koruma
+LEG: 1 | Her tehlikeli işlemden önce onay. Pencere ne olacağını ve neyin kaybolacağını söyler. En tehlikeli işlemlerde (biçimlendirme, bölüm silme) bölümün adını yazmanız veya “Anlıyorum…” kutusunu işaretlemeniz gerekir.
+LEG: 2 | Silmek yerine Çöp Kutusu. “Büyük dosyalar”, “Yinelenen bulucu” ve çözümleyicide kaldırdığınız dosyalar Çöp Kutusu’na gider ve geri getirilebilir. Dosyalar ancak siz Çöp Kutusu’nu boşalttığınızda kalıcı olarak silinir.
+LEG: 3 | Değişikliklerden önce kopyalar. Bölüm tablosunu düzenlemeden önce program bir kopyasını ~/partition_backups içine, bir diski onarmadan önce de hizmet verilerinin bir kopyasını /var/backups/linux-system-suite/ içine kaydeder. Her bölüm değişikliği geri alınabilir.
+LEG: 4 | Önemli olanın korunması. Sistem klasörleri, sistem diski ve bağlı bölümler korunur: program onları silmeyi veya değiştirmeyi reddeder ve nedenini açıklar.
+## Ayrıca
+- Disk işlemleri önce kuyruğa girer ve disk haritasının nasıl değişeceğini görürsünüz. “Uygula”ya basana kadar diskte hiçbir şey değişmez.
+- Program bir diski yalnızca okuduğunda (silinmiş dosya arama, yüzey denetimi, disk kopyası) üzerine hiçbir şey yazmaz.
+- Programın yönetici olarak yaptığı her şey parolanızı standart sistem penceresi üzerinden ister.
+- Her işlem günlüğe yazılır: “Etkinlik günlüğü”ne bakın.
+WARN: Hiçbir program verilerin geri geleceğini garanti edemez. Önemli verileri her zaman başka bir diskteki yedekte tutun.
+GO: tab_backup | “Yedekler”i aç
+GO: tab_history | “Etkinlik günlüğü”nü aç
+
+@@ Genel bakış
+== health | Sistem sağlığı | Bilgisayarın hızlı denetimi: yer, bellek, çöp, çekirdekler, başlangıç uygulamaları
+Bu bölüm ilk açılır. Yönetici parolası gerektirmez ve hiçbir şeyi değiştirmez: yalnızca bakar ve öneride bulunur.
+IMG: health | “Sistem sağlığı” bölümü
+LEG: 1 | Genel not: “Mükemmel”, “İyi”, “Daha iyi olabilir” veya “Dikkat gerekiyor” ve denetimin kısa özeti.
+LEG: 2 | Kutucuklar: işlemci yükü, kullanılan bellek ve sistem diskindeki boş yer, bir de bilgisayarın ne kadardır açık olduğu.
+LEG: 3 | Canlı izleyici: son bir buçuk dakikadaki işlemci ve bellek yükünün grafiği. Kendiliğinden güncellenir.
+LEG: 4 | Denetimler: boş yer, bellek, çöp, eski çekirdekler, başlangıç uygulamaları, yeniden başlatma gerekip gerekmediği. Her birinin kendi işareti vardır: “Tamam”, “Bilginize”, “Dikkat” veya “Sorun” ve doğru bölüme götüren bir “Aç” düğmesi.
+## Neler denetlenir
+- Sistem diskindeki boş yer: disk neredeyse doluysa sistem kararsızlaşabilir.
+- Bellek: yeterince boş olup olmadığı.
+- Çöp: temizlikle ne kadar yer açılabileceği.
+- Eski Linux çekirdekleri: gigabaytlarca yer kaplayan fazla sürümler.
+- Başlangıç uygulamaları: oturum açarken çok fazla program, açılışı yavaşlatır.
+- Yeniden başlatma: güncellemelerden sonra bazen gerekir.
+- Disk durumu: SMART ve yüzey denetimi parola gerektirir, bu yüzden ayrıca başlatılır (“Kurtarma” bölümü).
+TIP: Temizlik yaptıktan veya bir şeyi kapattıktan sonra “Yeniden denetle”ye basın, not güncellenir.
+GO: tab_health | “Sistem sağlığı”nı aç
+
+== wizard | Ne oldu? | Bir yardımcı: durumunuzu sade sözlerle seçin
+Hangi araca ihtiyacınız olduğunu bilmiyorsanız sorunu kendi sözlerinizle anlatın. Sihirbaz adım adım bir plan ve doğru yere gitmeniz için düğmeler önerir.
+IMG: wizard | “Ne oldu?” sihirbazı
+LEG: 1 | Arama kutusu: örneğin “fotoğrafı sildim” veya “yavaş” yazın. Eşleşen durumlar en üste çıkar.
+LEG: 2 | Durum kartları: “Disk alanım bitiyor”, “Yanlışlıkla dosyaları sildim”, “Bilgisayar yavaş”, “Diskim için endişeliyim”, “Dosyalarımı korumak istiyorum”, “Diskimi değiştiriyorum ya da yenisine geçiyorum”, “Bir disk veya bölüm kayboldu ya da açılmıyor”, “Bir güncellemeden sonra bir şey bozuldu”, “Bir disk imajım var ve içine bakmak istiyorum”, “Sadece her şeyin yolunda olduğunu denetle”.
+## Nasıl kullanılır
+1. Bir kart seçin veya aramayla bulun.
+2. Uyarıyı (varsa) ve adımların sırasını okuyun.
+3. Her adımın yanındaki “Aç”a basın: program doğru bölüme kendisi gider.
+TIP: Adımları sırayla izleyin ve sorun çözülür çözülmez durun.
+GO: tab_wizard | “Ne oldu?”yu aç
+
+@@ Diskler ve veriler
+== space | Yer nereye gitti | Çözümleyici: klasörler ve diskler, en ağırlar üstte
+“Disk alanı” bölümünün üç sekmesi vardır: “Klasörler ve diskler”, “Büyük dosyalar” ve “Yinelenenler”. İlki neyin yer kapladığını gösterir; diğer ikisi yeri açmaya yardım eder.
+IMG: space_folders | Disk çözümleyici
+LEG: 1 | Disk veya klasör seçimi. Ana klasörünüz, sistem diski ve bağlı diğer diskler gösterilir (macOS diskleri için “salt okunur” etiketiyle). “İncele”ye basın.
+LEG: 2 | Renkli çubuklarla klasör listesi: en ağırlar üstte. İçine girmek için bir klasöre, geri dönmek için “Yukarı”ya tıklayın.
+## Neler yapabilirsiniz
+- Klasörlere girip içlerinde neyin yer kapladığını görmek. Çözümleme hiçbir şeyi değiştirmez.
+- Bir klasörü açmak veya dosya yöneticisinde göstermek.
+- Gereksiz bir klasörü veya dosyayı Çöp Kutusu’na göndermek: program önce boyutu gösterir ve onay ister.
+- Büyük dosyaları doğrudan seçili klasörde bulmak (“Burada büyük dosyaları bul” düğmesi).
+- Sonuçları başka bir diskle karşılaştırmak için ayrı bir pencerede açmak.
+- Bağlı olmayan bir bölüme tıklayıp yalnızca okuma kipinde bağlamak ve içinde ne olduğunu görmek.
+## Nelerin korunduğu
+Program sistem klasörlerinin, ana klasörünüzün tamamının, disk bağlama noktalarının ve salt okunur disklerin silinmesine izin vermez. Etiketler neyin nerede durduğunu anlamaya yardım eder: “Sistem — silmeyin”, “Uygulama ayarları”, “Önbellek — güvenle temizlenebilir”.
+GO: tab_disk | “Klasörler ve diskler”i aç
+
+== large | Büyük dosyalar ve yinelenenler | Ağır ve aynı dosyaları bulur, fazlalıkları Çöp Kutusu’na göndeririz
+İki sekme de aynı çalışır: bir yer seçin, aramayı başlatın, fazlalıkları işaretleyin ve Çöp Kutusu’na gönderin.
+IMG: file_lists | Bulunan dosyaların listesi
+LEG: 1 | Soldaki kutular: kaldırmak istediğiniz dosyaları işaretleyin.
+LEG: 2 | Toplam: kaç dosyanın işaretli olduğu ve ne kadar yer açılacağı.
+LEG: 3 | İşlem düğmeleri: “Taşı…” (yalnızca büyük dosyalar için) ve “Çöp Kutusu’na”.
+## Büyük dosyalar
+1. Nerede arayacağınızı seçin: ana klasör veya herhangi bir disk ya da klasör.
+2. “En az” boyutunu belirleyin ve “Tara”ya basın. Süren bir arama durdurulabilir.
+3. Sonuç kategoriye göre süzülebilir: sanal makine imajları, ISO, arşivler, paketler, 6 aydan eski dosyalar.
+4. İhtiyacınız olanı işaretleyin ve “Çöp Kutusu’na” veya “Taşı…”ya basın: dosyalar başka bir diske geçer ve eski yerinden kaybolur.
+## Yinelenenler
+Program dosyaları adına göre değil içeriğine göre karşılaştırır. Aynı dosyalar gruplar halinde toplanır.
+1. Bir yer ve dosya türü seçin: tümü, fotoğraflar, video, müzik, belgeler veya arşivler.
+2. “Ara”ya basın. Arama üç aşamada ilerler: dosyaları gözden geçirme, karşılaştırma ve tam eşleşme denetimi.
+3. Hangi kopyaların kalacağını seçerek “Fazlalıkları işaretle”ye basın: en eskiler veya en yeniler. Ya da elle işaretleyin.
+4. “Çöp Kutusu’na”ya basın.
+WARN: Her grupta her zaman en az bir kopya kalır: program hepsini işaretlemenize izin vermez. Gizli klasörler ve dosyalar (adın başında nokta olanlar) denetlenmez.
+TIP: Çöp Kutusu’nu boşaltana kadar dosyalar her zaman oradan geri getirilebilir (“Kurtarma” bölümü).
+GO: tab_large | “Büyük dosyalar”ı aç
+GO: tab_dups | “Yinelenenler”i aç
+
+== diskmgr | Disk Yöneticisi | Disk haritası ve bölüm işlemleri
+Disk Yöneticisi tüm diskleri ve bölümleri gösterir; yeniden boyutlandırmanıza, oluşturmanıza, biçimlendirmenize ve silmenize izin verir. Kazara zarar vermeyi zorlaştıracak biçimde tasarlanmıştır.
+IMG: disk_map | Disk Yöneticisi
+LEG: 1 | Disk haritası: her renkli blok bir bölüm, kesik çizgili çerçeve boş yerdir. Seçili bölümün beyaz bir çerçevesi vardır. Renk türü gösterir (sistem/EFI, veri, macOS) ve haritanın üstündeki süzgeç yalnızca Linux’u, yalnızca Windows’u veya yalnızca macOS’u gösterebilir.
+LEG: 2 | Seçili bölümün ayrıntıları: ad, dosya sistemi, boyut, ne kadarının dolu olduğu, nereye bağlı olduğu.
+LEG: 3 | İşlem düğmeleri. Bu bölüm için kullanılamayanlar gridir.
+LEG: 4 | Kuyruk çubuğu: kaç işlemin beklediği, “Uygula”, “Kuyruğu iptal et” ve “Yedek / Geri alma” düğmeleri.
+## Neler yapabilirsiniz
+- Yeniden boyutlandırma: bir bölümü verileriyle birlikte küçültmek veya büyütmek (ext4, NTFS).
+- İki komşu bölümü tek bölümde birleştirmek (ikinci bölüm silinir).
+- Bir bölümü ikiye bölmek. İlki verileri korur.
+- Bir bölümü başka bir boş yere taşımak.
+- Bir bölümü başka bir bölüme klonlamak.
+- Boş yerde yeni bir bölüm oluşturmak ve dosya sistemi ile etiket seçmek.
+- Bir bölümü biçimlendirmek. Üzerindeki tüm veriler yok edilir.
+- Bir bölümü silmek veya temizlemek (“Temizle”: dosya sistemi imzaları ve ilk 64 MiB sıfırlarla doldurulur).
+- Bir bölümün etiketini (adını) değiştirmek.
+- Bir bölümü seçilen bir klasöre (yeniden başlatmaya kadar) bağlamak ve dosyalara göz atmak. macOS diskleri yalnızca görüntüleme için açılır.
+- Dosya sistemini hatalar için denetlemek ve bir SSD’yi iyileştirmek (TRIM).
+- Bir bölümü gizlemek veya göstermek, bir bölümü etkin yapmak (yalnızca MBR tabloları), tabloyu GPT ↔ MBR dönüştürmek.
+## Nelerin korunduğu
+- Sistem bölümleri ve çalışan sistemin bulunduğu disk “sistem (işlemler engellendi)” olarak işaretlenir.
+- Bağlı bir bölüm değiştirilemez: önce “Ayır”a basın.
+- Biçimlendirme, silme ve temizleme bölümün adını yazmanızı gerektirir.
+- Disk listesi değişirse (örneğin bir USB bellek takılırsa) program haritayı yenilemeyi önerir ve uygulanmamış işlemleri atar; böylece asla eski verilerle çalışmaz.
+WARN: NTFS yeniden boyutlandırıldıktan sonra Windows ilk açılışta diski denetleyebilir. Bu normaldir. Ciddi işlemlerden önce önemli verilerin yedeğini alın.
+GO: tab_diskmgr | “Disk Yöneticisi”ni aç
+
+== queue | İşlem kuyruğu ve geri alma | Değişiklikler nasıl uygulanır ve bölüm tablosu nasıl geri getirilir
+Bölüm işlemleri hemen yürütülmez: kuyruğa girer ve sonucu önceden görürsünüz.
+IMG: op_queue | İşlem kuyruğu
+LEG: 1 | “Şimdi nasıl” ile “uygulandıktan sonra nasıl olacak”ın karşılaştırması. Böylece disk haritasının nasıl değişeceği görülür.
+LEG: 2 | Kuyruğun adımları sırayla. Yukarıdan aşağıya yürütülür; ilk hatada kuyruk durur ve sonraki adımlar yürütülmez.
+LEG: 3 | “Kuyruğu iptal et” her şeyi temizler, “Uygula” başlatır. O zamana kadar diske dokunulmaz.
+## Nasıl çalışır
+1. Bir bölüm ve bir işlem seçin, parametreleri doldurun. İşlem kuyruğa girer (“Kuyrukta: N”).
+2. Gerekirse başka işlemler ekleyin. “Son işlemi geri al” düğmesi sonuncuyu kaldırır.
+3. “Uygula”ya basın. Program adımların listesini gösterir ve bölüm tablosunun bir kopyasını kaydeder.
+4. Bitmesini bekleyin. İlerleme durum çubuğunda ve pencere başlığındaki kuyruk panelinde görülür; bir iş durdurulabilir.
+## Geri alma
+“Yedek / Geri alma” düğmesi bölüm tablolarının anlık görüntülerini gösterir: her “Uygula”da, bölüm oluşturmadan ve silmeden önce otomatik olarak, elle ise “Anlık görüntü oluştur” düğmesiyle alınırlar.
+- Geri alma yalnızca bölüm tablosunu geri getirir, dosya sistemlerinin içeriğini değil. Anlık görüntüden sonra bir bölüm yeniden boyutlandırıldıysa bölüm sınırı ile dosya sistemi boyutu uyuşmayabilir.
+- Geri almadan önce program mevcut tabloyu kaydeder.
+- Geri almayı onaylamak için GERIAL sözcüğünü yazmanız gerekir.
+- Diskte bağlı bölümler varken geri alma çalışmaz: önce onları ayırın. Disk başka bir disk çıkarsa geri alma iptal edilir.
+GO: tab_diskmgr | “Disk Yöneticisi”ni aç
+
+== backup | Yedekler | Klasörlerin başka bir diske, sürüm geçmişi ve zamanlamayla kopyaları
+Yedek, dosya kaybına karşı en iyi korumadır. Program birkaç sürüm saklar ve her yeni sürüm yalnızca değişeni kopyalar; bu yüzden az yer gerekir.
+IMG: backup | Yedekleme işleri
+LEG: 1 | Bir iş: ad, neyin kopyalandığı ve nereye. “İş oluştur…” düğmesi yenisini ekler.
+LEG: 2 | İş düğmeleri: “Şimdi yedekle”, “Sürümler ve geri yükleme”, “Düzenle”, “İşi sil”. Yalnızca iş silinir; yapılmış kopyalar diskte kalır.
+LEG: 3 | Sürümler: her satır, klasörlerinizin belirli bir andaki durumudur.
+LEG: 4 | Geri yükleme: bir sürümü açıp tek bir dosyayı veya klasörü geri getirebilir ya da sürümün tamamını geri yükleyebilirsiniz.
+## Bir iş nasıl oluşturulur
+1. “İş oluştur…”a basın ve ona bir ad verin.
+2. Kaydedilecek klasörleri ekleyin.
+3. Kopyaların konacağı başka bir diskte veya USB bellekte bir klasör seçin.
+4. Kaç sürüm saklanacağını belirleyin. Daha fazla olunca en eskiler silinir; en son sürüm hiçbir zaman silinmez.
+5. Gerekirse nelerin kopyalanmayacağını yazın: örneğin *.tmp, önbellek, Çöp Kutusu.
+6. Bir zamanlama seçin: kapalı, her gün, her hafta veya özel (bir kez, her N günde, aylık).
+## Zamanlama nasıl çalışır
+Yedekleme, program kapalıyken bile kendiliğinden çalışır (bir systemd kullanıcı zamanlayıcısı aracılığıyla). O sırada bilgisayar kapalıysa yedek bir sonraki açılışta alınır. Bittiğinde bir bildirim alırsınız ve kayıt “Etkinlik günlüğü”ne düşer.
+WARN: Programın yolu değişirse (örneğin klasörünü taşırsanız) zamanlamayı yeniden oluşturun: zamanlayıcılar programın nerede olduğunu hatırlar.
+## Sürümler ve geri yükleme
+- “Sürümler ve geri yükleme”yi açın, bir sürüm seçin ve ihtiyacınız olan dosyayı bulun.
+- Bir dosya veya klasörün yanındaki “Geri yükle…”ye basın ya da sürümün tamamını seçtiğiniz bir yere geri getirin. Var olan dosyaların üzerine yazılmaz.
+- “Doğrula”, kopyayı açıklamasıyla karşılaştırır ve hasarlı olup olmadığını söyler.
+- Eski bir sürüm silinebilir: diğer sürümlerin ihtiyaç duyduğu dosyalar korunur.
+WARN: Kaynak klasörlerle aynı diskteki kopyalar, disk bozulursa işe yaramaz. Program bu konuda uyarır ve başka bir disk seçmenizi önerir.
+## Sıkıştırma ve parola
+Bir görev sıkıştırma (belgeler daha az yer kaplar) ve parola koruması kullanabilir: o zaman parola olmadan ne dosya içeriği ne de dosya listesi okunabilir (AES-256). Klasör ve dosya adları görünür kalır. Sıkıştırılmış ve şifreli yedekler dosya yöneticisinde değil, yalnızca bu programla açılır. Zamanlanmış yedekler için «Parolayı hatırla» seçeneğini açın: parola yalnızca hesabınızın okuyabildiği bir dosyada tutulur.
+WARN: Unutulan parola kurtarılamaz ve parola olmadan yedekler okunamaz. Parolayı güvenli bir yerde saklayın. Sıkıştırmayı veya parola modunu değiştirirseniz sonraki yedek tamamen kaydedilir.
+## Buluta kopya
+- Görevde «Yedeği buluta da gönder» seçeneğini açın ve bir hesap bağlayın: Google Drive, Yandex Disk, MEGA veya kendi FTP/SFTP sunucunuz. rclone programı gerekir: «Bileşenler» penceresi kurar ya da sudo apt install rclone çalıştırın.
+- Şifreleme varsayılan olarak açıktır: bulut yalnızca şifreli dosya ve adları görür. Parola bilgisayarınızda yalnızca hesabınızın okuyabildiği bir dosyada durur; böylece zamanlanmış yedekler kendiliğinden çalışır.
+- «Yalnızca bulut» anahtarı yerel diske kopyalamaz: yedek doğrudan buluta gider.
+- Yalnızca yeni ve değişen dosyalar gönderilir; değişen dosyaların eski sürümleri versions klasörüne gider. İlk çalıştırma her zaman uzundur, çünkü her şey gönderilir. Google Drive'ın bir sınırı var: saniyede yalnızca 2–3 yeni dosya kabul eder; bu yüzden ekran görüntüleri gibi çok sayıda küçük dosya hızlı internette bile yavaş gider. Tek büyük video hızlı gider. Bu Google'ın kendi sınırıdır.
+- «Buluttan…» düğmesiyle dosyaları geri alırsınız: yeni bir klasöre iner, mevcut dosyalar değişmez. İlerleme çubuğu kalan dosyaları, süreyi ve hızı gösterir.
+WARN: Unutulan bulut yedeği parolası geri getirilemez: onsuz buluttaki dosyalar okunamaz.
+GO: tab_backup | “Yedekler”i aç
+
+== images | Disk imajları ve klonlama | Bir diskin dosyadaki birebir kopyası, imajdan geri yükleme ve diskten diske kopyalama
+Bu araçlar “Yedekler” bölümündedir (“Disk imajları” bloğu: “Disk imajı oluştur…”, “İmajı geri yükle…”, “Diski klonla…” ve “Disk kopyası aç…” düğmeleri) ve “Ne oldu?” sihirbazındadır.
+## Üç işlem
+- İmaj oluşturma: bir disk veya bölüm bir dosyaya kaydedilir. Sıkıştırmayı açabilirsiniz (daha az yer, biraz daha yavaş). Kaynak disk yalnızca okunur.
+- İmajı geri yükleme: imaj seçilen diske veya bölüme yazılır. Orada ne varsa değiştirilir. İmaj önce denetlenir ve yazdıktan sonra veriler geri okunup karşılaştırılır.
+- Diski klonlama: bir diski (örneğin bir USB belleği) bir başkasına bayt bayt kopyalar. Hedef disk üzerindeki veriler değiştirilir.
+## Güvenlik önlemleri
+- Yalnızca ayrılmış bir aygıta yazılabilir. Çalışan sistemin bulunduğu disk, bağlı bölümler ve “kaynak = hedef” yasaktır.
+- Hedef aygıt kaynaktan küçük olamaz.
+- Var olan imajların üzerine asla yazılmaz: başka bir dosya adı seçin.
+- Yazmak için hedef aygıttaki verilerin yok edileceğini anladığınızı onaylamanız gerekir. Pencere aygıtta şu anda ne olduğunu gösterir.
+## Buluttaki imajlar
+- İmaj oluşturduktan sonra «İmajı buluta yükle…» düğmesine basın; «İmajı geri yükle» kipinde «Buluttan…» imajı geri indirir.
+- İmajlar büyüktür: yükleme ve indirme saatler sürebilir. İlerleme çubuğu kalan süreyi ve hızı gösterir.
+- İmaj parolası kaydedilmez; not edin. İndirirken var olan dosyaların üzerine yazılmaz.
+TIP: Zaten bozulmakta olan bir disk için bu aracı değil, “Kurtarma” bölümündeki “Kurtarma kopyası”nı kullanın: okunamayan yerleri atlar.
+GO: win:img_create | İmaj oluştur
+GO: win:img_restore | İmajı geri yükle
+GO: win:img_clone | Diski klonla
+
+@@ Kurtarma
+== recovery | Kurtarma: ne seçmeli | Çöp Kutusu, silinmiş dosyalar, kayıp bölüm, onarım ve disk kurtarma
+“Kurtarma” bölümü tüm kurtarma araçlarını bir araya getirir. Duruma göre seçin.
+IMG: recovery_flow | Hangi aracı seçmeli
+LEG: 1 | Bir dosya silindi: “Çöp Kutusu”na, sonra “Silinmiş dosyalar”a bakın.
+LEG: 2 | Bir disk veya bölüm kayboldu ya da açılmıyor: “Kayıp bir bölüm veya disk”, “Disk açılmıyor — onar”.
+LEG: 3 | Disk ses çıkarıyor, yavaş ya da bozuluyor: “Diski arızalar için denetle”, sonra “Kurtarma kopyası”.
+LEG: 4 | Bir imajınız (.img) var ve içinden dosyalar gerekiyor: “Disk kopyası aç”.
+## Ana kural
+Verileriniz önemliyse sorunlu diske hiçbir şey yazmayın. Programın tüm arama araçları diski yalnızca okur ve bulunanı başka bir diske kaydeder.
+WARN: Disk bozuluyorsa (tıkırdıyor, kayboluyor, çok yavaş) “Kurtarma kopyası” ile başlayın: her tekrar okuma diski tamamen bitirebilir.
+GO: tab_rec | “Kurtarma”yı aç
+
+== trash | Çöp Kutusu: silinmiş dosyaları geri getirme | Bir dosyayı eski yerine koymak veya kalıcı olarak silmek
+Bir dosya kaybolduysa bakılacak ilk yer. Ana klasörünüzden Çöp Kutusu’na gönderdiğiniz her şey burada (programın diğer bölümlerinden gönderilenler dahil).
+## Neler yapabilirsiniz
+1. Dosyayı bulun: arama, ada ve dosyanın silindiği klasöre göre çalışır.
+2. “Geri yükle”ye basın: dosya eski yerine döner.
+3. Ya da “Kalıcı olarak sil” veya “Çöp Kutusu’nu boşalt”a basın. Bu dosyalar geri getirilemez.
+## Bilinmesi gerekenler
+- Yalnızca hâlâ Çöp Kutusu’nda olanlar geri yüklenebilir.
+- Dosya daha önce bir sistem klasöründeyse program onu oraya kendisi geri koymaz: Çöp Kutusu’nu açın ve elle taşıyın.
+- Dosya artık Çöp Kutusu’nda değilse listeyi yenileyin.
+GO: tab_rec#trash | Çöp Kutusu’nu aç
+
+== deleted | Silinmiş dosyalar | Çöp Kutusu’na uğramadan silinmiş veya biçimlendirmeden sonra kaybolmuş dosyaların aranması
+Bir dosya Çöp Kutusu’na uğramadan silindiyse (veya disk biçimlendirildiyse) kalıntıları, üzerine yeni bir şey yazılana kadar diskte kalabilir.
+## Nasıl aranır
+1. “Silinmiş dosyalar”a basın. Neyin denetleneceğini seçin: bir disk bölümü, tüm disk veya bir imaj dosyası.
+2. Dosya türlerini işaretleyin: fotoğraflar, video, müzik, belgeler, arşivler, diğer.
+3. Yöntemi seçin: “Yalnızca silinenler (hızlı)”, sistemin boş saydığı yerde arar; “Tüm bölüm (yavaş)” var olan dosyaların altındaki alanlar dahil her şeyi denetler ve saatlerce sürebilir. NTFS diskler için “Silinmiş NTFS dosyaları — adlarıyla” kipi vardır: dosyalar eski adları ve tarihleriyle geri gelir.
+4. Sonuçlar için bir klasör seçin. Başka bir diskte olmalıdır: klasör denetlenen bölümdeyse bulunanlar hâlâ kurtarılabilecek olanın üzerine yazılırdı. Program böyle bir klasör seçmenize izin vermez.
+5. “Aramayı başlat”a basın. İlerleme pencerede görülür: bulunan dosyalar bulundukça klasörde belirir ve arama durdurulabilir.
+## Sonuçlara bakma
+“Bulunan dosyalar” penceresinde ihtiyacınız olanı işaretleyin ve “Seçilenleri geri yükle”ye basın. Fotoğraflar sağda önizlenebilir. Sonuçlar türe ve ada göre süzülebilir; hasarlı dosyalar varsayılan olarak gizlidir ve gösterilebilir. Seçilen dosyalar “Geri yüklenenler” klasörüne geçer. Gerisi “Artıkları sil” düğmesiyle silinebilir.
+TIP: Dosyaları taradığınız bölüme geri yüklemeyin ve kurtarma bitene kadar bu diske yeni program kurmayın.
+GO: tab_rec#disk | “Dosya ve diskleri kurtar”ı aç
+
+== parts | Kayıp bir bölüm veya disk | Kayıp bölümleri arama ve tabloya geri koyma
+Bazen bir bölüm “kaybolur”, “ayrılmamış” olur ya da bir disk, bölüm tablosundaki bir arızadan sonra açılmaz. İçindeki veriler çoğu zaman sağlamdır.
+## Nasıl aranır
+1. Bir disk seçin.
+2. Yöntemi seçin: normal arama hızlıdır, “Tüm diskte ayrıntılı arama” her megabaytı denetler ve büyük bir diskte bir saate kadar sürebilir.
+3. “Bölüm ara”ya basın. Program dosya sistemlerinin başlangıçlarını (NTFS, FAT, exFAT, ext, XFS, btrfs, APFS, HFS+) arar ve bunlardan bölümün tam boyutunu belirler.
+## Sonuçlar
+- “Kayıp”: bölüm tabloda yok ve geri getirilebilir.
+- “Tabloda zaten var”: her şey yerinde, geri yüklenecek bir şey yok.
+- “Çakışma”: var olan bir bölümle çakışıyor; büyük olasılıkla eski bir bölümün kalıntısı.
+- İçinde ne olduğunu görmek için bulunan bir bölüme tıklayın. Bunun için bölüm yalnızca okuma kipinde bağlanır ve hemen ayrılır.
+- İhtiyacınız olanları işaretleyin ve “Bölümleri geri yükle”ye basın. Program “önce / sonra” karşılaştırmasını gösterir ve tablonun bir kopyasını kaydeder. Bölümlerin içeriği değişmez ve hiçbir şey biçimlendirilmez.
+GO: tab_rec#disk | “Dosya ve diskleri kurtar”ı aç
+
+== fix | Disk onarımı | GPT bölüm tablosunun, NTFS önyükleme sektörünün ve ext süper bloğunun denetimi ve düzeltilmesi
+Bir disk açılmıyorsa veya bir dosya sistemi hasarlıysa buradan başlayın. Denetim diske hiçbir şey yazmaz.
+## Neler denetlenir
+- GPT bölüm tablosu: tablonun birincil ve yedek kopyası. Biri hasarlıysa diğerinden geri yüklenebilir.
+- NTFS: sistemin “kirli” işaretli olup olmadığı (Windows düzgün kapatılmadı), hızlı başlatma veya hazırda bekletmenin açık olup olmadığı, önyükleme sektörünün sağlam olup olmadığı.
+- ext2/3/4: birincil süper bloğun sağlam olup olmadığı ve dosya sisteminde hata olup olmadığı.
+## Nasıl kullanılır
+1. Bir disk seçin ve “Diski denetle”ye basın.
+2. Her sorun için “Tamam”, “Sorun” veya “Not” işareti ve bir açıklama vardır.
+3. Bir sorunun yanındaki “Düzelt”e basın ve onaylayın. Düzeltmeden önce program hizmet verilerinin bir kopyasını /var/backups/linux-system-suite/ içine kaydeder. Düzeltmeden sonra denetim yeniden çalışır.
+## Sınırlamalar
+- Bağlı bir bölüm denetlenemez: önce Disk Yöneticisi’nde ayırın.
+- Disk bozuluyorsa önce bir kurtarma kopyası alın.
+- Windows hazırda bekletilmişse veya hızlı başlatmadaysa böyle bir diske yazmak tehlikelidir. Hızlı başlatmayı kapatın ve Windows’u tamamen kapatın.
+GO: tab_rec#disk | “Dosya ve diskleri kurtar”ı aç
+
+== rescue | Bozulan bir diskin kurtarma kopyası | Diskin dosyadaki kopyası, okunamayan yerler atlanarak ve durum denetimi
+Disk bozulmaya mı başladı? Önce onun bir dosyaya kopyasını alın: bu fazladan okumaları önler ve sonra kopyanın içinde dosya arayabilirsiniz.
+## Nasıl yapılır
+1. Diski seçin. Program SMART durumunu gösterir: “sağlam”, “uyarı işaretleri” veya “kötü durum”; ayrıca yeniden atanmış ve bekleyen sektör sayısını, sıcaklığı ve çalışma saatlerini.
+2. Kopyanın nereye kaydedileceğini seçin. Kopyalanan diskin boyutu kadar boş yeri olan başka bir disk gerekir. Program bunu önceden denetler ve uygun yerler önerir.
+3. İsterseniz “Kötü yerleri yeniden dene (daha yavaş)”ı açın: önce kolay okunan her şey kopyalanır, sonra sorunlu alanlar birkaç kez daha okunur.
+4. “Kopya oluştur”a basın. Okunamayan yerler atlanır ve hatırlanır. Kopyalama kesildiyse yeniden başlatın: aynı yerden devam eder.
+5. Biten kopya “Kopyada dosya ara” düğmesiyle açılabilir.
+TIP: SMART durumu her diskte yoktur: USB belleklerde ve bazı USB disklerde bulunmaz. Bu normaldir.
+GO: win:img_create | Kopya penceresini aç
+
+== surface | Diski arızalar için denetleme | Okuma hızı haritası ve SMART: bir sorunu olmadan önce öğrenin
+Denetim tüm diski okur ve her alanın hızını ölçer. Yavaş ve okunamayan yerler, yaklaşan bir arızanın ilk işaretidir. Varsayılan olarak hiçbir şey yazılmaz.
+IMG: surface_map | Disk yüzey haritası
+LEG: 1 | Disk haritası: her kare bir alandır. Renk hızı gösterir: yeşil hızlı, sarı ve turuncu yavaş, kırmızı okuma hatalarıdır.
+LEG: 2 | Disk boyunca okuma hızı grafiği: başlangıç solda, son sağda. Çukurlar kötü yerleri gösterir.
+## “Disk denetimi” penceresi
+Üstten aygıtı seçin. Pencerenin üç sekmesi vardır:
+- “Standart”: disk hakkında bilgi (model, seri numarası, kapasite, HDD/SSD/NVMe/USB türü, bölüm tablosu).
+- SMART: “SMART oku” düğmesi diskten öz tanısını ister (yönetici parolası gerekir). Öznitelikler “GOOD”, “WARNING” veya “BAD” durumunu alır.
+- “Testler”: harita, hız grafiği, denetlenecek aralık (başlangıç ve bitiş LBA), blok boyutu ile “Başlat” ve “Durdur” düğmeleri.
+## Haritadaki renkler
+Hızlı, normal, yavaş, çok yavaş, neredeyse donmuş, kritik, okuma hataları. Sayaçlar her sürede kaç bloğun okunduğunu gösterir (1 MB başına ms); kutular bu blokların günlüğe yazılmasını açar.
+## Nasıl kullanılır
+1. Bir disk seçin.
+2. “Salt okunur” kipini bırakın ve “Başlat”a basın. Denetimi istediğiniz an “Durdur” ile durdurabilirsiniz.
+3. Sonunda program şunlardan birini söyler: “Yüzey sağlam”, “Yavaş alanlar var — disk yaşlanıyor” veya “Okunamayan alanlar bulundu”. İkinci ve üçüncü durumda önemli verilerinizi yedekleyin.
+## Sorunlu yerlerle başa çıkma kipleri
+- Salt okunur: hiçbir şey yazılmaz. Her disk için uygundur.
+- Onarım (Remap): okunamayan sektörler sıfırlarla doldurulur; böylece sürücü onları yedek sektörlerle değiştirir. İçlerindeki veriler zaten kayıptır; gerisine dokunulmaz.
+- Yenileme: yavaş ve kötü alanlar yeniden okunup yazılır: okunabilen korunur, okunamayan sıfır olur.
+- Silme: bu alanlar sıfırlarla doldurulur ve verileri yok edilir. Yalnızca verisi gerekmeyen diskler için.
+WARN: Yazan kipler diski değiştirir. Program diskin tüm bölümlerinin ayrılmış olmasını ister, bir uyarı gösterir ve “Bu diskteki verilere ihtiyacım yok veya bir kopyam var” kutusunu işaretlemenizi ister. Yazma sırasında elektrik kesilirse işlenen alanın verileri kaybolabilir.
+GO: win:surface | Diski arızalar için denetle
+
+== mount | Disk kopyası aç | Bir imaj dosyasını sıradan bir disk gibi bağlayıp ihtiyacınız olan dosyaları almak
+Bir kopya dosyası (.img, .raw, .dd, .iso), sadece bakmak veya gereken dosyaları kopyalamak için sıradan bir disk gibi bağlanabilir. Salt okunur: ne kopya ne de dosyaları değişir.
+## Nasıl yapılır
+1. “Disk kopyası aç”a basın ve bir dosya seçin. Program ayrıca bilgisayarda bulduğu kopyaları da önerir.
+2. “Kopyayı aç”a basın. Bölümler salt okunur olarak bağlanır.
+3. “Klasörü aç”a basın ve gerekeni kopyalayın.
+4. Bitirince “Kopyayı ayır”a basın.
+TIP: Kopya bağlı olduğu sürece, pencereyi kapatsanız bile bağlı kalır. Aynı penceredeki “Kopyayı ayır” düğmesiyle ayırın.
+GO: win:mount | Disk kopyası aç
+
+@@ Sistem
+== cleaner | Sistem temizliği | Güvenle yer açma: geçici ve gereksiz dosyalar
+Temizlik yalnızca geçici ve gereksiz olanı siler. Kişisel dosyalar, belgeler ve uygulama ayarlarına dokunulmaz.
+IMG: cleaner | Sistem temizliği
+LEG: 1 | Ne kadar yer açılabileceği ve “Hepsini temizle” düğmesi.
+LEG: 2 | Her kategoride bir işaret: “Güvenli” veya “Geri alınamaz” ve yönetici parolasının gerekip gerekmediğine dair bir not.
+LEG: 3 | Belirli bir kategoriyi temizleyen düğme.
+## Kategoriler
+- Kullanılmayan paketler: programlar kaldırıldıktan sonra kalan kitaplıklar ve bileşenler.
+- İndirilmiş kurulum dosyaları: zaten kullanılmış kurulum programlarının (.deb) kopyaları. Gerekirse yeniden indirilir.
+- Küçük resim önbelleği: dosya yöneticilerinin küçük önizleme resimleri; yeniden oluşturulurlar.
+- Çöp Kutusu: yalnızca ana klasörünüzün Çöp Kutusu. Temizlikten sonra dosyalar geri getirilemez.
+- Snap uygulamalarının eski sürümleri: bir güncellemeden sonra önceki sürümler. Geçerli olanlara dokunulmaz.
+- Sistem günlükleri: sistemin çalışmasına dair eski kayıtlar; son 2 hafta saklanır.
+## Nasıl temizlenir
+1. “Yeniden denetle”ye basın ve boyutlara bakın.
+2. Bir kategorinin yanındaki “Temizle”ye veya “Hepsini temizle”ye basın.
+3. Onay penceresi nelerin silineceğini “geri alınamaz” ve “yönetici parolası gerekecek” notlarıyla sıralar.
+4. Onaylayın. Bittiğinde program ne kadar yer açıldığını gösterir.
+TIP: Silinmiş bir şeyi geri mi getirmeniz gerekiyor? “Kurtarma”ya bakın.
+GO: tab_clean | “Sistem temizliği”ni aç
+
+== apps | Programlar: kaldırma | Tüm programların listesi ve kalıntılar dahil düzenli kaldırma
+“Kaldırıcı” bölümünün iki sekmesi vardır: “Programlar” (kaldırıcı) ve “Çekirdekler ve kaynaklar”.
+IMG: uninstaller | Kaldırıcı
+LEG: 1 | Ada veya pakete göre arama, ada veya boyuta göre sıralama, kaynağa göre bir süzgeç (“Taşınabilir” programlar dahil) ve “Sistem paketlerini göster” anahtarı.
+LEG: 2 | Kutular: kaldırmak istediğiniz programları işaretleyin. Ne kadar yer kapladıkları görülür.
+LEG: 3 | “Kaldır” ve “Ayarlarıyla kaldır” düğmeleri.
+## İki kaldırma yolu
+- “Kaldır”: program kaldırılır, ayarları kalır. Yeniden kurarsanız her şey eskisi gibi olur.
+- “Ayarlarıyla kaldır”: program, sistem klasörlerindeki ayarlarıyla birlikte kaldırılır. Kişisel dosyalara dokunulmaz.
+## Hatalara karşı koruma
+- Kaldırmadan önce program, sistemin seçili programlarla birlikte neleri kaldıracağını denetler ve fazladan paketleri gösterir.
+- Kaldırma, Linux’un onlarsız çalışamayacağı sistem paketlerini etkileyecekse iptal edilir.
+- Denetim yapılamadıysa kaldırma güvenlik için yine iptal edilir.
+- Sistem paketleri varsayılan olarak gizlidir; gösterirseniz “Sistem” diye işaretlenir ve kaldırılamaz.
+## Kaldırmadan sonra kalıntılar
+Kaldırdıktan sonra program klasörünüzde veri (ayarlar, önbellek) bulur ve gereksiz olanı işaretleyip silmenizi önerir. Burada silinen geri yüklenemez; “Koru” hiçbir şeye dokunmaz.
+## Taşınabilir programlar
+Yalnızca bir klasörde duran taşınabilir programlar (örneğin bir AppImage) dosyaları ve kısayoluyla birlikte silinir. Geri yüklenemezler: tam liste onaydan önce gösterilir.
+GO: tab_uninst | “Kaldırıcı”yı aç
+
+== kernels | Eski çekirdekler ve güncelleme kaynakları | Gigabaytlar açın ve gereksiz üçüncü taraf kaynakları kaldırın
+Çekirdek sistemin kalbidir. Güncellemelerden sonra eski çekirdekler kalır ve gigabaytlarca yer kaplar.
+## Çekirdekler
+- Geçerli olan (sistemin açıldığı) ve en yeni olan dışındakilerin hepsini kaldırmak güvenlidir: bunlar her zaman korunur.
+- “Tüm eskileri kaldır”a (veya tek bir çekirdekte “Kaldır”a) basın ve onaylayın. Yönetici parolası gerekir. Çekirdekler işaretlidir: “Şu anda çalışıyor”, “En yeni”, “Eski”.
+- Kaldırmak için apt başka paketleri de kaldırmak isterse program güvenlik için hiçbir şeyi kaldırmaz.
+## Yazılım kaynakları
+Kaynaklar, sistemin güncellemeleri aldığı yerlerdir. Resmî sistem kaynakları korunur. Üçüncü taraf kaynaklar (PPA’lar) artık gerekmiyorsa kaldırılabilir: onlardan gelen programlar güncelleme almayı bırakır. Kaynak dosyasının bir kopyası saklanır, bu yüzden kaynak geri getirilebilir.
+GO: tab_kern | “Eski çekirdekler ve kaynaklar”ı aç
+
+== autostart | Başlangıç uygulamaları | Oturum açarken hangi programlar başlar
+Oturum açarken fazladan programlar bilgisayarın açılışını yavaşlatır. Burada onları yönetirsiniz: hiçbir şey silinmez ve kapattığınız şey yeniden açılabilir.
+IMG: autostart | Başlangıç listesi
+LEG: 1 | Anahtar: bir programın oturum açarken başlamasını açar veya kapatır.
+LEG: 2 | “Başlangıçtan kaldır” düğmesi. Programın kendisi kurulu kalır.
+## Neler yapabilirsiniz
+- Bir programı oturum açarken başlamaması için kapatmak.
+- “Program ekle” düğmesiyle bir program eklemek.
+- Bir girdiyi kaldırmak. Sistem girdileri için önceki başlatma davranışı korunur.
+- Hizmet girdileri işaretlidir: onlara dokunmamak daha iyidir.
+Değişiklikler bir sonraki oturum açışınızda geçerli olur.
+GO: tab_auto | “Başlangıç uygulamaları”nı aç
+
+== ram | RAM ve işlemler | Belleği ve işlemciyi ne kullanıyor ve fazlalıklar nasıl kapatılır
+Bilgisayar yavaşsa bu bölümü açın: hangi programların bellek ve işlemci kullandığını gösterir.
+IMG: ram | Bellek ve işlemler
+LEG: 1 | Bellek çubuğu: ne kadar RAM’in (ve takasın) kullanımda olduğu. Renk ve ipucu, bellek azsa uyarır.
+LEG: 2 | Program listesi: en ağırlar önce. Belleğe veya işlemciye göre sıralayabilir, ada göre arayabilirsiniz.
+LEG: 3 | Her işlemin yük göstergesi.
+## Bellek nasıl boşaltılır
+1. “Belleği boşalt…”a basın: program programlarınızın en ağırlarını gösterir.
+2. Gereksizleri işaretleyin ve “İşaretlileri kapat”a basın. Önce çalışmanızı kaydedin: kaydedilmemiş veriler kaybolabilir.
+3. Onaylayın. Bir program yanıt vermiyorsa zorla kapatma (“Zorla kapat”) önerilir.
+
+Tek bir programı listedeki “Kapat” düğmesiyle de kapatabilirsiniz. Arama kutusu ve “Programlarım” ile “Tüm işlemler (sistem dahil)” süzgeçleri gereken şeyi bulmaya yardım eder; “İşlemleri göster” düğmesi bir programın tüm parçalarını açar.
+## Koruma
+- Sistem işlemleri ve diğer kullanıcıların işlemleri kapatılamaz.
+- Programın kendisi ve onu başlatan şey kapatılamaz.
+- Bellek miktarı yaklaşıktır: işlemler arasında paylaşılan bellek iki kez sayılmaz.
+GO: tab_ram | “RAM ve işlemler”i aç
+
+@@ Diğer
+== history | Etkinlik günlüğü | Programın ne yaptığı ve nasıl bittiği
+Günlük ne olduğunu anlamanıza yardım eder: silmeler, temizlikler, yedekler, disk işlemleri. Program kapalıyken çalışan zamanlanmış yedekler de burada görünür.
+IMG: history | Etkinlik günlüğü
+LEG: 1 | Başarılı bir işlem.
+LEG: 2 | Bir hata: ayrıntıları görmek için satıra tıklayın.
+## Neler yapabilirsiniz
+- Girdilere bakmak ve “Tüm olaylar” ile “Yalnızca hatalar” arasında geçiş yapmak.
+- Günlüğü temizlemek: yalnızca olay geçmişi silinir; dosyalarınıza ve kopyalarınıza dokunulmaz.
+Ayrıntılı teknik iş günlüğü ~/.local/state/linux-system-suite/jobs.log içindedir: bir sorunun incelenmesi gerekirse onu eklemeniz istenebilir.
+GO: tab_history | “Etkinlik günlüğü”nü aç
+
+== settings | Bileşenler ve pencere ayarları | Başlıktaki düğmeler, eksik yardımcı programların kurulması, dil ve pencere görünümü
+Pencere başlığının sağında birkaç düğme vardır.
+## İşlem kuyruğu
+Liste simgeli düğme, şu anda hangi işlerin çalıştığını gösterir ve onları durdurmanıza izin verir. İş yoksa bunu söyler.
+## Bileşenler (dişli)
+Tam çalışma için küçük sistem yardımcı programları gerekir: parted ve e2fsprogs (bölümler ve ext4), ntfs-3g (Windows), dosfstools ve exfatprogs (USB bellekler), smartmontools (disk durumu), ddrescue ve testdisk (veri kurtarma) ve başkaları. Pencere neyin zaten kurulu olduğunu, bir bileşenin ne kadar gerekli olduğunu (“Zorunlu”, “Önerilen”, “İsteğe bağlı”) ve ne işe yaradığını gösterir. Eksikler tek bir “Eksikleri kur” düğmesiyle kurulur: yönetici parolası ve internet gerekir.
+## Pencere görünümü
+- “Alt boşluk”: bir dock veya panel pencerenin altını kapatıyorsa kaydırıcıyı oynatın. Durum çubuğunun göründüğü bir değer seçin.
+- “Pencere boyutunu sıfırla” varsayılan boyutu geri getirir.
+## Dil
+Başlıktaki dil listesi. Program sistem dilini kendisi seçer; listede yoksa İngilizce kullanılır.
+GO: tab_health | “Sistem sağlığı”nı aç
+
+== widget | Üst çubuk widget’ı | Programı açmadan diskler, yük ve işlemler
+Widget, GNOME üst çubuğunda veya Cinnamon panelinde (Linux Mint) bir simgedir. Program penceresi kapalıyken de çalışır ve sistemde hiçbir şeyi değiştirmez: yalnızca gösterir. «Bileşenler» penceresindeki (başlıktaki dişli) anahtarla açılır; yanında ayarlar düğmesi vardır.
+## Neleri gösterir
+- Üstte genel bir değerlendirme: «Her şey yolunda» ya da nelerin dikkat istediği.
+- Yuvarlak göstergeler: işlemci, bellek, sıcaklık ve pil.
+- Son dakikalardaki işlemci ve bellek yükünün grafiği.
+- Diskler: ad, kullanılan alan, sıcaklık, çalışma süresi ve SMART durumu («Sağlıklı», «Uyarılar var», «Tehlike»). Veri yoksa «Durum henüz bilinmiyor» yazar.
+- Yedekler: son yedeğin ne zaman alındığı (buluttakiler dahil). «Henüz yedek yok» şimdiye kadar hiçbir görevin çalışmadığı anlamına gelir.
+## İşlemler
+- Kopyalama, imajlar veya buluta yükleme sürerken üstte «İşlemler» bloğu belirir: kaç işlem olduğu, hangisinin çalıştığı ve yüzde kaçının tamamlandığı.
+- Bulut yedeklerinde kaç dosya kaldığı ve yaklaşık ne kadar beklemek gerektiği de görünür.
+- Her şey bitince blok kendiliğinden kaybolur.
+## Disk bildirimleri
+- Program, bir disk aşırı ısınırsa ya da durumu kötüleşirse haber verir. Yalnızca bir kez, art arda tekrar etmeden: aynı disk için sonraki hatırlatma en erken altı saat sonra gelir.
+- Disk bozulabilecekse bildirim yedek almanızı önerir.
+- Bildirimler widget ayarlarında «Disk aşırı ısınırsa veya durumu kötüleşirse bildir» maddesinden kapatılır.
+TIP: Bir disk sık aşırı ısınıyorsa havalandırmayı ve tozu kontrol edin, önemli verileri başka bir diske kopyalayın.
+
+== bugreport | Sorun bildir | Kişisel hiçbir şey paylaşmadan geliştiriciye rapor nasıl gönderilir
+Pencere başlığındaki uyarı üçgenli düğme bir sorun raporu hazırlar. Program kendi kendine hiçbir şey göndermez: hazırlanmış metinle bir GitHub sayfası açılır ve siz sitedeki düğmeye basarak gönderirsiniz.
+IMG: bugreport | Rapor penceresi
+LEG: 1 | Raporun tamamı: okuyabilir ve istediğiniz satırı silebilirsiniz.
+LEG: 2 | «Ne oldu?» alanı: kendi sözlerinizle, kişisel veri olmadan.
+LEG: 3 | Kopyalama ve dosyaya kaydetme.
+LEG: 4 | GitHub kaydı: tarayıcıda açılır, onu siz gönderirsiniz.
+## Nasıl çalışır
+1. Pencere başlığındaki «Sorun bildir» düğmesine basın.
+2. Bir saniye bekleyin: program raporu toplar ve tamamını gösterir.
+3. Metni okuyun. Herhangi bir satır silinebilir; «Ne oldu?» alanına sorunu kendi sözlerinizle yazabilirsiniz.
+4. «GitHub’da aç»a basın: tarayıcıda hazırlanmış metinle yeni bir kayıt sayfası açılır. GitHub hesabı gerekir.
+5. Metni kontrol edin ve «Submit new issue»ya basın. Göndermek istemezseniz sayfayı kapatın: hiçbir şey gönderilmez.
+## Raporda neler var
+- Program sürümü, sistemin adı ve sürümü, masaüstü, arayüz dili.
+- Kitaplık sürümleri ve eksik bileşenlerin listesi.
+- Teknik hata iletileri: ne bozuldu ve programın neresinde.
+- Başarısız işlemler için yalnızca zaman ve hata kodu; disk, klasör veya görev adı yok.
+## Raporda neler yok
+- Dosyalarınız, adları, klasörleriniz ve yedekleme görevi adları.
+- Kullanıcı adınız ve bilgisayar adı.
+- Parolalar, anahtarlar, e-posta adresleri, IP ve MAC adresleri, disk seri numaraları.
+- Web sitesi adresleri ve bulut hesapları.
+WARN: GitHub kayıtlarını herkes görür. Göndermeden önce metni okuyun ve paylaşmak istemediğiniz her şeyi silin.
+TIP: Program metni göstermeden önce kişisel verileri «<…>» gibi bir işaretle değiştirir. GitHub hesabınız yoksa «Kopyala» veya «Dosyaya kaydet»e basın ve raporu istediğiniz yolla iletin.
+
+== about | Hakkında ve güncellemeler | Sürüm, GitHub bağlantısı ve güvenli güncelleme
+«Hakkında» bölümü (soldaki listenin altında) sürümü ve programın son 14 günde bilgisayarınızda yaptıklarının grafiğini gösterir ve yazarın GitHub sayfasına bağlanır. Güncellemeler de burada denetlenir.
+IMG: about | «Hakkında» bölümü
+LEG: 1 | Program sürümü ve GitHub’a giden bir düğme.
+LEG: 2 | Grafik: program 14 günde neler yaptı. Yeşil: başarılı, kırmızı: hatalı.
+LEG: 3 | Güncellemeleri denetleme ve kurma.
+LEG: 4 | Programı kurulum sonrası durumuna döndürme.
+## Nasıl güncellenir
+1. «Hakkında»yı açıp «Güncellemeleri denetle»ye basın.
+2. Yeni sürüm varsa yenilikleri okuyup «İndir ve kur»a basın.
+3. Program dosyayı indirir ve sağlama toplamını denetler: bozuk veya değiştirilmiş dosya reddedilir.
+4. Kurulumu onaylayın, yönetici parolasını girin ve programı yeniden başlatın.
+## Neler gönderilir
+- Denetim yalnızca düğmeye bastığınızda yapılır; program kendiliğinden ağa çıkmaz.
+- İstek yalnızca GitHub’a gider ve sizinle ya da bilgisayarınızla ilgili hiçbir şey içermez.
+- Ayarlar, yedekleme görevleri ve bulut girişi güncellemede korunur.
+## Programı sıfırlama
+- «Programı sıfırla…» düğmesi ayarları, yedekleme görevlerini, zamanlamaları, kayıtlı parolaları, bulut girişini ve günlükleri siler.
+- Program onay ister ve nelerin silineceğini sıralar.
+- Yedeklerin kendisine, imajlara ve dosyalarınıza dokunulmaz; sıfırlamadan sonra program kapanır.
+WARN: Yedekler şifreliyse ve parola hiçbir yere yazılmadıysa, sıfırlamadan sonra çözülemezler. Parolaları önceden yazın.
+TIP: Bir sürümün sağlama toplamı yoksa otomatik kurulum kapalıdır: sürüm sayfasını açıp dosyayı kendiniz indirin.
+
+== faq | Sık sorulan sorular | En popüler sorulara kısa yanıtlar
+## Program parola istedi. Bu normal mi?
+Evet. Disk işlemleri, sistem dosyalarının temizliği ve paket kurulumu yönetici olarak yapılır ve sistem parolanızı standart pencerede ister. Program parolayı asla görmez ve saklamaz.
+## Bir dosya silindi ve Çöp Kutusu’nda değil. Şimdi ne olacak?
+“Kurtarma” → “Silinmiş dosyalar”ı açın. Bu diske yeni veri yazmayın ve bulunanları başka bir diske kaydedin.
+## Bir bölüm veya disk açılmıyor
+“Ne oldu?” → “Bir disk veya bölüm kayboldu ya da açılmıyor”u açın. Önce “Disk onarımı” (onayınız olmadan hiçbir şey yazmaz), sonra “Kayıp bir bölüm”.
+## Bir disk veya bölüm kopyası
+Sağlam bir disk için “Disk imajları”nı kullanın; zaten bozulmakta olan diskler için “Kurtarma kopyası”nı.
+## Program çalışırken bilgisayarı kullanabilir miyim?
+Evet. Ağır işlemler arka planda çalışır; ilerleme durum çubuğunda ve kuyruk panelinde görülür. Programın üzerinde çalıştığı diskleri çıkarmayın.
+## Program dondu veya bir şey çalışmadı
+Ayrıntılar iş günlüğüne yazılır: ~/.local/state/linux-system-suite/jobs.log; pencere donduysa yanındaki hang.log dosyasına.
+## macOS diskleri
+APFS ve HFS+ diskleri yalnızca okuma kipinde açılır: bu daha güvenilirdir. Dosyalarını macOS’un kendisinde değiştirin.
+GO: tab_wizard | “Ne oldu?”yu aç

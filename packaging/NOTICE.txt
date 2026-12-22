@@ -1,0 +1,29 @@
+Linux System Suite (by VanSerhii)
+
+License
+-------
+GNU GPL version 3 (file LICENSE) with additional terms under section 7 that require keeping the credit to the original
+author VanSerhii and the original project (file ADDITIONAL-TERMS.txt).
+
+Independence and trademarks
+---------------------------
+This program is an independent project. It is not affiliated with, sponsored by or endorsed by any of the companies,
+projects or products it mentions. All names (for example Linux, GNOME, Cinnamon, Windows, macOS, APFS, NTFS, Google Drive,
+Yandex Disk, GitHub) are trademarks or names of their respective owners. They are used only to say which systems,
+file systems and services the program can work with.
+
+Third-party software
+--------------------
+The package contains only the program's own code, texts and pictures. It does not include or copy any third-party program.
+It calls tools that the user installs separately from the distribution's repositories, each under its own license:
+rclone, smartmontools, TestDisk/PhotoRec, ntfs-3g, exfatprogs, cryptsetup and others. The window uses GTK 4, libadwaita
+and PyGObject from the system. Icons in the window come from the user's icon theme and are not bundled.
+
+Privacy
+-------
+The program collects and sends nothing by itself. A problem report or an update check happens only when the user presses
+the corresponding button.
+
+No warranty
+-----------
+The program is provided "as is", without warranty of any kind. Work with disks can destroy data: keep copies of what matters.

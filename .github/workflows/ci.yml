@@ -1,0 +1,103 @@
+# Проверка при каждом изменении: тесты на нескольких системах, сборка и установка .deb, снимки окон программы.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install ruff
+      - run: ruff check --select F,E9 app core tools run.py
+
+  tests:
+    name: Тесты (${{ matrix.image }})
+    runs-on: ubuntu-24.04
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:24.04", "ubuntu:26.04", "linuxmintd/mint22-amd64"]
+    steps:
+      - name: Установка зависимостей
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update -qq
+          apt-get install -y -qq git python3 python3-pytest util-linux
+      - uses: actions/checkout@v5
+      - name: Тесты
+        run: python3 -m pytest -q app core/tests
+
+  package:
+    name: Пакет .deb
+    needs: [lint, tests]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Сборка
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin
+          mkdir -p dist
+          OUT_DIR="$PWD/dist" tools/build_deb.sh
+          ls -la dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: deb
+          path: dist/*.deb
+
+  install:
+    name: Установка пакета (${{ matrix.image }})
+    needs: package
+    runs-on: ubuntu-24.04
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:24.04", "ubuntu:26.04", "linuxmintd/mint22-amd64"]
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: deb
+          path: dist
+      - name: Установка и проверка
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update -qq
+          apt-get install -y -qq ./dist/*.deb
+          test -x /usr/bin/linux-system-suite
+          cd /usr/lib/linux-system-suite && python3 -I -c "import sys; sys.path.insert(0,'.'); import core.disk_model, core.bootusb, core.disk_logic; print('импорт ядра: ok')"
+          apt-get remove -y -qq linux-system-suite
+          test ! -e /usr/bin/linux-system-suite
+
+  screenshots:
+    name: Снимки окон
+    needs: package
+    runs-on: ubuntu-24.04
+    # снимки — справочные: их сбой не должен краснить проверку кода
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - name: Установка
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-graphene-1.0 \
+            fonts-noto-core fonts-noto-color-emoji yaru-theme-icon adwaita-icon-theme librsvg2-common
+      - name: Снимки (русский и английский)
+        run: |
+          mkdir -p shots
+          xvfb-run -a -s "-screen 0 1600x1000x24" python3 tools/screenshots.py shots ru
+          xvfb-run -a -s "-screen 0 1600x1000x24" python3 tools/screenshots.py shots en
+          ls -la shots
+      - uses: actions/upload-artifact@v6
+        with:
+          name: screenshots
+          path: shots/*.png

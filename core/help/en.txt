@@ -1,0 +1,529 @@
+@@ Getting started
+== start | Getting started | How the program window is organized and where to find things
+This program helps you look after a computer running Linux: see where the space went, clean up, make backups, rescue deleted files and work with disks carefully. Everything is explained in plain words, and dangerous actions always need your confirmation.
+IMG: overview | The main window
+LEG: 1 | The sidebar. All sections of the program are here, grouped by meaning: “Overview”, “Disks & data”, “System”. Click a row to open a section.
+LEG: 2 | Buttons in the window header: the operation queue, “Components” (the gear) and “Window view”. More in the article “Components and window settings”.
+LEG: 3 | The interface language selector. On first launch the language follows your system language; if it is not in the list, English is used.
+LEG: 4 | The work area of the selected section.
+LEG: 5 | The status bar at the bottom: briefly says what is happening now or how the last action ended.
+## If you do not know where to start
+- Open “System health”: the program checks your computer and shows what is worth fixing.
+- If something went wrong (files disappeared, a disk will not open, space ran out), open “What happened?” and pick your situation. The program suggests what to do and in which order.
+- If you just want to tidy up, look at “System Cleaner” and “Disk Space”.
+## How dangerous actions are handled
+Anything that can change or delete data is done in three steps: you choose the action, the program shows exactly what will happen, and only after your confirmation (sometimes you have to type the disk name) does it start. More in the article “How the program protects your data”.
+TIP: Under each article of this help there are “Open” buttons: they switch to the relevant section.
+GO: tab_health | Open “System health”
+GO: tab_wizard | Open “What happened?”
+
+== basics | Disks, partitions and files in plain words | What a disk, partition, file system and image are
+To use the program with confidence it is enough to understand four words.
+IMG: concept_disk | From the physical disk to your files
+LEG: 1 | A disk is a physical device: a hard disk (HDD), a solid-state drive (SSD, NVMe), a flash drive or an external disk.
+LEG: 2 | A partition is a “compartment” of a disk. A disk can be divided into several parts: for example one for Windows, another for Linux, a third for data. The list of parts is kept in the partition table (GPT or MBR).
+LEG: 3 | A file system is the way a partition stores files: NTFS (Windows), ext4 (Linux), FAT32 and exFAT (flash drives), APFS and HFS+ (macOS). A partition without a file system is considered empty.
+LEG: 4 | Folders and files are what you see in the file manager.
+## Useful words
+- To mount a partition means to make its contents available as a folder. To unmount means to safely “release” the disk so that it can be removed or changed.
+- A disk image is an exact copy of a disk or partition in a single file (.img). Later you can bring everything back from the image.
+- A backup is a copy of your folders on another disk, with version history.
+- SMART is a disk’s built-in self-monitoring: it reports wear and faults.
+- The system disk is the one Linux is installed on. The program protects it from dangerous operations.
+## Rules worth remembering
+- A copy on the same disk will not help if the disk fails. Keep copies on another disk or a flash drive.
+- If a file was deleted, do not write new data to that disk: the remains of deleted data may be overwritten.
+- Linux opens macOS disks (APFS, HFS+) read-only: it is only safe to change them in macOS itself.
+
+== safety | How the program protects your data | Confirmations, the Trash, copies of service data and system protection
+The program is designed so that mistakes are hard to make.
+IMG: safety | Four protections
+LEG: 1 | Confirmation before every dangerous action. The window says what will happen and what will be lost. For the most dangerous actions (formatting, deleting a partition) you must type the partition name or tick “I understand…”.
+LEG: 2 | The Trash instead of deleting. Files you remove in “Largest files”, “Duplicates” and the analyzer go to the Trash and can be brought back. Files are only deleted for good when you empty the Trash yourself.
+LEG: 3 | Copies before changes. Before editing the partition table the program saves a copy of it to ~/partition_backups, and before repairing a disk it saves a copy of the service data to /var/backups/linux-system-suite/. Any partition change can be rolled back.
+LEG: 4 | Protection of what matters. System folders, the system disk and currently mounted partitions are protected: the program refuses to delete or change them and explains why.
+## Also
+- Disk operations are queued first and you see how the disk map will change. Until you press “Apply”, nothing on the disk changes.
+- When the program only reads a disk (searching for deleted files, surface check, disk copy), it writes nothing to it.
+- Everything the program does as administrator asks for your password through the standard system window.
+- Every action is written to the log: see “Activity log”.
+WARN: No program can guarantee that data will come back. Always keep important data in a backup on another disk.
+GO: tab_backup | Open “Backups”
+GO: tab_history | Open “Activity log”
+
+@@ Overview
+== health | System health | A quick check of the computer: space, memory, junk, kernels, startup apps
+This section opens first. It needs no administrator password and changes nothing — it only looks and advises.
+IMG: health | The “System health” section
+LEG: 1 | The overall grade: “Excellent”, “Good”, “Could be better” or “Needs attention”, and a short summary of the check.
+LEG: 2 | Tiles: processor load, memory in use and free space on the system disk, and how long the computer has been running.
+LEG: 3 | The live monitor: a graph of processor and memory load over the last minute and a half. It updates by itself.
+LEG: 4 | Checks: free space, memory, junk, old kernels, startup apps, whether a reboot is needed. Each check has its own mark: “OK”, “For your info”, “Attention” or “Problem”, and an “Open” button that leads to the right section.
+## What is checked
+- Free space on the system disk: if the disk is almost full, the system may become unstable.
+- Memory: whether enough is free.
+- Junk: how much space cleaning can free.
+- Old Linux kernels: extra versions that take up gigabytes.
+- Startup apps: too many programs at login slow the start down.
+- Reboot: sometimes needed after updates.
+- Disk condition: SMART and the surface check need a password, so they are started separately (the “Recovery” section).
+TIP: Press “Check again” after you have cleaned up or closed something, and the grade updates.
+GO: tab_health | Open “System health”
+
+== wizard | What happened? | A helper: pick your situation in plain words
+If you do not know which tool you need, describe the problem in your own words. The wizard offers a step-by-step plan and buttons to jump to the right place.
+IMG: wizard | The “What happened?” wizard
+LEG: 1 | The search box: type, for example, “deleted photo” or “slow”. Matching situations move to the top.
+LEG: 2 | Situation cards: “Running out of disk space”, “I deleted files by accident”, “The computer is slow”, “I am worried about my disk”, “I want to protect my files”, “I am replacing my disk or moving to a new one”, “A disk or partition disappeared or will not open”, “Something broke after an update”, “I have a disk image and want to look inside”, “Just check that everything is fine”.
+## How to use it
+1. Choose a card or find it with the search.
+2. Read the warning (if there is one) and the order of steps.
+3. Press “Open” next to each step: the program goes to the right section itself.
+TIP: Go through the steps in order and stop as soon as the problem is solved.
+GO: tab_wizard | Open “What happened?”
+
+@@ Disks & data
+== space | Where did the space go | The analyzer: folders and disks, heaviest on top
+The “Disk Space” section has three tabs: “Folders & disks”, “Largest files” and “Duplicates”. The first shows what takes space; the other two help free it.
+IMG: space_folders | The disk analyzer
+LEG: 1 | Choosing a disk or folder. Your home folder, the system disk and other connected disks are shown (with a “read-only” label for macOS disks). Press “Explore”.
+LEG: 2 | The list of folders with coloured bars: the heaviest are on top. Click a folder to go into it, “Up” to go back.
+## What you can do
+- Go into folders and see what takes space in them. The analysis changes nothing.
+- Open a folder or show it in the file manager.
+- Send an unneeded folder or file to the Trash: the program shows the size first and asks for confirmation.
+- Find large files right in the chosen folder (the “Find large files here” button).
+- Open the results in a separate window to compare with another disk.
+- Click an unmounted partition to mount it read-only and see what is inside.
+## What is protected
+The program does not allow deleting system folders, your whole home folder, disk mount points and read-only disks. Labels help you understand what is where: “System — do not delete”, “App settings”, “Cache — safe to clean”.
+GO: tab_disk | Open “Folders & disks”
+
+== large | Large files and duplicates | We find heavy and identical files and send the extras to the Trash
+Both tabs work the same way: choose a place, start the search, tick the extras and send them to the Trash.
+IMG: file_lists | A list of found files
+LEG: 1 | Checkboxes on the left: tick the files you want to remove.
+LEG: 2 | The total: how many files are ticked and how much space will be freed.
+LEG: 3 | Action buttons: “Move…” (for large files only) and “To Trash”.
+## Large files
+1. Choose where to search: the home folder or any disk or folder.
+2. Set the size “from” and press “Scan”. A running search can be stopped.
+3. The result can be filtered by category: virtual machine images, ISO, archives, packages, files older than 6 months.
+4. Tick what you need and press “To Trash” or “Move…”: the files move to another disk and disappear from the old place.
+## Duplicates
+The program compares files by content, not by name. Identical files are collected into groups.
+1. Choose a place and a file type: all, photos, video, music, documents or archives.
+2. Press “Search”. The search runs in three stages: looking through files, comparing, and checking for an exact match.
+3. Press “Tick extras”, choosing which copies to keep: the oldest or the newest. Or tick by hand.
+4. Press “To Trash”.
+WARN: At least one copy always stays in each group: the program will not let you tick them all. Hidden folders and files (with a dot at the start of the name) are not checked.
+TIP: Files can always be brought back from the Trash until you empty it (the “Recovery” section).
+GO: tab_large | Open “Largest files”
+GO: tab_dups | Open “Duplicates”
+
+== diskmgr | Disk Manager | The disk map and partition operations
+Disk Manager shows all disks and partitions and lets you resize, create, format and delete them. It is designed so that it is hard to cause harm by accident.
+IMG: disk_map | Disk Manager
+LEG: 1 | The disk map: each coloured block is a partition, a dashed frame is free space. The selected partition has a white outline. The colour shows the type (system/EFI, data, macOS), and the filter above the map can show only Linux, only Windows or only macOS.
+LEG: 2 | Details of the selected partition: name, file system, size, how much is used, where it is mounted.
+LEG: 3 | Operation buttons. Those unavailable for this partition are grey.
+LEG: 4 | The queue bar: how many operations are waiting, the buttons “Apply”, “Cancel queue” and “Backup / Rollback”.
+## What you can do
+- Resize: shrink or grow a partition together with its data (ext4, NTFS).
+- Merge two neighbouring partitions into one (the second partition is deleted).
+- Split a partition into two. The first keeps the data.
+- Move a partition to another free space.
+- Clone a partition to another partition.
+- Create a new partition in free space and choose a file system and a label.
+- Format a partition. All data on it will be destroyed.
+- Delete a partition or wipe it (“Wipe”: file system signatures and the first 64 MiB are filled with zeros).
+- Change the label (name) of a partition.
+- Mount a partition to a chosen folder (until reboot) and browse files. macOS disks open for viewing only.
+- Check the file system for errors and optimize an SSD (TRIM).
+- Hide or show a partition, make a partition active (MBR tables only), convert the table GPT ↔ MBR.
+## What is protected
+- System partitions and the disk with the running system are marked “system (operations blocked)”.
+- A mounted partition cannot be changed: press “Unmount” first.
+- Formatting, deleting and wiping need you to type the partition name.
+- If the disk list changes (for example a flash drive is inserted), the program offers to refresh the map and clears operations that were not applied, so that it never works with stale data.
+WARN: After resizing NTFS, Windows may check the disk on first boot. This is normal. Before serious operations make a backup of important data.
+GO: tab_diskmgr | Open “Disk Manager”
+
+== queue | Operation queue and rollback | How changes are applied and how to bring back the partition table
+Partition operations are not executed at once: they line up in a queue, and you see the result in advance.
+IMG: op_queue | The operation queue
+LEG: 1 | A comparison of “how it is now” and “how it will be after applying”. This shows how the disk map will change.
+LEG: 2 | The queue steps in order. They run from top to bottom; at the first error the queue stops and the following steps do not run.
+LEG: 3 | “Cancel queue” clears everything, “Apply” starts it. Until then the disk is untouched.
+## How it works
+1. Choose a partition and an operation, fill in the parameters. The operation goes into the queue (“Queued: N”).
+2. Add more operations if needed. The “Undo the last operation” button removes the last one.
+3. Press “Apply”. The program shows the list of steps and saves a copy of the partition table.
+4. Wait for completion. Progress is visible in the status bar and in the queue panel in the window header; a job can be stopped.
+## Rollback
+The “Backup / Rollback” button shows snapshots of partition tables: they are made automatically on every “Apply” and before creating and deleting partitions, and manually with the “Create snapshot” button.
+- Rollback brings back only the partition table, not the contents of file systems. If a partition was resized after the snapshot, the partition boundary and the file system size may not match.
+- Before rolling back, the program saves the current table.
+- To confirm a rollback you have to type the word ROLLBACK.
+- A rollback does not run while the disk has mounted partitions: unmount them first. If the disk turns out to be a different one, the rollback is cancelled.
+GO: tab_diskmgr | Open “Disk Manager”
+
+== backup | Backups | Copies of folders to another disk with version history and a schedule
+A backup is the best protection against losing files. The program keeps several versions, and each new one copies only what changed, so little space is needed.
+IMG: backup | Backup jobs
+LEG: 1 | A job: name, what is copied and where. The “Create job…” button adds a new one.
+LEG: 2 | Job buttons: “Back up now”, “Versions and restore”, “Edit”, “Delete job”. Only the job is deleted; copies already made stay on the disk.
+LEG: 3 | Versions: each row is the state of your folders at a certain moment.
+LEG: 4 | Restoring: you can open a version and bring back one file or folder, or bring back the whole version.
+## How to create a job
+1. Press “Create job…” and give it a name.
+2. Add the folders to be saved.
+3. Choose a folder on another disk or flash drive to put copies in.
+4. Set how many versions to keep. When there are more versions, the oldest are deleted; the latest version is never deleted.
+5. If needed, enter what not to copy: for example *.tmp, cache, Trash.
+6. Choose a schedule: off, every day, every week or your own (one-time, every N days, monthly).
+## How the schedule works
+The backup runs by itself even when the program is closed (through a systemd user timer). If the computer was off at that time, the backup is made the next time it is turned on. When it finishes you get a notification, and the entry goes to the “Activity log”.
+WARN: If the program’s path changes (for example you move its folder), recreate the schedule: timers remember where the program is.
+## Versions and restore
+- Open “Versions and restore”, choose a version and find the file you need.
+- Press “Restore…” next to a file or folder, or bring back the whole version to a place you choose. Files that already exist are not overwritten.
+- “Verify” compares the copy with its description and tells you whether it is damaged.
+- An old version can be deleted: files needed by other versions are kept.
+WARN: Copies on the same disk as the source folders will not help if the disk breaks. The program warns about this and suggests choosing another disk.
+## Compression and password
+A job can use compression (documents take less space) and password protection: then neither the file contents nor the file list can be read without the password (AES-256). Folder and file names stay visible. Compressed and encrypted backups open only through this program, not in a file manager. For scheduled backups turn on “Remember the password”: it is kept in a file only your account can read.
+WARN: A forgotten password cannot be recovered, and the backups cannot be read without it. Keep the password somewhere safe. If you change the compression or the password mode, the next backup is saved in full.
+## Copy to the cloud
+- In the job turn on “Also send the backup to the cloud” and connect an account: Google Drive, Yandex Disk, MEGA or your own FTP/SFTP server. The rclone program is needed: the “Components” window installs it, or run sudo apt install rclone.
+- Encryption is on by default: the cloud sees only encrypted files and names. The password is kept on your computer in a file only your account can read, so scheduled backups can run by themselves.
+- The “Cloud only” switch does not copy to a local disk: the backup goes straight to the cloud.
+- Only new and changed files are sent; earlier versions of changed files go to the versions folder. The first run is always long because everything is sent. Google Drive has a limit: it accepts only 2–3 new files per second, so many small files, such as screenshots, go slowly even on a fast connection. One large video goes fast. This is a limit of Google itself.
+- Use the “From the cloud…” button to bring files back: they are downloaded into a new folder and your current files are not replaced. The progress bar shows files left, time left and speed.
+WARN: A forgotten cloud backup password cannot be recovered: without it the files in the cloud cannot be read.
+GO: tab_backup | Open “Backups”
+
+== images | Disk images and cloning | An exact copy of a disk in a file, restoring from an image and copying disk to disk
+These tools are in the “Backups” section (the “Disk images” block: the buttons “Create disk image…”, “Restore image…”, “Clone disk…” and “Open a disk copy…”) and in the “What happened?” wizard.
+## Three actions
+- Create an image: a disk or partition is saved to a file. You can turn on compression (less space, a little slower). The source disk is only read.
+- Restore an image: the image is written to the chosen disk or partition. Everything that was there is replaced. The image is checked first, and after writing the data is read back and compared.
+- Clone a disk: copies one disk (for example a flash drive) onto another byte by byte. Data on the target disk is replaced.
+## Safety measures
+- Writing is only possible to an unmounted device. The disk with the running system, mounted partitions and “source = target” are forbidden.
+- The target device must not be smaller than the source.
+- Existing images are never overwritten: choose another file name.
+- To write you must confirm that you understand that the data on the target device will be destroyed. The window shows what is on the device now.
+## Images in the cloud
+- After creating an image press “Upload image to the cloud…”; in “Restore image” mode the “From the cloud…” button downloads an image back.
+- Images are big: uploading and downloading can take hours. The progress bar shows time left and speed.
+- The image password is not saved, so write it down. Existing files are not overwritten when downloading.
+TIP: For a disk that is already failing, do not use this tool but the “Rescue copy” in the “Recovery” section: it skips unreadable spots.
+GO: win:img_create | Create image
+GO: win:img_restore | Restore image
+GO: win:img_clone | Clone disk
+
+@@ Recovery
+== recovery | Recovery: what to choose | The Trash, deleted files, a missing partition, repair and rescuing a disk
+The “Recovery” section brings together all rescue tools. Choose by situation.
+IMG: recovery_flow | Which tool to choose
+LEG: 1 | A file was deleted: see “Trash”, then “Deleted files”.
+LEG: 2 | A disk or partition disappeared or will not open: “A missing partition or disk”, “Disk won’t open — repair it”.
+LEG: 3 | The disk is noisy, slow or failing: “Check the disk for faults”, then “Rescue copy”.
+LEG: 4 | You have an image (.img) and need files from it: “Open a disk copy”.
+## The main rule
+If your data matters, do not write anything to the problem disk. All search tools of the program only read the disk and save what they find to another disk.
+WARN: If the disk is failing (clicking, disappearing, very slow), start with the “Rescue copy”: every repeated read can finish the disk off.
+GO: tab_rec | Open “Recovery”
+
+== trash | Trash: get deleted files back | Restore a file to its old place or delete it for good
+The first place to look if a file has disappeared. Here is everything you sent to the Trash in your home folder (including from other sections of the program).
+## What you can do
+1. Find the file: the search works on the name and on the folder the file was deleted from.
+2. Press “Restore”: the file returns to its old place.
+3. Or press “Delete forever” or “Empty Trash”. Such files cannot be brought back.
+## What you need to know
+- Only what is still in the Trash can be restored.
+- If the file used to be in a system folder, the program will not put it back there itself: open the Trash and move it by hand.
+- If the file is no longer in the Trash, refresh the list.
+GO: tab_rec#trash | Open the Trash
+
+== deleted | Deleted files | Searching for files deleted past the Trash or lost after formatting
+If a file was deleted past the Trash (or the disk was formatted), its remains may still be on the disk until something new is written over them.
+## How to search
+1. Press “Deleted files”. Choose what to check: a disk partition, a whole disk or an image file.
+2. Tick the file types: photos, video, music, documents, archives, other.
+3. Choose the method: “Deleted only (fast)” searches the place the system considers free, “Whole partition (slow)” checks everything, including areas under existing files, and can take many hours. For NTFS disks there is the mode “Deleted NTFS files — with names”: files come back with their old names and dates.
+4. Choose a folder for the results. It must be on another disk: if the folder is on the partition being checked, what is found would overwrite what can still be saved. The program does not let you choose such a folder.
+5. Press “Start search”. Progress is visible in the window: found files appear in the folder as they are found, and the search can be stopped.
+## Viewing the results
+In the “Found files” window tick what you need and press “Restore selected”. Photos can be previewed on the right. The results can be filtered by type and by name; damaged files are hidden by default and can be shown. The selected files move to the “Restored” folder. The rest can be deleted with the “Delete leftovers” button.
+TIP: Do not restore files to the same partition you are searching, and do not install new programs on that disk until recovery is finished.
+GO: tab_rec#disk | Open “Rescue files and disks”
+
+== parts | A missing partition or disk | Searching for lost partitions and putting them back into the table
+Sometimes a partition “vanishes”, becomes “unallocated”, or a disk stops opening after a partition table failure. The data inside is often intact.
+## How to search
+1. Choose a disk.
+2. Choose the method: the normal search is fast, “Thorough search of the whole disk” checks every megabyte and on a large disk can take up to an hour.
+3. Press “Search for partitions”. The program looks for the starts of file systems (NTFS, FAT, exFAT, ext, XFS, btrfs, APFS, HFS+) and uses them to determine the exact size of the partition.
+## Results
+- “Lost”: the partition is not in the table and can be brought back.
+- “Already in table”: everything is in place, nothing to restore.
+- “Conflict”: overlaps an existing partition; most likely a remnant of an old one.
+- Click a found partition to see what is in it. For this the partition is mounted read-only and unmounted right away.
+- Tick the ones you need and press “Restore partitions”. The program shows a “before / after” comparison and saves a copy of the table. The contents of the partitions do not change and nothing is formatted.
+GO: tab_rec#disk | Open “Rescue files and disks”
+
+== fix | Disk repair | Checking and fixing the GPT partition table, the NTFS boot sector and the ext superblock
+If a disk will not open or a file system is damaged, start here. The check writes nothing to the disk.
+## What is checked
+- The GPT partition table: the primary and backup copies of the table. If one is damaged, it can be restored from the other.
+- NTFS: whether the system is marked “dirty” (Windows was not shut down properly), whether fast startup or hibernation is on, whether the boot sector is intact.
+- ext2/3/4: whether the primary superblock is intact and whether there are errors in the file system.
+## How to use
+1. Choose a disk and press “Check disk”.
+2. For each problem there is a mark “OK”, “Problem” or “Note” and an explanation.
+3. Press “Fix” next to a problem and confirm. Before the fix the program saves a copy of the service data to /var/backups/linux-system-suite/. After the fix the check runs again.
+## Limitations
+- A mounted partition cannot be checked: unmount it in Disk Manager first.
+- If the disk is failing, make a rescue copy first.
+- If Windows is hibernated or in fast startup, writing to such a disk is dangerous. Turn off fast startup and shut Windows down completely.
+GO: tab_rec#disk | Open “Rescue files and disks”
+
+== rescue | Rescue copy of a failing disk | A copy of the disk in a file, skipping unreadable spots, and a health check
+Has the disk started failing? First take a copy of it in a file: this avoids extra reads, and you can search for files in the copy afterwards.
+## How to do it
+1. Choose the disk. The program shows its SMART condition: “healthy”, “warning signs” or “bad condition”, as well as the number of reallocated and pending sectors, the temperature and the hours of operation.
+2. Choose where to save the copy. You need another disk with free space at least the size of the one being copied. The program checks this in advance and suggests suitable places.
+3. If you like, turn on “Retry bad spots (slower)”: everything easy to read is copied first, then the problem areas are read several more times.
+4. Press “Create copy”. Unreadable spots are skipped and remembered. If copying was interrupted, start again: it continues from the same place.
+5. The finished copy can be opened with the “Search files in the copy” button.
+TIP: SMART status is not available for every disk: flash drives and some USB disks have none. This is normal.
+GO: win:img_create | Open the copy window
+
+== surface | Disk check for faults | A map of read speed and SMART: learn about a problem before it happens
+The check reads the whole disk and measures the speed of each area. Slow and unreadable spots are the first sign of an approaching failure. By default nothing is written.
+IMG: surface_map | The disk surface map
+LEG: 1 | The disk map: each square is an area. The colour shows speed: green is fast, yellow and orange are slow, red is read errors.
+LEG: 2 | A graph of read speed along the disk: the start on the left, the end on the right. Dips show bad spots.
+## The “Disk check” window
+Choose the device at the top. The window has three tabs:
+- “Standard”: information about the disk (model, serial number, capacity, type HDD/SSD/NVMe/USB, partition table).
+- SMART: the “Read SMART” button asks the disk for its self-diagnosis (an administrator password is needed). Attributes get the status “GOOD”, “WARNING” or “BAD”.
+- “Tests”: the map, the speed graph, the range to check (start and end LBA), the block size and the “Start” and “Stop” buttons.
+## Colours on the map
+Fast, normal, slow, very slow, nearly hung, critical, read errors. The counters show how many blocks were read in each time (ms per 1 MB); the checkboxes turn on logging of such blocks.
+## How to use
+1. Choose a disk.
+2. Leave the mode “Read only” and press “Start”. You can stop the check at any moment with “Stop”.
+3. At the end the program says: “Surface is fine”, “There are slow areas — the disk is ageing” or “Unreadable areas found”. In the second and third cases back up your important data.
+## Modes for dealing with problem spots
+- Read only: nothing is written. Suitable for any disk.
+- Repair (Remap): unreadable sectors are filled with zeros so that the drive replaces them with spare ones. The data in them is already lost; the rest is not touched.
+- Refresh: slow and bad areas are read and written again: what is readable is kept, what is unreadable becomes zeros.
+- Erase: such areas are filled with zeros and their data is destroyed. Only for disks whose data is not needed.
+WARN: Modes that write change the disk. The program requires all partitions of the disk to be unmounted, shows a warning and asks you to tick “I do not need the data on this disk or I have a copy”. A power loss during writing can lose the data of the area being processed.
+GO: win:surface | Check the disk for faults
+
+== mount | Open a disk copy | Attach an image file as an ordinary disk and take the files you need
+A copy file (.img, .raw, .dd, .iso) can be attached as an ordinary disk so that you can simply look at it or copy the files you need. Read-only: neither the copy nor its files will change.
+## How to do it
+1. Press “Open a disk copy” and choose a file. The program also offers copies it found on the computer.
+2. Press “Open copy”. The partitions are attached read-only.
+3. Press “Open folder” and copy what you need.
+4. When you are done, press “Detach copy”.
+TIP: While the copy is attached, it stays attached even if you close the window. Detach it with the “Detach copy” button in the same window.
+GO: win:mount | Open a disk copy
+
+@@ System
+== cleaner | System Cleaner | Safely free space: temporary and unneeded files
+Cleaning deletes only temporary and unneeded things. Personal files, documents and app settings are not touched.
+IMG: cleaner | System Cleaner
+LEG: 1 | How much space can be freed and the “Clean everything” button.
+LEG: 2 | A mark on each category: “Safe” or “Cannot be undone”, and a note whether the administrator password is needed.
+LEG: 3 | The button that cleans one particular category.
+## Categories
+- Unused packages: libraries and components left after removing programs.
+- Downloaded installer files: copies of installers (.deb) that have already been used. They are downloaded again if needed.
+- Thumbnail cache: small preview pictures from file managers; they are recreated.
+- Trash: only the Trash of your home folder. After cleaning, files cannot be brought back.
+- Old Snap app versions: previous versions after an update. Current ones are not touched.
+- System logs: old records of how the system ran; the last 2 weeks are kept.
+## How to clean
+1. Press “Check again” and look at the sizes.
+2. Press “Clean” next to a category or “Clean everything”.
+3. The confirmation window lists what will be deleted, with notes “cannot be undone” and “the administrator password will be needed”.
+4. Confirm. When it is done the program shows how much space was freed.
+TIP: Need to bring back something deleted? Look at “Recovery”.
+GO: tab_clean | Open “System Cleaner”
+
+== apps | Programs: uninstalling | A list of all programs and tidy removal, including leftovers
+The “Uninstaller” section has two tabs: “Programs” (the uninstaller) and “Kernels & sources”.
+IMG: uninstaller | The uninstaller
+LEG: 1 | Search by name or package, sorting by name or size, a filter by source (including “Portable” programs) and the “Show system packages” switch.
+LEG: 2 | Checkboxes: tick the programs you want to remove. You can see how much space they take.
+LEG: 3 | The “Remove” and “Remove with settings” buttons.
+## Two ways of removing
+- “Remove”: the program is removed and its settings stay. If you install it again, everything will be as before.
+- “Remove with settings”: the program is removed together with its settings from system folders. Personal files are not touched.
+## Protection from mistakes
+- Before removing, the program checks what the system will remove together with the chosen programs and shows the extra packages.
+- If removal would affect system packages Linux cannot work without, it is cancelled.
+- If the check could not be done, removal is also cancelled for safety.
+- System packages are hidden by default; if you show them, they are marked “System” and cannot be removed.
+## Leftovers after removal
+After removal the program finds data in your folder (settings, cache) and offers to tick what is not needed and delete it. What is deleted here cannot be restored; “Keep” touches nothing.
+## Portable programs
+Portable programs that simply live in a folder (for example an AppImage) are deleted together with their files and shortcut. They cannot be restored: the full list is shown before you confirm.
+GO: tab_uninst | Open “Uninstaller”
+
+== kernels | Old kernels and update sources | Free gigabytes and remove unneeded third-party sources
+The kernel is the heart of the system. After updates old kernels stay and take up gigabytes.
+## Kernels
+- It is safe to remove all except the current one (the one the system booted from) and the newest: they are always kept.
+- Press “Remove all old” (or “Remove” on one kernel) and confirm. An administrator password is needed. Kernels are marked: “Running now”, “Newest”, “Old”.
+- If, to remove, apt wants to remove other packages as well, the program removes nothing, for safety.
+## Software sources
+Sources are where the system gets updates from. Official system sources are protected. Third-party sources (PPAs) can be removed if they are no longer needed: programs from them will stop getting updates. A copy of the source file is kept, so the source can be brought back.
+GO: tab_kern | Open “Kernels & sources”
+
+== autostart | Startup apps | Which programs start when you log in
+Extra programs at login slow the computer’s start. Here you manage them: nothing is deleted, and what you switched off can be switched back on.
+IMG: autostart | The startup list
+LEG: 1 | The switch: turns a program’s start at login on or off.
+LEG: 2 | The “Remove from startup” button. The program itself stays installed.
+## What you can do
+- Switch a program off so that it does not start at login.
+- Add a program with the “Add program” button.
+- Remove an entry. For system entries the previous start behaviour remains.
+- Service entries are marked: it is better not to touch them.
+Changes take effect the next time you log in.
+GO: tab_auto | Open “Startup Apps”
+
+== ram | RAM and processes | What uses memory and processor, and how to close extras
+If the computer is slow, open this section: it shows which programs use memory and processor.
+IMG: ram | Memory and processes
+LEG: 1 | The memory bar: how much RAM (and swap) is in use. The colour and the hint warn you if memory is low.
+LEG: 2 | The list of programs: the heaviest first. You can sort by memory or by processor and search by name.
+LEG: 3 | The load indicator of each process.
+## How to free memory
+1. Press “Free up memory…”: the program shows the heaviest of your programs.
+2. Tick the unneeded ones and press “Close ticked”. Save your work first: unsaved data may be lost.
+3. Confirm. If a program does not respond, forced closing (“Force close”) is offered.
+
+You can also close one program with the “Close” button in the list. The search box and the filters “My programs” and “All processes (incl. system)” help you find what you need; the “Show processes” button expands all parts of a program.
+## Protection
+- System processes and processes of other users cannot be closed.
+- The program itself and what launched it cannot be closed.
+- The memory amount is approximate: memory shared between processes is not counted twice.
+GO: tab_ram | Open “RAM & Processes”
+
+== history | Activity log | What the program did and how it ended
+The log helps you understand what happened: deletions, cleanups, backups, disk operations. Scheduled backups that ran while the program was closed also appear here.
+IMG: history | The activity log
+LEG: 1 | A successful action.
+LEG: 2 | An error: click the row to see details.
+## What you can do
+- View the entries and switch between “All events” and “Errors only”.
+- Clear the log: only the event history is deleted, your files and copies are not touched.
+The detailed technical job log is kept in ~/.local/state/linux-system-suite/jobs.log: you may be asked to attach it if a problem needs investigating.
+GO: tab_history | Open “Activity log”
+
+@@ More
+== settings | Components and window settings | Header buttons, installing missing utilities, language and window view
+There are several buttons on the right of the window header.
+## Operation queue
+The button with a list shows which jobs are running now and lets you stop them. When there are no jobs, it says so.
+## Components (the gear)
+For full operation small system utilities are needed: parted and e2fsprogs (partitions and ext4), ntfs-3g (Windows), dosfstools and exfatprogs (flash drives), smartmontools (disk health), ddrescue and testdisk (data rescue) and others. The window shows what is already installed, how needed a component is (“Required”, “Recommended”, “Optional”) and what it is for. Missing ones are installed with one button, “Install missing”: you will need the administrator password and internet.
+## Window view
+- “Bottom margin”: move the slider if a dock or panel covers the bottom of the window. Choose a value at which the status bar is visible.
+- “Reset window size” brings back the default size.
+## Language
+The language list in the header. The program picks the system language by itself; if it is not in the list, English is used.
+GO: tab_health | Open “System health”
+
+== widget | Top bar widget | Disks, load and operations without opening the program
+The widget is an icon in the GNOME top bar or the Cinnamon panel (Linux Mint). It works even when the program window is closed and changes nothing in the system: it only shows information. Turn it on with the switch in the “Components” window (the gear in the window header); the settings button is next to it.
+## What it shows
+- An overall verdict at the top: “All good” or what needs attention.
+- Round gauges: processor, memory, temperature and battery.
+- A graph of processor and memory load over the last minutes.
+- Disks: name, used space, temperature, power-on time and SMART condition (“Healthy”, “Has warnings”, “Dangerous”). If there is no data it says “Health not known yet”.
+- Backups: when the last backup was made (cloud ones included). “No backups yet” means no job has run so far.
+## Operations
+- While copying, images or a cloud upload are running, an “Operations” block appears at the top: how many operations, which one is running and how many percent are done.
+- For cloud backups you also see how many files are left and roughly how long to wait.
+- When everything is finished the block disappears by itself.
+## Disk notifications
+- The program tells you if a disk overheats or its condition gets worse. Once, without repeats in a row: the next reminder about the same disk comes no sooner than six hours later.
+- If a disk may fail, the notification advises you to make a backup.
+- Notifications are turned off in the widget settings, the item “Notify me if a disk overheats or its condition gets worse”.
+TIP: If a disk overheats often, check the ventilation and dust, and copy important data to another disk.
+
+== bugreport | Report a problem | How to send the developer a report without revealing anything personal
+The button with a warning triangle in the window header prepares a problem report. The program sends nothing anywhere by itself: a GitHub page opens with the prepared text, and you send it by pressing the button on the website.
+IMG: bugreport | The report window
+LEG: 1 | The whole report: you can read it and erase any line.
+LEG: 2 | The “What happened?” field: in your own words, without personal data.
+LEG: 3 | Copying the report and saving it to a file.
+LEG: 4 | The GitHub issue: it opens in your browser and you send it yourself.
+## How it works
+1. Press “Report a problem” in the window header.
+2. Wait a second: the program collects the report and shows it in full.
+3. Read the text. Any line can be erased, and in the “What happened?” field you can describe the problem in your own words.
+4. Press “Open on GitHub”: a new-issue page with the prepared text opens in your browser. A GitHub account is required.
+5. Check the text and press “Submit new issue”. If you do not want to send it, just close the page: nothing is sent.
+## What the report contains
+- Program version, system name and version, desktop, interface language.
+- Library versions and the list of missing components.
+- Technical error messages: what broke and where in the program.
+- For failed operations only the time and error code, without names of disks, folders or jobs.
+## What the report does not contain
+- Your files, their names, folders and backup job names.
+- Your user name and computer name.
+- Passwords, keys, email addresses, IP and MAC addresses, disk serial numbers.
+- Website addresses and cloud accounts.
+WARN: Issues on GitHub are visible to everyone. Before sending, read the text and erase anything you do not want to share.
+TIP: Before showing the text, the program replaces personal data with a mark like “<…>”. If you have no GitHub account, press “Copy” or “Save to a file” and pass the report on in any way you like.
+
+== about | About and updates | Version, GitHub link and safe updating
+The “About” section (at the bottom of the list on the left) shows the version and a chart of what the program did on your computer in the last 14 days and links to the author’s GitHub page. Updates are checked there too.
+IMG: about | The “About” section
+LEG: 1 | Program version and a button linking to GitHub.
+LEG: 2 | Chart: what the program did over 14 days. Green: succeeded, red: failed.
+LEG: 3 | Checking for and installing updates.
+LEG: 4 | Resetting the program to its after-installation state.
+## How to update
+1. Open “About” and press “Check for updates”.
+2. If a new version exists, read what is new and press “Download and install”.
+3. The program downloads the file and checks its checksum: a damaged or tampered file is rejected.
+4. Confirm the installation, enter the administrator password, then restart the program.
+## What is sent
+- Checking happens only when you press the button; the program does not go online by itself.
+- The request goes only to GitHub and contains nothing about you or your computer.
+- Settings, backup jobs and cloud sign-in are kept during an update.
+## Resetting the program
+- The “Reset the program…” button removes settings, backup jobs, schedules, remembered passwords, cloud sign-in and logs.
+- The program asks for confirmation and lists what will be removed.
+- The backups themselves, images and your files are not touched; the program closes after the reset.
+WARN: If backups are encrypted and the password is not written down anywhere, they cannot be decrypted after a reset. Write the passwords down beforehand.
+TIP: If a release has no checksum, automatic installation is disabled: open the release page and download the file yourself.
+
+== faq | Frequently asked questions | Short answers to the most popular questions
+## The program asked for a password. Is that normal?
+Yes. Disk operations, cleaning system files and installing packages are done as administrator, and the system asks for your password in the standard window. The program never sees or stores the password.
+## A file was deleted and it is not in the Trash. What now?
+Open “Recovery” → “Deleted files”. Do not write new data to that disk and save what is found to another disk.
+## A partition or disk will not open
+Open “What happened?” → “A disk or partition disappeared or will not open”. First “Disk repair” (it writes nothing without your confirmation), then “A missing partition”.
+## A copy of a disk or partition
+For a healthy disk use “Disk images”; for disks that are already failing use the “Rescue copy”.
+## Can I use the computer while the program is working?
+Yes. Heavy operations run in the background; progress is visible in the status bar and in the queue panel. Do not disconnect the disks the program is working with.
+## The program froze or something did not work
+Details are written to the job log: ~/.local/state/linux-system-suite/jobs.log, and if the window froze, to hang.log next to it.
+## macOS disks
+APFS and HFS+ disks open read-only: it is more reliable. Change their files in macOS itself.
+GO: tab_wizard | Open “What happened?”

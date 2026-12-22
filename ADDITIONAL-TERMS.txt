@@ -1,0 +1,25 @@
+Linux System Suite (by VanSerhii)
+Copyright (C) 2026 VanSerhii  <https://github.com/VanSerhii>
+
+This program is free software licensed under the GNU General Public License, version 3 (see the file LICENSE).
+
+Additional terms under section 7 of the GNU GPL version 3
+---------------------------------------------------------
+As permitted by section 7 of the GPL version 3, the following additional terms apply to this work. If you pass on a copy
+of it, or of a work based on it, you must keep them:
+
+1. (Section 7(b)) Preservation of author attribution. You must preserve the copyright notice above, the names of the
+   original author "VanSerhii" and of the original project "Linux System Suite", and the link to
+   https://github.com/VanSerhii in the source files, in this file, in the documentation, and in the "About" section that the
+   program shows to the user. Any work based on this program must clearly credit the original author and project in
+   the same places, for example: "Based on Linux System Suite by VanSerhii".
+
+2. (Section 7(c)) No misrepresentation of origin. Modified versions must be marked in reasonable ways as different from
+   the original version, and must not be presented as the original program or as made or endorsed by the original author.
+
+3. (Section 7(e)) No trademark rights are granted. The name "Linux System Suite" and the author's name may be used only
+   to state the origin of the work as described in item 1, not to name a modified version in a way that suggests it is the
+   original.
+
+If a recipient of this work finds that any of these additional terms is a "further restriction" in the sense of the GPL,
+they may remove that term from their copy, as section 7 of the GPL provides.
