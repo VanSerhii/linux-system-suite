@@ -31,14 +31,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VER="${GITHUB_REF_NAME#v}"
-          cat > notes.md <<NOTES
-          ## Linux System Suite $VER
-
-          **Установка (Ubuntu, Linux Mint, Debian):**
-
-              sudo apt install ./linux-system-suite_${VER}_all.deb
-
-          Контрольные суммы файлов — в SHA256SUMS.txt.
-          Программа ничего не отправляет сама; обновления проверяются только по кнопке.
-          NOTES
+          tools/release_notes.sh "$VER" "$GITHUB_REF_NAME" > notes.md
           gh release create "$GITHUB_REF_NAME" dist/* --title "Linux System Suite $VER" --notes-file notes.md --generate-notes
