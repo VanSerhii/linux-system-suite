@@ -17,7 +17,7 @@ jobs:
       - name: Тесты
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq python3-pytest python3-pil python3-cryptography librsvg2-bin
+          sudo apt-get install -y -qq python3-pytest librsvg2-bin
           python3 -m pytest -q app core/tests
       - name: Сборка
         run: |
@@ -31,5 +31,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VER="${GITHUB_REF_NAME#v}"
-          tools/release_notes.sh "$VER" "$GITHUB_REF_NAME" > notes.md
+          cat > notes.md <<NOTES
+          ## Linux System Suite $VER
+
+          **Установка (Ubuntu, Linux Mint, Debian):**
+
+              sudo apt install ./linux-system-suite_${VER}_all.deb
+
+          Контрольные суммы файлов — в SHA256SUMS.txt.
+          Программа ничего не отправляет сама; обновления проверяются только по кнопке.
+          NOTES
           gh release create "$GITHUB_REF_NAME" dist/* --title "Linux System Suite $VER" --notes-file notes.md --generate-notes

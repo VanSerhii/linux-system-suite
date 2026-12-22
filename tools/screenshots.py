@@ -54,9 +54,6 @@ def shot(win, path):
     return bool(tex.save_to_png(path))
 
 
-GLib.timeout_add_seconds(200, lambda: os._exit(3))       # страховка: зависшая программа не должна держать сборку
-
-
 class ShotApp(suite.App):
     def do_activate(self):
         win = suite.SystemSuiteWindow(self, suite.TABS)
