@@ -17,7 +17,7 @@ jobs:
       - name: Тесты
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq python3-pytest librsvg2-bin
+          sudo apt-get install -y -qq python3-pytest python3-pil python3-cryptography librsvg2-bin
           python3 -m pytest -q app core/tests
       - name: Сборка
         run: |
