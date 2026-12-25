@@ -482,7 +482,7 @@ class HealthTab(Tab):
 
     def _show(self):
         self.b_re.set_sensitive(True)
-        self.b_fix.set_visible(any(i.key in FIXABLE and i.status in ("warn", "bad") for i in self.items))
+        self.b_fix.set_visible(any(i.key in FIXABLE and i.status != "ok" for i in self.items))
         self.spin.set_spinning(False)
         self._clear(self.cards)
         self._clear(self.disks_box)
