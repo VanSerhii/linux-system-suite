@@ -34,6 +34,7 @@ class CleanerTab(Tab):
         self._scanning = False
         self._running = False
         self._gen = 0
+        self._fix_pending = False       # «Исправить всё» с экрана здоровья ждёт конца проверки
 
     # ---------- построение ----------
     def build(self):
@@ -162,7 +163,29 @@ class CleanerTab(Tab):
         self._scanning = False
         self._refresh_cards()
         self.win.set_status(tr("cl_checked"))
+        if self._fix_pending:
+            self._fix_pending = False
+            self._offer_fix()
         return False
+
+    def fix_all(self):
+        """«Исправить всё» с экрана здоровья: проверить всё и предложить очистить безопасное. Спрашивает подтверждение."""
+        self.win.goto(self.key)
+        if self._running:
+            return
+        self._fix_pending = True
+        if not self._scanning:
+            self.scan_all()
+
+    def _offer_fix(self):
+        """Безопасные категории (без необратимых: Корзина) - с перечнем и подтверждением как при обычной очистке."""
+        keys = [c.key for c in self.cats if not c.irreversible]
+        has = any(k in self.scans and self.scans[k].ok and not self.scans[k].empty for k in keys)
+        if not has:
+            return self._info(tr("fix_none"))
+        trash = any(c.irreversible and c.key in self.scans and self.scans[c.key].ok and not self.scans[c.key].empty
+                    for c in self.cats)
+        self._ask_clean(keys, tr("fix_trash_note") if trash else "")
 
     # ---------- отображение результата ----------
     def _refresh_cards(self):
@@ -203,7 +226,7 @@ class CleanerTab(Tab):
         w["btn"].set_sensitive(not (self._scanning or self._running))
 
     # ---------- очистка ----------
-    def _ask_clean(self, keys):
+    def _ask_clean(self, keys, extra_note=""):
         if self._running or self._scanning:
             return
         todo = [c for c in self.cats if c.key in keys and c.key in self.scans
@@ -235,6 +258,8 @@ class CleanerTab(Tab):
             notes.append(tr("cl_confirm_irrev"))
         if any_root:
             notes.append(tr("cl_confirm_pw"))
+        if extra_note:
+            notes.append(extra_note)
         if notes:
             box.append(Gtk.Label(label="\n".join(notes), xalign=0, wrap=True, max_width_chars=70))
         body = tr("cl_confirm_body", s=human(total))

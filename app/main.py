@@ -11,7 +11,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gio  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
 from core import appid  # noqa: E402
 
 from .autostart_tab import AutostartTab  # noqa: E402
@@ -89,6 +89,17 @@ TABS = [
 ]
 
 
+def add_fallback_icons():
+    """Запасные значки из app/icons: в новых темах (Ubuntu 26.04) нет старых emblem-*, speedometer и др., и вместо них
+    показывались пустые заглушки. Тема системы главнее: наши значки берутся только там, где в теме значка нет."""
+    try:
+        display = Gdk.Display.get_default()
+        if display is not None:
+            Gtk.IconTheme.get_for_display(display).add_search_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons"))
+    except Exception as e:                      # значки - украшение, запуск из-за них падать не должен
+        _startup_log(f"запасные значки: ошибка {e!r}")
+
+
 class App(Adw.Application):
     def __init__(self):
         super().__init__(application_id=appid.APP_ID, flags=Gio.ApplicationFlags.FLAGS_NONE)
@@ -98,6 +109,7 @@ class App(Adw.Application):
         Adw.Application.do_startup(self)
         Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
         load_css()
+        add_fallback_icons()
         _startup_log("do_startup: готово")
 
     def do_activate(self):

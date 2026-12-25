@@ -27,6 +27,7 @@ ICON = {"ok": "emblem-ok-symbolic", "info": "dialog-information-symbolic", "warn
         "bad": "dialog-error-symbolic"}
 CSS = {"ok": "success", "info": "dim-label", "warn": "warning", "bad": "error"}
 ORDER = ("disk", "mem", "junk", "kernels", "auto", "reboot", "smart")
+FIXABLE = ("disk", "junk")        # то, что «Исправить всё» умеет: безопасная очистка
 
 
 def collect() -> list:
@@ -199,9 +200,14 @@ class HealthTab(Tab):
         self.score_bar = Gtk.ProgressBar(css_classes=["hc-prog", "hc-big-bar", "hc-ok"])
         v.append(self.score_bar)
         hero.append(v)
-        self.b_re = Gtk.Button(label=tr("hl_recheck"), css_classes=["btn-accent"], valign=Gtk.Align.CENTER)
+        hbtn = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, valign=Gtk.Align.CENTER)
+        self.b_fix = Gtk.Button(label=tr("hl_fix"), css_classes=["btn-accent"], visible=False, tooltip_text=tr("hl_fix_tip"))
+        self.b_fix.connect("clicked", lambda *_: self._fix_all())
+        hbtn.append(self.b_fix)
+        self.b_re = Gtk.Button(label=tr("hl_recheck"), css_classes=["btn-std"])
         self.b_re.connect("clicked", lambda *_: self.reload())
-        hero.append(self.b_re)
+        hbtn.append(self.b_re)
+        hero.append(hbtn)
         page.append(hero)
 
         # --- живой монитор ---
@@ -451,6 +457,11 @@ class HealthTab(Tab):
         self.win.set_status(self.status())
         return False
 
+    def _fix_all(self):
+        cleaner = self.win.tab("tab_clean")
+        if cleaner is not None:
+            cleaner.fix_all()
+
     def _open(self, target):
         if target == "act_surface":                  # окно проверки диска открывается сразу
             from .winhost import get_host
@@ -471,6 +482,7 @@ class HealthTab(Tab):
 
     def _show(self):
         self.b_re.set_sensitive(True)
+        self.b_fix.set_visible(any(i.key in FIXABLE and i.status in ("warn", "bad") for i in self.items))
         self.spin.set_spinning(False)
         self._clear(self.cards)
         self._clear(self.disks_box)

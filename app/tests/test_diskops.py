@@ -342,3 +342,19 @@ def test_macos_partitions_cannot_be_resized_merged_cloned(fs):
         with pytest.raises(PlanError) as e:
             call()
         assert "macOS" in str(e.value)
+
+
+def test_fallback_icons_cover_legacy_names():
+    """Все старые имена значков, на которые опирается программа, есть среди запасных (в новых темах их нет)."""
+    import os
+    import re
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    have = set(os.listdir(os.path.join(root, "icons", "hicolor", "scalable", "apps")))
+    used = set()
+    for f in os.listdir(root):
+        if f.endswith(".py"):
+            with open(os.path.join(root, f), encoding="utf-8") as fh:
+                used |= set(re.findall(r'"((?:emblem-[a-z]+|speedometer|utilities-system-monitor)-symbolic)"', fh.read()))
+    with open(os.path.join(os.path.dirname(root), "core", "wizard.py"), encoding="utf-8") as fh:
+        used |= set(re.findall(r'"((?:emblem-[a-z]+|speedometer)-symbolic)"', fh.read()))
+    assert used and all(n + ".svg" in have for n in used), sorted(n for n in used if n + ".svg" not in have)

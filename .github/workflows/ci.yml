@@ -85,6 +85,8 @@ jobs:
     # снимки — справочные: их сбой не должен краснить проверку кода
     continue-on-error: true
     timeout-minutes: 10
+    permissions:
+      contents: write          # только чтобы выложить снимки в служебную ветку ci-screenshots
     steps:
       - uses: actions/checkout@v5
       - name: Установка
@@ -104,3 +106,15 @@ jobs:
         with:
           name: screenshots
           path: shots/*.png
+      - name: Снимки в ветку ci-screenshots
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd shots
+          git init -q -b ci-screenshots
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add .
+          git commit -qm "Снимки окон $GITHUB_SHA"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" ci-screenshots
