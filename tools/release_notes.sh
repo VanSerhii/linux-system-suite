@@ -52,9 +52,14 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 Программа ничего не отправляет сама: телеметрии нет, обновления проверяются только по кнопке.
 
+Работа с дисками и файлами всегда связана с риском, и решения принимаете вы: перед изменением разделов, форматированием
+или восстановлением сделайте копию важного. Программа распространяется «как есть», без гарантий.
+
 ---
 
 **English.** Install on Ubuntu 24.04+, Linux Mint 22+ or Debian 13:
 \`sudo apt install ./linux-system-suite_${VER}_all.deb\`. Checksums are in \`SHA256SUMS.txt\`.
 No telemetry; updates are checked only when you ask.
+Working with disks and files always carries risk and the decisions are yours: back up what matters before changing
+partitions, formatting or recovering data. Provided "as is", without warranty.
 NOTES
