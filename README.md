@@ -70,6 +70,13 @@ sudo apt install ./linux-system-suite_<версия>_all.deb
 - Программа ничего не отправляет сама: телеметрии нет, обновления проверяются только по кнопке. Отчёт об ошибке
   не содержит личных данных и отправляется только вручную.
 
+## Ответственность
+
+Программа старается защитить от ошибок: спрашивает подтверждение, показывает, что именно будет изменено, сохраняет
+служебные данные дисков. Но работа с дисками, разделами и файлами всегда связана с риском, и решения принимаете вы.
+Прежде чем менять разделы, форматировать или восстанавливать данные, сделайте копию важного и внимательно прочитайте,
+что программа собирается сделать. Она распространяется «как есть», без гарантий (подробнее в [лицензии](LICENSE)).
+
 ## Для разработчиков
 
 ```
@@ -114,6 +121,11 @@ from [Releases](../../releases/latest) and run `sudo apt install ./linux-system-
 **Safety and privacy:** anything that changes disks or deletes data asks for confirmation first; formatting, deleting
 or wiping a partition requires typing its name; the system disk is protected. No telemetry; updates are checked only
 when you ask; bug reports contain no personal data and are sent only manually.
+
+**Responsibility:** the program tries to protect you from mistakes (confirmations, a preview of every change, saved disk
+metadata), but working with disks, partitions and files always carries risk, and the decisions are yours. Before changing
+partitions, formatting or recovering data, back up what matters and read what the program is about to do. It is provided
+"as is", without warranty (see the [license](LICENSE)).
 
 **License:** GPL-3.0-only with additional terms ([LICENSE](LICENSE), [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt)).
 Author: [VanSerhii](https://github.com/VanSerhii).
