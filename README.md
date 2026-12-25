@@ -12,7 +12,8 @@
 
 **Обзор**
 - **Здоровье системы** — быстрая проверка без пароля администратора: свободное место, память, мусор, старые ядра,
-  автозагрузка. Графики процессора и памяти, температура, состояние дисков (SMART, наработка).
+  автозагрузка. Графики процессора и памяти, температура, состояние дисков (SMART, наработка). Кнопка «Исправить всё»
+  предлагает безопасно очистить мусор: показывает, что и сколько будет удалено, и ждёт подтверждения.
 - **Что случилось?** — помощник для частых ситуаций («не хватает места», «удалил файлы», «диск шумит»):
   подсказывает, что делать и в каком порядке.
 
@@ -43,6 +44,8 @@
 | Очистка системы | Деинсталлятор |
 | ![Что случилось?](docs/screenshots/what-happened.png) | |
 | Помощник «Что случилось?» | |
+
+Снимки сделаны автоматически в GitHub Actions: диск-менеджер показан на тестовом образе диска.
 
 ## Установка
 
@@ -92,7 +95,8 @@ works with partitions and helps recover deleted files. GTK 4 / libadwaita interf
 
 **Features**
 - **System health** — a quick check without an administrator password: free space, memory, junk, old kernels,
-  startup apps; CPU and memory charts, temperature, disk health (SMART).
+  startup apps; CPU and memory charts, temperature, disk health (SMART). The "Fix everything" button offers to safely
+  clean up junk, listing what will be deleted first.
 - **What happened?** — a guide for common situations (no free space, deleted files, a noisy disk).
 - **Disk space** — largest folders, large files and duplicates.
 - **Disk Manager** — disk and partition map: create, resize, move, merge, split, format, label, check, TRIM, GPT ↔ MBR.
