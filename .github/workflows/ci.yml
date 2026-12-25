@@ -93,12 +93,14 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb dbus-daemon dbus-x11 python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-graphene-1.0 \
-            fonts-noto-core fonts-noto-color-emoji yaru-theme-icon adwaita-icon-theme librsvg2-common
+            parted dosfstools e2fsprogs ntfs-3g fonts-noto-core fonts-noto-color-emoji yaru-theme-icon adwaita-icon-theme librsvg2-common
       - name: Снимки (русский и английский)
         run: |
           mkdir -p shots
+          export SHOTS_DEMO_DISK="$(tools/make_demo_state.sh | tail -n 1)"
+          echo "демо-диск: $SHOTS_DEMO_DISK"
           for L in ru en; do
-            timeout 240 dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" python3 tools/screenshots.py shots $L || echo "снимки $L: код $?"
+            timeout 240 dbus-run-session -- xvfb-run -a -s "-screen 0 1700x1100x24" python3 tools/screenshots.py shots $L || echo "снимки $L: код $?"
           done
           ls -la shots
       - uses: actions/upload-artifact@v6

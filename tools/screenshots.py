@@ -16,7 +16,7 @@ import json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "screenshots")
 LANG = sys.argv[2] if len(sys.argv) > 2 else "ru"
-W, H = 1360, 860
+W, H = 1600, 1000
 
 tmp = tempfile.mkdtemp(prefix="lss-shots-")
 for var, sub in (("XDG_CONFIG_HOME", "config"), ("XDG_STATE_HOME", "state"), ("XDG_CACHE_HOME", "cache")):
@@ -41,6 +41,22 @@ from gi.repository import GLib, Graphene, Gtk  # noqa: E402
 from app import deps_dialog, main as suite  # noqa: E402
 
 deps_dialog.check_on_start = lambda *a, **k: False       # окно «установить компоненты» в снимок не нужно
+suite.SystemSuiteWindow.refresh_deps_banner = lambda self: False     # полосу «не хватает компонентов» (особенность сервера) не показываем
+
+DEMO_DISK = os.environ.get("SHOTS_DEMO_DISK", "")
+if DEMO_DISK:
+    # Диск-менеджер показывает только демонстрационный образ (tools/make_demo_state.sh), а не диски сервера
+    from app import diskmgr_tab  # noqa: E402
+
+    _read_disks = diskmgr_tab.read_disks
+
+    def _demo_disks(include_loop=False, **kw):
+        out = [d for d in _read_disks(include_loop=True) if d.path == DEMO_DISK]
+        for d in out:
+            d.model = "Demo disk"
+        return out
+
+    diskmgr_tab.read_disks = _demo_disks
 
 
 def shot(win, path):
