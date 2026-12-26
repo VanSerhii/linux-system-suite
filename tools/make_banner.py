@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 VanSerhii <https://github.com/VanSerhii>. Additional terms: ADDITIONAL-TERMS.txt
-"""Баннер и обложка репозитория (docs/images): python3 tools/make_banner.py  (нужны Pillow, rsvg-convert, шрифт Inter)."""
+"""Картинки для страницы репозитория (docs/images): баннер, обложка, снимки в рамке, схема безопасности.
+
+    python3 tools/make_banner.py     (нужны Pillow, rsvg-convert, шрифт Inter)
+"""
 import os
 import subprocess
 import sys
@@ -81,6 +84,60 @@ def render(out, w, h, title, subtitle, chips, shot, tfac=1.0, sx=0.535, sw=0.53)
     print("OK", out)
 
 
+def showcase(src, out, width=1500):
+    """Снимок окна на фирменном фоне: скруглённые углы и тень. Сохраняется как JPEG (компактнее градиентного PNG)."""
+    s = 2
+    shot = Image.open(src).convert("RGB")
+    shot = shot.crop((3, 3, shot.size[0] - 3, shot.size[1] - 3))              # тёмная рамка окна по краю
+    pad = int(width * 0.04)
+    sw = width - 2 * pad
+    shot = shot.resize((sw * s, int(shot.size[1] * sw / shot.size[0]) * s), Image.LANCZOS)
+    W, H = width * s, shot.size[1] + 2 * pad * s
+    im = gradient(W, H).convert("RGBA")
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle((pad * s, pad * s + 24, pad * s + shot.size[0], pad * s + shot.size[1] + 24), 30, fill=(0, 0, 0, 190))
+    im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(36)))
+    im.alpha_composite(rounded(shot, 30), (pad * s, pad * s))
+    im.convert("RGB").resize((W // s, H // s), Image.LANCZOS).save(out, quality=90, optimize=True)
+    print("OK", out)
+
+
+def flow(out, steps, caption):
+    """Схема из трёх шагов: «выбрали - увидели - подтвердили»."""
+    s = 2
+    w, h = 1600, 360
+    W, H = w * s, h * s
+    im = gradient(W, H).convert("RGBA")
+    cw, gap = int(W * 0.27), int(W * 0.045)
+    x0 = (W - (3 * cw + 2 * gap)) // 2
+    top, bh = int(H * 0.12), int(H * 0.54)
+    cards = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(cards)
+    for i in range(3):
+        x = x0 + i * (cw + gap)
+        cd.rounded_rectangle((x, top, x + cw, top + bh), 36, fill=(255, 255, 255, 20), outline=(110, 140, 205, 255), width=3)
+    im.alpha_composite(cards)
+    d = ImageDraw.Draw(im)
+    for i, (head, text) in enumerate(steps):
+        x = x0 + i * (cw + gap)
+        r = int(H * 0.075)
+        d.ellipse((x + 44, top + 44, x + 44 + 2 * r, top + 44 + 2 * r), fill=(37, 99, 235))
+        nf = font("Inter-Bold.otf", int(r * 1.15))
+        d.text((x + 44 + r, top + 44 + r), str(i + 1), font=nf, fill=(255, 255, 255), anchor="mm")
+        d.text((x + 44 + 2 * r + 30, top + 44 + r), head, font=font("Inter-Bold.otf", int(H * 0.068)), fill=(255, 255, 255), anchor="lm")
+        yy = top + 44 + 2 * r + 44
+        for ln in text:
+            d.text((x + 44, yy), ln, font=font("Inter-Regular.otf", int(H * 0.05)), fill=(176, 190, 222))
+            yy += int(H * 0.072)
+        if i < 2:
+            ax = x + cw + gap // 2
+            ay = top + bh // 2
+            d.polygon([(ax - 22, ay - 34), (ax + 26, ay), (ax - 22, ay + 34)], fill=(120, 150, 215))
+    d.text((W // 2, int(H * 0.88)), caption, font=font("Inter-Regular.otf", int(H * 0.05)), fill=(150, 165, 200), anchor="mm")
+    im.convert("RGB").resize((w, h), Image.LANCZOS).save(out)
+    print("OK", out)
+
+
 if __name__ == "__main__":
     ru = os.path.join(ROOT, "docs", "screenshots", "health.png")
     en = os.path.join(ROOT, "docs", "screenshots", "en", "health.png")
@@ -94,4 +151,20 @@ if __name__ == "__main__":
     render(os.path.join(img, "social-preview.png"), 1280, 640, "Linux System Suite",
            ["Disks, backups, recovery", "and cleanup for Linux"],
            ["GTK 4", "Ubuntu · Mint · Debian"], en if os.path.exists(en) else ru, tfac=0.78, sx=0.58, sw=0.5)
+    names = ("health", "disk-manager", "backup", "cleanup", "what-happened", "uninstaller")
+    for n in names:
+        showcase(os.path.join(ROOT, "docs", "screenshots", n + ".png"), os.path.join(img, "shot-" + n + ".jpg"))
+        e = os.path.join(ROOT, "docs", "screenshots", "en", n + ".png")
+        if os.path.exists(e):
+            showcase(e, os.path.join(img, "shot-" + n + "-en.jpg"))
+    flow(os.path.join(img, "flow.png"),
+         [("Выбираете", ["действие и параметры", "в понятном окне"]),
+          ("Видите итог", ["что именно изменится", "и сколько данных затронет"]),
+          ("Подтверждаете", ["ничего не происходит,", "пока не нажали «Применить»"])],
+         "Перед изменением разделов программа сохраняет копию таблицы разделов — её можно откатить")
+    flow(os.path.join(img, "flow-en.png"),
+         [("You choose", ["an action and options", "in a clear dialog"]),
+          ("You see the result", ["exactly what will change", "and how much data is affected"]),
+          ("You confirm", ["nothing happens until", "you press Apply"])],
+         "Before changing partitions, the program saves a copy of the partition table, so you can roll it back")
     sys.exit(0)
