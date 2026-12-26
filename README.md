@@ -1,74 +1,143 @@
-# Linux System Suite
+<div align="center">
 
-Программа для обслуживания компьютера с Linux: показывает состояние системы и дисков, освобождает место,
-делает резервные копии, работает с разделами и помогает вернуть удалённые файлы. Интерфейс на GTK 4 / libadwaita,
-10 языков интерфейса и встроенная справка.
+<img src="docs/images/banner.png" alt="Linux System Suite" width="100%">
 
-[Скачать](../../releases/latest) · [English](#english)
+<br>
 
-![Здоровье системы](docs/screenshots/health.png)
+[![Выпуск](https://img.shields.io/github/v/release/VanSerhii/linux-system-suite?label=%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA&color=2563eb)](../../releases/latest)
+[![Проверка](https://github.com/VanSerhii/linux-system-suite/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-blue)](LICENSE)
+![GTK 4 и libadwaita](https://img.shields.io/badge/GTK_4-libadwaita-4a86cf)
 
-## Что умеет
+**Русский** · [English](README.en.md) · [Скачать](../../releases/latest)
 
-**Обзор**
-- **Здоровье системы** — быстрая проверка без пароля администратора: свободное место, память, мусор, старые ядра,
-  автозагрузка. Графики процессора и памяти, температура, состояние дисков (SMART, наработка). Кнопка «Исправить всё»
-  предлагает безопасно очистить мусор: показывает, что и сколько будет удалено, и ждёт подтверждения.
-- **Что случилось?** — помощник для частых ситуаций («не хватает места», «удалил файлы», «диск шумит»):
-  подсказывает, что делать и в каком порядке.
+</div>
 
-**Диски и данные**
-- **Место на диске** — какие папки занимают больше всего, большие файлы и дубликаты.
-- **Диск Менеджер** — карта дисков и разделов: создание, изменение размера, перемещение, объединение и разделение,
-  форматирование, метки, проверка ошибок, TRIM, GPT ↔ MBR. Изменения сначала встают в очередь и применяются по кнопке;
-  таблицу разделов можно откатить.
-- **Резервные копии** — копии папок на другой диск или в облако с историей версий, расписанием, сжатием и паролем.
-  Образы дисков: создать, восстановить, клонировать диск на диск, открыть образ как обычный диск.
-- **Восстановление** — Корзина, удалённые файлы, пропавшие разделы, починка таблицы разделов и файловых систем,
-  копия сбойного диска, проверка поверхности.
+---
 
-**Система**
-- **Очистка** — ненужные пакеты, скачанные установщики, кэш миниатюр, Корзина, старые версии Snap, журналы.
-  Перед очисткой видно, что и сколько будет удалено.
-- **Деинсталлятор** — программы из APT, Flatpak и Snap с размером, удаление нескольких сразу; ядра и источники пакетов.
-- **Автозагрузка**, **ОЗУ и процессы**, **Журнал действий**, **О системе**.
-- Виджет для верхней панели GNOME: диски, нагрузка и ход операций без открытия программы.
+**Linux System Suite** — программа для ухода за компьютером с Linux. В одном окне собраны состояние системы и дисков,
+очистка, резервные копии, работа с разделами и восстановление файлов. Она рассчитана на обычного пользователя:
+понятные формулировки, подсказки на каждом шагу и подтверждение перед любым опасным действием.
+
+Интерфейс построен на GTK 4 и libadwaita, поэтому программа выглядит и ведёт себя как родное приложение GNOME.
+Доступно 10 языков, есть встроенная справка.
+
+<p align="center">
+  <img src="docs/screenshots/health.png" alt="Здоровье системы" width="92%">
+</p>
+
+## Возможности
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Здоровье системы
+Быстрая проверка без пароля администратора: место, память, мусор, старые ядра, автозагрузка. Графики процессора и
+памяти, температура, состояние дисков (SMART). Кнопка **«Исправить всё»** предлагает безопасно очистить мусор:
+сначала показывает, что и сколько будет удалено, и ждёт вашего подтверждения.
+
+</td>
+<td width="50%" valign="top">
+
+### Что случилось?
+Помощник для типичных ситуаций: «не хватает места», «случайно удалил файлы», «компьютер тормозит», «боюсь за диск».
+Объясняет, что делать и в каком порядке, и ведёт к нужному инструменту.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### Диск Менеджер
+Карта дисков и разделов: создание, изменение размера, перемещение, объединение и разделение, форматирование,
+метки, проверка ошибок, TRIM, преобразование GPT ↔ MBR. Работает и с флешками, в том числе загрузочными.
+Изменения сначала попадают в очередь и применяются только по вашей кнопке; таблицу разделов можно откатить.
+
+</td>
+<td valign="top">
+
+### Резервные копии и образы дисков
+Копии папок на другой диск или в облако: с историей версий, расписанием, сжатием и паролем.
+Образы дисков: создать, восстановить, клонировать диск на диск, открыть образ как обычный диск.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### Восстановление
+Корзина, удалённые файлы, пропавшие разделы, починка таблицы разделов и файловых систем, копия сбойного диска,
+проверка поверхности. Проверяемый диск остаётся нетронутым.
+
+</td>
+<td valign="top">
+
+### Очистка и программы
+Ненужные пакеты, скачанные установщики, кэш миниатюр, Корзина, старые версии Snap, журналы: с размером каждой
+категории до начала очистки. Деинсталлятор для APT, Flatpak и Snap, управление ядрами и источниками пакетов.
+
+</td>
+</tr>
+</table>
+
+Кроме того: анализ занятого места (крупные папки, большие файлы, дубликаты), автозагрузка, ОЗУ и процессы, журнал
+действий, сведения о системе и виджет для верхней панели GNOME.
 
 ## Снимки экрана
 
-| | |
-|---|---|
-| ![Диск Менеджер](docs/screenshots/disk-manager.png) | ![Резервные копии и образы дисков](docs/screenshots/backup.png) |
-| Диск Менеджер | Резервные копии и образы дисков |
-| ![Очистка системы](docs/screenshots/cleanup.png) | ![Деинсталлятор](docs/screenshots/uninstaller.png) |
-| Очистка системы | Деинсталлятор |
-| ![Что случилось?](docs/screenshots/what-happened.png) | |
-| Помощник «Что случилось?» | |
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/disk-manager.png" alt="Диск Менеджер"><br><sub><b>Диск Менеджер.</b> Карта разделов и очередь операций.</sub></td>
+<td width="50%"><img src="docs/screenshots/backup.png" alt="Резервные копии"><br><sub><b>Резервные копии и образы дисков.</b></sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/cleanup.png" alt="Очистка системы"><br><sub><b>Очистка системы.</b> Видно, что и сколько будет удалено.</sub></td>
+<td><img src="docs/screenshots/what-happened.png" alt="Что случилось?"><br><sub><b>Что случилось?</b> Подсказки для типичных ситуаций.</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/screenshots/uninstaller.png" alt="Деинсталлятор" width="50%"><br><sub><b>Деинсталлятор.</b> Программы APT, Flatpak и Snap с размером.</sub></td>
+</tr>
+</table>
 
-Снимки сделаны автоматически в GitHub Actions: диск-менеджер показан на тестовом образе диска.
+<sub>Снимки сделаны автоматически в GitHub Actions; Диск Менеджер показан на тестовом образе диска.</sub>
 
 ## Установка
 
-Ubuntu 24.04 и новее, Linux Mint 22 и новее, Debian 13. Скачайте `linux-system-suite_<версия>_all.deb`
-со страницы [Releases](../../releases/latest) и установите:
+Скачайте файл `linux-system-suite_<версия>_all.deb` на странице [Releases](../../releases/latest) и установите:
 
-```
+```bash
 sudo apt install ./linux-system-suite_<версия>_all.deb
 ```
 
-Программа появится в меню приложений. Обновление — так же, новым пакетом. Удаление: `sudo apt remove linux-system-suite`
-(резервные копии, журналы и настройки остаются).
+Программа появится в меню приложений. Необходимые компоненты (GTK 4, libadwaita) и рекомендуемые утилиты
+для отдельных функций (`smartmontools`, `testdisk`, `ddrescue`, `parted` и другие) установятся вместе с пакетом.
+Если какой-то утилиты не хватает, программа сама подскажет и предложит её поставить.
 
-Недостающие утилиты для отдельных функций (smartmontools, testdisk, ddrescue и другие) программа показывает сама
-и предлагает поставить.
+| Система | Состояние |
+|---|---|
+| Ubuntu 24.04 и 26.04 | проверяется автоматически при каждом изменении |
+| Linux Mint 22 | проверяется автоматически при каждом изменении |
+| Debian 13 | должна работать, автоматически не проверяется |
+
+**Обновление** — тем же способом, новым пакетом: резервные копии, журналы и настройки сохраняются.
+В самой программе есть кнопка проверки обновлений (раздел «О программе»); проверка идёт только по нажатию.
+**Удаление:** `sudo apt remove linux-system-suite`.
+
+Целостность файла можно проверить по контрольным суммам из того же выпуска:
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```
 
 ## Безопасность и приватность
 
 - Всё, что меняет диски или удаляет данные, выполняется только после подтверждения. Для форматирования, удаления
-  и стирания раздела нужно набрать его имя. Системный диск защищён от операций.
-- Перед починкой служебные данные диска сохраняются, таблицу разделов можно откатить.
-- Программа ничего не отправляет сама: телеметрии нет, обновления проверяются только по кнопке. Отчёт об ошибке
-  не содержит личных данных и отправляется только вручную.
+  и стирания раздела нужно ввести его имя. Системный диск защищён от опасных операций.
+- Перед починкой служебные данные диска сохраняются; таблицу разделов можно откатить.
+- Удаление файлов идёт через Корзину, где это возможно.
+- Программа ничего не отправляет сама: нет телеметрии, обновления проверяются только по кнопке.
+  Отчёт об ошибке не содержит личных данных и отправляется только вручную.
 
 ## Ответственность
 
@@ -77,55 +146,27 @@ sudo apt install ./linux-system-suite_<версия>_all.deb
 Прежде чем менять разделы, форматировать или восстанавливать данные, сделайте копию важного и внимательно прочитайте,
 что программа собирается сделать. Она распространяется «как есть», без гарантий (подробнее в [лицензии](LICENSE)).
 
+## Обратная связь
+
+Нашли ошибку или есть предложение? В программе есть кнопка **«Сообщить о проблеме»**: она готовит отчёт без личных
+данных, который вы можете просмотреть и отправить сами. Можно и просто создать [обращение](../../issues/new) на GitHub.
+
 ## Для разработчиков
 
-```
+```bash
 python3 run.py                           # запуск из исходников
 python3 -m pytest -q app core/tests      # тесты (интерфейс GTK для них не нужен)
 tools/build_deb.sh                       # сборка пакета .deb
 ```
 
-Каждое изменение проверяется в GitHub Actions: тесты на Ubuntu 24.04 / 26.04 и Linux Mint 22, сборка и установка пакета,
-снимки окон. Выпуск создаётся при публикации тега: `git tag v1.32 && git push origin v1.32`.
+Логика (`core/`) не зависит от GTK и покрыта тестами; интерфейс (`app/`) — тонкий слой над ней.
+Каждое изменение проверяется в GitHub Actions: тесты на Ubuntu 24.04 / 26.04 и Linux Mint 22, сборка и установка
+пакета, снимки окон. Выпуск создаётся при публикации тега: `git tag v1.34 && git push origin v1.34`.
 
 ## Лицензия
 
 GPL-3.0-only с дополнительными условиями: [LICENSE](LICENSE), [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt).
 Автор — [VanSerhii](https://github.com/VanSerhii).
 
----
-
-## English
-
-A maintenance tool for Linux computers: shows the state of the system and disks, frees up space, makes backups,
-works with partitions and helps recover deleted files. GTK 4 / libadwaita interface in 10 languages, with built-in help.
-
-**Features**
-- **System health** — a quick check without an administrator password: free space, memory, junk, old kernels,
-  startup apps; CPU and memory charts, temperature, disk health (SMART). The "Fix everything" button offers to safely
-  clean up junk, listing what will be deleted first.
-- **What happened?** — a guide for common situations (no free space, deleted files, a noisy disk).
-- **Disk space** — largest folders, large files and duplicates.
-- **Disk Manager** — disk and partition map: create, resize, move, merge, split, format, label, check, TRIM, GPT ↔ MBR.
-  Changes are queued and applied on request; the partition table can be rolled back.
-- **Backups** — versioned folder backups to another disk or the cloud, with schedule, compression and a password.
-  Disk images: create, restore, clone disk to disk, open an image as a regular disk.
-- **Recovery** — Trash, deleted files, lost partitions, partition table and file system repair, rescue copy
-  of a failing disk, surface check.
-- **Cleanup**, **Uninstaller** (APT, Flatpak, Snap), **Startup apps**, **RAM and processes**, **Activity log**,
-  **About system**, and a GNOME top bar widget.
-
-**Install** (Ubuntu 24.04+, Linux Mint 22+, Debian 13): download `linux-system-suite_<version>_all.deb`
-from [Releases](../../releases/latest) and run `sudo apt install ./linux-system-suite_<version>_all.deb`.
-
-**Safety and privacy:** anything that changes disks or deletes data asks for confirmation first; formatting, deleting
-or wiping a partition requires typing its name; the system disk is protected. No telemetry; updates are checked only
-when you ask; bug reports contain no personal data and are sent only manually.
-
-**Responsibility:** the program tries to protect you from mistakes (confirmations, a preview of every change, saved disk
-metadata), but working with disks, partitions and files always carries risk, and the decisions are yours. Before changing
-partitions, formatting or recovering data, back up what matters and read what the program is about to do. It is provided
-"as is", without warranty (see the [license](LICENSE)).
-
-**License:** GPL-3.0-only with additional terms ([LICENSE](LICENSE), [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt)).
-Author: [VanSerhii](https://github.com/VanSerhii).
+<sub>Независимый проект: не связан ни с одной из упомянутых компаний и продуктов. Все названия принадлежат их владельцам
+и приведены только для указания совместимости.</sub>
