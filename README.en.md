@@ -10,7 +10,7 @@
 ![Languages](https://img.shields.io/badge/languages-10-4a86cf)
 ![GTK 4 and libadwaita](https://img.shields.io/badge/GTK_4-libadwaita-4a86cf)
 
-**[Features](#features)** · **[Installation](#installation)** · **[Safety](#safety-and-privacy)** · **[FAQ](#faq)** · **[Русский](README.md)** · **[Download](../../releases/latest)**
+**[Features](#features)** · **[Installation](#installation)** · **[Safety](#safety-and-privacy)** · **[FAQ](#faq)** · **[Русский](README.md)** · **[Download](../../releases/latest)** · **[YouTube](https://www.youtube.com/@VanSerhii)**
 
 </div>
 
@@ -282,7 +282,7 @@ A release is created when a tag is pushed: `git tag v1.34 && git push origin v1.
 ## License
 
 GPL-3.0-only with additional terms: [LICENSE](LICENSE), [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt).
-Author: [VanSerhii](https://github.com/VanSerhii).
+Author: [VanSerhii](https://github.com/VanSerhii). Videos about the program and other projects are on the [YouTube channel](https://www.youtube.com/@VanSerhii).
 
 <sub>An independent project, not affiliated with any of the companies or products mentioned. All names belong to their
 owners and are used only to indicate compatibility.</sub>

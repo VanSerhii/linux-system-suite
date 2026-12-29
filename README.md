@@ -10,7 +10,7 @@
 ![Языки](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%B2-10-4a86cf)
 ![GTK 4 и libadwaita](https://img.shields.io/badge/GTK_4-libadwaita-4a86cf)
 
-**[Возможности](#возможности)** · **[Установка](#установка)** · **[Безопасность](#безопасность-и-приватность)** · **[Вопросы и ответы](#вопросы-и-ответы)** · **[English](README.en.md)** · **[Скачать](../../releases/latest)**
+**[Возможности](#возможности)** · **[Установка](#установка)** · **[Безопасность](#безопасность-и-приватность)** · **[Вопросы и ответы](#вопросы-и-ответы)** · **[English](README.en.md)** · **[Скачать](../../releases/latest)** · **[YouTube](https://www.youtube.com/@VanSerhii)**
 
 </div>
 
@@ -281,7 +281,7 @@ Actions: тесты на Ubuntu 24.04 / 26.04 и Linux Mint 22, сборка и 
 ## Лицензия
 
 GPL-3.0-only с дополнительными условиями: [LICENSE](LICENSE), [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt).
-Автор — [VanSerhii](https://github.com/VanSerhii).
+Автор — [VanSerhii](https://github.com/VanSerhii). Видео о программе и других проектах — на [YouTube-канале](https://www.youtube.com/@VanSerhii).
 
 <sub>Независимый проект: не связан ни с одной из упомянутых компаний и продуктов. Все названия принадлежат их владельцам
 и приведены только для указания совместимости.</sub>
