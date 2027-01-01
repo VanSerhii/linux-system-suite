@@ -280,6 +280,8 @@ tools/build_deb.sh                       # сборка пакета .deb
 Actions: тесты на Ubuntu 24.04 / 26.04 и Linux Mint 22, сборка и установка пакета, снимки окон. Выпуск создаётся при
 публикации тега: `git tag v1.34 && git push origin v1.34`.
 
+Если программа пригодилась, поставьте звезду или [напишите, чего не хватает](https://github.com/VanSerhii/linux-system-suite/issues).
+
 ## Лицензия
 
 GPL-3.0-only с дополнительными условиями: [LICENSE](LICENSE), [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt).

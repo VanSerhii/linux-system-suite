@@ -281,6 +281,8 @@ The logic (`core/`) is independent of GTK; the interface (`app/`) is a thin laye
 GitHub Actions: tests on Ubuntu 24.04 / 26.04 and Linux Mint 22, package build and installation, window screenshots.
 A release is created when a tag is pushed: `git tag v1.34 && git push origin v1.34`.
 
+If you find the program useful, star the repository or [tell me what is missing](https://github.com/VanSerhii/linux-system-suite/issues).
+
 ## License
 
 GPL-3.0-only with additional terms: [LICENSE](LICENSE), [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt).
