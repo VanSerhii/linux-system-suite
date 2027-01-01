@@ -12,6 +12,7 @@ from gi.repository import Gdk, GLib, Gtk
 
 from core import autostart_logic as al
 from core import chartpng, sysinfo
+from core import cleaner_logic as cl
 from core import disk_health as DH
 from core import health_monitors as hm
 from core import widget_status as W
@@ -44,10 +45,14 @@ def collect() -> list:
     except OSError:
         pass
     home = os.path.expanduser("~")
-    cache = hl.dir_size(os.path.join(home, ".cache"))
-    trash = hl.dir_size(os.path.join(home, ".local/share/Trash"))
-    apt = hl.dir_size("/var/cache/apt/archives")
-    journal = hl.parse_journal(ul._run(["journalctl", "--disk-usage"], timeout=15))
+    # Считаем тем же кодом, что и вкладка «Очистка»: показываем ровно то, что она реально уберёт
+    # (корзина не входит: её «Исправить всё» не трогает).
+    def _sz(sc):
+        return sc.size if sc and sc.ok else 0
+    cache = _sz(cl.scan_thumbnails(home)) + _sz(cl.scan_app_cache(home))
+    trash = 0
+    apt = _sz(cl.scan_apt_cache())
+    journal = _sz(cl.scan_journal())
     items.append(hl.junk_item(cache, trash, apt, journal))
     try:
         ks = kl.collect_kernels(ul._run(kl.QUERY), os.uname().release)

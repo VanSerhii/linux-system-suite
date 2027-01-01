@@ -17,7 +17,7 @@ from .runner import DONE
 from .widgets import fade_in, pic
 from .window import Tab
 
-UNIT = {"cl_autoremove": "cl_u_pkgs", "cl_aptcache": "cl_u_files", "cl_thumbs": "cl_u_files",
+UNIT = {"cl_autoremove": "cl_u_pkgs", "cl_aptcache": "cl_u_files", "cl_thumbs": "cl_u_files", "cl_appcache": "cl_u_files",
         "cl_trash": "cl_u_files", "cl_snap": "cl_u_vers", "cl_journal": ""}
 
 

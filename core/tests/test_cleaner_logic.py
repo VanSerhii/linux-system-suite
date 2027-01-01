@@ -119,7 +119,7 @@ def test_fixed_commands():
 
 def test_categories_cover_old_program_features():
     keys = [x.key for x in c.categories()]
-    assert keys[:5] == ["cl_autoremove", "cl_aptcache", "cl_thumbs", "cl_trash", "cl_snap"]
+    assert keys[:6] == ["cl_autoremove", "cl_aptcache", "cl_thumbs", "cl_appcache", "cl_trash", "cl_snap"]
     cat = {x.key: x for x in c.categories()}
     assert cat["cl_trash"].irreversible and not cat["cl_trash"].root
     assert cat["cl_autoremove"].root
@@ -144,3 +144,34 @@ def test_scan_journal_falls_back_to_estimate(tmp_path):
     run = lambda cmd: "take up 24.0M in the file system"  # noqa: E731
     s = c.scan_journal(run, root=str(tmp_path / "missing"))
     assert s.extra.get("estimate") and s.size == 24 * 1024 ** 2
+
+
+def test_app_cache_scan_and_command(tmp_path):
+    home = tmp_path
+    cache = home / ".cache"
+    (cache / "mozilla").mkdir(parents=True)
+    (cache / "mozilla" / "a.bin").write_bytes(b"x" * 20000)
+    (cache / "pip").mkdir()
+    (cache / "pip" / "b.whl").write_bytes(b"y" * 8000)
+    (cache / "thumbnails").mkdir()
+    (cache / "thumbnails" / "t.png").write_bytes(b"z" * 5000)
+    (cache / "keyring").mkdir()
+    (cache / "keyring" / "k").write_bytes(b"k" * 100)
+    sc = c.scan_app_cache(str(home))
+    assert sc.count == 2 and sc.size >= 28000
+    assert sc.extra["dirs"] == ["mozilla", "pip"]          # крупнее - выше; миниатюры и служебное не входят
+    cmd = c.cmd_app_cache(str(home), sc.extra["dirs"])
+    assert "mozilla" in cmd and "pip" in cmd and "keyring" not in cmd and "thumbnails" not in cmd
+    import subprocess
+    subprocess.run(["bash", "-c", cmd], check=True)
+    assert (cache / "mozilla").is_dir() and not list((cache / "mozilla").iterdir())
+    assert (cache / "keyring" / "k").exists() and (cache / "thumbnails" / "t.png").exists()
+    assert c.scan_app_cache(str(home)).empty
+
+
+def test_app_cache_command_rejects_bad_names(tmp_path):
+    for bad in ("../x", "a/b", "", ".", "keyring", "thumbnails"):
+        with pytest.raises(ValueError):
+            c.cmd_app_cache(str(tmp_path), [bad])
+    with pytest.raises(ValueError):
+        c.cmd_app_cache(str(tmp_path), [])

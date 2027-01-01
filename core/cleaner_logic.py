@@ -136,6 +136,42 @@ def scan_thumbnails(home: str) -> Scan:
     return Scan(size=size, count=count, items=[])
 
 
+# Папки в ~/.cache, которые не трогаем: не кэш, а индексы и ключи (их пересоздание долгое или нежелательное)
+KEEP_CACHE = frozenset({"thumbnails", "tracker", "tracker3", "doc", "keyring", "gnome-keyring", "ssh", "gnupg", "gvfs"})
+
+
+def app_cache_dirs(home: str) -> list:
+    """Папки программ внутри ~/.cache, которые можно очищать: [(имя, полный путь)]. Ссылки и точки монтирования пропускаются."""
+    base = os.path.join(home, ".cache")
+    out = []
+    try:
+        names = sorted(os.listdir(base))
+    except OSError:
+        return out
+    for n in names:
+        fp = os.path.join(base, n)
+        if n in KEEP_CACHE or n.startswith(".") or os.path.islink(fp) or not os.path.isdir(fp) or os.path.ismount(fp):
+            continue
+        out.append((n, fp))
+    return out
+
+
+def scan_app_cache(home: str) -> Scan:
+    """Кэш программ (браузеры, pip, шейдеры и т. п.): всё, что лежит в ~/.cache, кроме миниатюр и служебных папок."""
+    size = count = 0
+    rows = []
+    for n, fp in app_cache_dirs(home):
+        s, c = dir_stats(fp)
+        if c or s:
+            rows.append((s, n))
+            size += s
+            count += c
+    rows.sort(reverse=True)
+    from .units import human
+    return Scan(size=size, count=count, items=[f"{n} ({human(s)})" for s, n in rows],
+                extra={"dirs": [n for _s, n in rows]})
+
+
 def scan_trash(home: str) -> Scan:
     base = trash_dir(home)
     s1, c1 = dir_stats(os.path.join(base, "files"))
@@ -231,6 +267,19 @@ def cmd_thumbnails(home: str) -> str:
     return "; ".join(_empty_dir_cmd(os.path.join(home, p), home) for p in (".cache/thumbnails", ".thumbnails"))
 
 
+def cmd_app_cache(home: str, names) -> str:
+    """Очищает содержимое выбранных папок кэша (сами папки остаются). Имена проверяются: только прямые подпапки ~/.cache."""
+    base = os.path.join(home, ".cache")
+    parts = []
+    for n in names:
+        if not n or "/" in n or n in (".", "..") or n in KEEP_CACHE:
+            raise ValueError(f"Недопустимая папка кэша: {n}")
+        parts.append(_empty_dir_cmd(os.path.join(base, n), home))
+    if not parts:
+        raise ValueError("Нет папок кэша")
+    return "; ".join(parts)
+
+
 def cmd_trash(home: str) -> str:
     base = trash_dir(home)
     parts = [_empty_dir_cmd(os.path.join(base, p), home) for p in ("files", "info")]
@@ -280,6 +329,8 @@ def categories() -> List[Category]:
                  lambda home: scan_apt_cache(), lambda home, sc: cmd_apt_cache()),
         Category("cl_thumbs", "image-x-generic-symbolic", False, False,
                  scan_thumbnails, lambda home, sc: cmd_thumbnails(home)),
+        Category("cl_appcache", "folder-symbolic", False, False,
+                 scan_app_cache, lambda home, sc: cmd_app_cache(home, sc.extra.get("dirs", []))),
         Category("cl_trash", "user-trash-symbolic", False, True,
                  scan_trash, lambda home, sc: cmd_trash(home)),
         Category("cl_snap", "application-x-executable-symbolic", True, False,
