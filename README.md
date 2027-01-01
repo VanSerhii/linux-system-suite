@@ -12,6 +12,8 @@
 
 **[Возможности](#возможности)** · **[Установка](#установка)** · **[Безопасность](#безопасность-и-приватность)** · **[Вопросы и ответы](#вопросы-и-ответы)** · **[English](README.en.md)** · **[Скачать](../../releases/latest)** · **[YouTube](https://www.youtube.com/@VanSerhii)**
 
+<a href="https://youtu.be/k4OefPrgg-E"><img src="docs/images/youtube-ru.webp" alt="Видео: Linux System Suite за 2 минуты" width="560"></a>
+
 </div>
 
 ---
